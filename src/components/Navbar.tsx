@@ -44,49 +44,50 @@ function Navbar() {
           </div>
         </div>
 
-        <div className="headerRight">
-          <button
-            className="themeToggle"
-            onClick={toggleTheme}
-            title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-          >
-            {theme === "light" ? <FaMoon /> : <FaSun />}
-            <span>{theme === "light" ? "Dark" : "Light"}</span>
-          </button>
+        <div className="rightGroup">
+          <nav className={menuOpen ? "nav active" : "nav"}>
+            <NavLink to="/" onClick={() => setMenuOpen(false)}>
+              Home
+            </NavLink>
 
-          <button
-            className="menuBtn"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            {menuOpen ? <FaTimes /> : <FaBars />}
-          </button>
+            <NavLink to="/about" onClick={() => setMenuOpen(false)}>
+              About
+            </NavLink>
+
+            <NavLink to="/locations" onClick={() => setMenuOpen(false)}>
+              Locations
+            </NavLink>
+
+            <NavLink to="/products" onClick={() => setMenuOpen(false)}>
+              Products
+            </NavLink>
+
+            <NavLink to="/contact" onClick={() => setMenuOpen(false)}>
+              Contact
+            </NavLink>
+          </nav>
+
+          <div className="headerRight">
+            <button
+              className="themeToggle"
+              onClick={toggleTheme}
+              title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            >
+              {theme === "light" ? <FaMoon /> : <FaSun />}
+              <span>{theme === "light" ? "Dark" : "Light"}</span>
+            </button>
+
+            <button
+              className="menuBtn"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label="Toggle menu"
+            >
+              {menuOpen ? <FaTimes /> : <FaBars />}
+            </button>
+          </div>
         </div>
 
       </div>
-
-      <nav className={menuOpen ? "nav active" : "nav"}>
-
-        <NavLink to="/" onClick={() => setMenuOpen(false)}>
-          Home
-        </NavLink>
-
-        <NavLink to="/about" onClick={() => setMenuOpen(false)}>
-          About
-        </NavLink>
-
-        <NavLink to="/locations" onClick={() => setMenuOpen(false)}>
-          Locations
-        </NavLink>
-
-        <NavLink to="/products" onClick={() => setMenuOpen(false)}>
-          Products
-        </NavLink>
-
-        <NavLink to="/contact" onClick={() => setMenuOpen(false)}>
-          Contact
-        </NavLink>
-
-      </nav>
     </header>
   );
 }
