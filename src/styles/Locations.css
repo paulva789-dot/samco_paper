@@ -1,0 +1,495 @@
+.locationsPage{
+    width:100%;
+    overflow:hidden;
+}
+
+
+/* =========================
+LOCATION HERO
+========================= */
+
+
+.locationHero{
+
+    height:45vh;
+
+    background:
+    linear-gradient(
+        rgba(0,86,179,.8),
+        rgba(214,40,40,.65)
+    ),
+    url("../assets/hero.png");
+
+    background-size:cover;
+
+    background-position:center;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    text-align:center;
+
+}
+
+
+.locationHero h1{
+
+    font-size:55px;
+
+    font-weight:800;
+
+    animation:fadeDown 1s ease;
+
+}
+
+
+
+.locationHero p{
+
+    font-size:22px;
+
+    margin-top:15px;
+
+}
+
+
+
+
+
+/* =========================
+INTRODUCTION
+========================= */
+
+
+.locationIntro{
+
+    padding:80px 10%;
+
+    text-align:center;
+
+}
+
+
+.locationIntro h2{
+
+    color:#0056B3;
+
+    font-size:40px;
+
+    margin-bottom:25px;
+
+}
+
+
+.locationIntro p{
+
+    max-width:900px;
+
+    margin:auto;
+
+    margin-bottom:20px;
+
+    color:#555;
+
+    font-size:18px;
+
+    line-height:1.8;
+
+}
+
+
+
+
+/* =========================
+BRANCH SECTION
+========================= */
+
+
+.branchContainer{
+
+    padding:70px 8%;
+
+    background:#f5f7fa;
+
+}
+
+
+
+.branchGrid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:35px;
+
+}
+
+
+
+
+.branchCard{
+
+    background:white;
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.12);
+
+    transition:.5s;
+
+}
+
+
+
+.branchCard:hover{
+
+    transform:translateY(-15px);
+
+}
+
+
+
+.branchCard img{
+
+    width:100%;
+
+    height:250px;
+
+    object-fit:cover;
+
+    transition:.5s;
+
+}
+
+
+
+.branchCard:hover img{
+
+    transform:scale(1.1);
+
+}
+
+
+
+.branchContent{
+
+    padding:30px;
+
+}
+
+
+
+.branchContent h3{
+
+    color:#0056B3;
+
+    font-size:26px;
+
+    margin-bottom:15px;
+
+}
+
+
+
+.branchContent h4{
+
+    color:#D62828;
+
+    margin-top:20px;
+
+}
+
+
+
+.branchContent p{
+
+    color:#555;
+
+    line-height:1.7;
+
+}
+
+
+
+
+.branchContent button{
+
+    margin-top:25px;
+
+    padding:12px 25px;
+
+    border:none;
+
+    background:#0056B3;
+
+    color:white;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.4s;
+
+}
+
+
+
+.branchContent button:hover{
+
+    background:#D62828;
+
+}
+
+
+
+
+
+/* =========================
+MAP PLACEHOLDER
+========================= */
+
+
+.mapPlaceholder{
+
+    margin-top:25px;
+
+    height:160px;
+
+    border-radius:15px;
+
+    background:
+
+    linear-gradient(
+    135deg,
+    #eeeeee,
+    #cccccc
+    );
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:#555;
+
+    font-weight:bold;
+
+}
+
+
+
+
+
+/* =========================
+DEPOTS
+========================= */
+
+
+.depotSection{
+
+    padding:90px 8%;
+
+}
+
+
+
+.depotSection h2{
+
+    text-align:center;
+
+    color:#0056B3;
+
+    font-size:40px;
+
+    margin-bottom:50px;
+
+}
+
+
+
+.depotGrid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(5,1fr);
+
+    gap:25px;
+
+}
+
+
+
+.depotGrid div{
+
+    background:#0056B3;
+
+    color:white;
+
+    padding:30px 20px;
+
+    text-align:center;
+
+    border-radius:20px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    transition:.4s;
+
+}
+
+
+
+.depotGrid div:hover{
+
+    background:#D62828;
+
+    transform:scale(1.05);
+
+}
+
+
+
+
+
+/* =========================
+ANIMATION
+========================= */
+
+
+@keyframes fadeDown{
+
+from{
+
+opacity:0;
+
+transform:translateY(-40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+
+
+
+
+/* =========================
+RESPONSIVE
+========================= */
+
+
+@media(max-width:1100px){
+
+
+.branchGrid{
+
+grid-template-columns:
+repeat(2,1fr);
+
+}
+
+
+
+.depotGrid{
+
+grid-template-columns:
+repeat(3,1fr);
+
+}
+
+
+}
+
+
+
+@media(max-width:700px){
+
+
+.locationHero h1{
+
+font-size:35px;
+
+}
+
+
+
+.locationHero p{
+
+font-size:16px;
+
+}
+
+
+
+.locationIntro{
+
+padding:50px 20px;
+
+}
+
+
+
+.branchContainer{
+
+padding:50px 20px;
+
+}
+
+
+
+.branchGrid{
+
+grid-template-columns:1fr;
+
+}
+
+
+
+.depotGrid{
+
+grid-template-columns:
+repeat(2,1fr);
+
+}
+
+
+}
+
+
+
+@media(max-width:450px){
+
+
+.depotGrid{
+
+grid-template-columns:1fr;
+
+}
+
+
+}

@@ -1,0 +1,590 @@
+.home{
+    width:100%;
+    overflow:hidden;
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero{
+
+    position:relative;
+    height:85vh;
+    width:100%;
+    overflow:hidden;
+
+}
+
+
+.heroImage{
+
+    width:100%;
+    height:100%;
+    object-fit:cover;
+
+    animation:zoomImage 15s infinite alternate;
+
+}
+
+
+@keyframes zoomImage{
+
+    from{
+        transform:scale(1);
+    }
+
+    to{
+        transform:scale(1.08);
+    }
+
+}
+
+
+.heroOverlay{
+
+    position:absolute;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:
+    linear-gradient(
+        rgba(0,86,179,0.75),
+        rgba(214,40,40,0.55)
+    );
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+}
+
+
+.heroContent{
+
+    text-align:center;
+    color:white;
+
+    max-width:900px;
+
+    padding:20px;
+
+    animation:fadeUp 1.5s ease;
+
+}
+
+
+.heroContent h3{
+
+    font-size:28px;
+    letter-spacing:5px;
+
+}
+
+
+.heroContent h1{
+
+    font-size:60px;
+
+    margin:20px 0;
+
+    font-weight:800;
+
+    letter-spacing:2px;
+
+}
+
+
+.heroContent p{
+
+    font-size:22px;
+
+    line-height:1.7;
+
+}
+
+
+.heroButtons{
+
+    margin-top:40px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:25px;
+
+}
+
+
+.primaryBtn,
+.secondaryBtn{
+
+    padding:15px 35px;
+
+    border-radius:40px;
+
+    text-decoration:none;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    transition:.4s;
+
+}
+
+
+.primaryBtn{
+
+    background:#D62828;
+
+    color:white;
+
+}
+
+
+.primaryBtn:hover{
+
+    background:white;
+
+    color:#D62828;
+
+    transform:translateY(-5px);
+
+}
+
+
+
+.secondaryBtn{
+
+    border:2px solid white;
+
+    color:white;
+
+}
+
+
+.secondaryBtn:hover{
+
+    background:white;
+
+    color:#0056B3;
+
+    transform:translateY(-5px);
+
+}
+
+
+
+/* =========================
+WELCOME SECTION
+========================= */
+
+
+.welcomeSection{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:50px;
+
+    padding:90px 8%;
+
+    background:#f5f7fa;
+
+}
+
+
+.welcomeText h2{
+
+    color:#0056B3;
+
+    font-size:42px;
+
+    margin-bottom:25px;
+
+}
+
+
+.welcomeText p{
+
+    color:#444;
+
+    font-size:17px;
+
+    line-height:1.8;
+
+    margin-bottom:18px;
+
+}
+
+
+.welcomeImage img{
+
+    width:100%;
+
+    height:550px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,.15);
+
+    transition:.5s;
+
+}
+
+
+.welcomeImage img:hover{
+
+    transform:translateY(-10px);
+
+}
+
+
+
+
+/* =========================
+STATISTICS
+========================= */
+
+
+.stats{
+
+    background:
+
+    linear-gradient(
+    135deg,
+    #0056B3,
+    #D62828
+    );
+
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:30px;
+
+    padding:70px 8%;
+
+
+}
+
+
+.statCard{
+
+    background:white;
+
+    text-align:center;
+
+    padding:35px 20px;
+
+    border-radius:20px;
+
+    transition:.4s;
+
+}
+
+
+.statCard:hover{
+
+    transform:
+    translateY(-15px);
+
+    box-shadow:
+    0 15px 30px rgba(0,0,0,.25);
+
+}
+
+
+
+.statCard h2{
+
+    font-size:45px;
+
+    color:#D62828;
+
+}
+
+
+.statCard p{
+
+    font-size:18px;
+
+    color:#333;
+
+    font-weight:600;
+
+}
+
+
+
+/* =========================
+WHY CHOOSE SECTION
+========================= */
+
+
+.why{
+
+    padding:90px 8%;
+
+}
+
+
+.why>h2{
+
+    text-align:center;
+
+    color:#0056B3;
+
+    font-size:42px;
+
+    margin-bottom:50px;
+
+}
+
+
+
+.whyGrid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:30px;
+
+}
+
+
+.whyCard{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.08);
+
+    border-top:5px solid #D62828;
+
+    transition:.4s;
+
+}
+
+
+.whyCard:hover{
+
+    transform:
+    translateY(-12px);
+
+}
+
+
+
+.whyCard h3{
+
+    color:#0056B3;
+
+    font-size:23px;
+
+    margin-bottom:15px;
+
+}
+
+
+
+.whyCard p{
+
+    color:#555;
+
+    line-height:1.7;
+
+}
+
+
+
+
+/* =========================
+ANIMATIONS
+========================= */
+
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateY(50px);
+
+    }
+
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0);
+
+    }
+
+}
+
+
+
+/* =========================
+RESPONSIVE DESIGN
+========================= */
+
+
+@media(max-width:1100px){
+
+
+.heroContent h1{
+
+    font-size:45px;
+
+}
+
+
+.welcomeSection{
+
+    grid-template-columns:1fr;
+
+}
+
+
+.stats{
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+}
+
+
+.whyGrid{
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+}
+
+
+
+}
+
+
+
+
+@media(max-width:700px){
+
+
+.hero{
+
+    height:75vh;
+
+}
+
+
+
+.heroContent h3{
+
+    font-size:18px;
+
+}
+
+
+.heroContent h1{
+
+    font-size:32px;
+
+}
+
+
+.heroContent p{
+
+    font-size:16px;
+
+}
+
+
+.heroButtons{
+
+    flex-direction:column;
+
+}
+
+
+
+.welcomeSection{
+
+    padding:50px 20px;
+
+}
+
+
+
+.welcomeText h2{
+
+    font-size:30px;
+
+}
+
+
+
+.welcomeImage img{
+
+    height:350px;
+
+}
+
+
+
+.stats{
+
+    grid-template-columns:1fr;
+
+    padding:50px 20px;
+
+}
+
+
+
+.statCard h2{
+
+    font-size:35px;
+
+}
+
+
+
+.why{
+
+    padding:50px 20px;
+
+}
+
+
+
+.whyGrid{
+
+    grid-template-columns:1fr;
+
+}
+
+
+}

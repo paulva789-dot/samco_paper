@@ -1,0 +1,227 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+.header{
+
+    width:100%;
+    background:#ffffff;
+
+    position:sticky;
+    top:0;
+
+    z-index:999;
+
+    transition:.4s;
+
+}
+
+.header.sticky{
+
+    box-shadow:0 8px 25px rgba(0,0,0,.15);
+
+}
+
+.topHeader{
+
+    max-width:1300px;
+
+    margin:auto;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 50px;
+
+}
+
+.logoSection{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+.logoSection img{
+
+    width:80px;
+
+    height:80px;
+
+    object-fit:contain;
+
+}
+
+.logoSection h1{
+
+    color:#0056B3;
+
+    font-size:34px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+}
+
+.logoSection span{
+
+    color:#D62828;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    letter-spacing:4px;
+
+}
+
+.nav{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:60px;
+
+    background:#0056B3;
+
+    padding:18px;
+
+}
+
+.nav a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+    position:relative;
+
+}
+
+.nav a:hover{
+
+    color:#ffd700;
+
+}
+
+.nav a.active{
+
+    color:#ffd700;
+
+}
+
+.nav a::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:0;
+
+    left:0;
+
+    bottom:-8px;
+
+    height:3px;
+
+    background:#D62828;
+
+    transition:.4s;
+
+}
+
+.nav a:hover::after{
+
+    width:100%;
+
+}
+
+.nav a.active::after{
+
+    width:100%;
+
+}
+
+.menuBtn{
+
+    display:none;
+
+    border:none;
+
+    background:none;
+
+    color:#0056B3;
+
+    font-size:32px;
+
+    cursor:pointer;
+
+}
+
+@media(max-width:900px){
+
+.nav{
+
+    flex-direction:column;
+
+    display:none;
+
+    gap:25px;
+
+    padding:30px;
+
+}
+
+.nav.active{
+
+    display:flex;
+
+}
+
+.menuBtn{
+
+    display:block;
+
+}
+
+.topHeader{
+
+    padding:15px 20px;
+
+}
+
+.logoSection img{
+
+    width:60px;
+
+}
+
+.logoSection h1{
+
+    font-size:22px;
+
+}
+
+.logoSection span{
+
+    font-size:13px;
+
+}
+
+}

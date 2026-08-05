@@ -1,0 +1,549 @@
+.productsPage{
+    width:100%;
+    overflow:hidden;
+}
+
+
+
+/* =========================
+PRODUCT HERO
+========================= */
+
+
+.productsHero{
+
+    height:45vh;
+
+    background:
+    linear-gradient(
+        rgba(0,86,179,.8),
+        rgba(214,40,40,.65)
+    ),
+    url("../assets/products/bond-paper.jpg");
+
+    background-size:cover;
+
+    background-position:center;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    color:white;
+
+}
+
+
+.productsHero h1{
+
+    font-size:55px;
+
+    font-weight:800;
+
+    animation:fadeUp 1s ease;
+
+}
+
+
+
+.productsHero p{
+
+    margin-top:15px;
+
+    font-size:22px;
+
+}
+
+
+
+
+/* =========================
+INTRO
+========================= */
+
+
+.productIntro{
+
+    padding:70px 10%;
+
+    text-align:center;
+
+}
+
+
+
+.productIntro h2{
+
+    color:#0056B3;
+
+    font-size:42px;
+
+    margin-bottom:20px;
+
+}
+
+
+
+.productIntro p{
+
+    max-width:900px;
+
+    margin:auto;
+
+    font-size:18px;
+
+    line-height:1.8;
+
+    color:#555;
+
+}
+
+
+
+
+
+/* =========================
+SEARCH
+========================= */
+
+
+.productSearch{
+
+    padding:30px 8%;
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+
+
+.productSearch input{
+
+    width:60%;
+
+    padding:18px 25px;
+
+    border-radius:40px;
+
+    border:2px solid #0056B3;
+
+    outline:none;
+
+    font-size:17px;
+
+    transition:.3s;
+
+}
+
+
+
+.productSearch input:focus{
+
+    border-color:#D62828;
+
+    box-shadow:
+    0 0 15px rgba(214,40,40,.3);
+
+}
+
+
+
+
+/* =========================
+PRODUCT GRID
+========================= */
+
+
+.productGrid{
+
+    padding:60px 8%;
+
+    background:#f5f7fa;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:35px;
+
+}
+
+
+
+
+
+.productCard{
+
+    background:white;
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.12);
+
+    transition:.5s;
+
+}
+
+
+
+.productCard:hover{
+
+    transform:
+    translateY(-15px);
+
+}
+
+
+
+.productCard img{
+
+    width:100%;
+
+    height:260px;
+
+    object-fit:cover;
+
+    transition:.5s;
+
+}
+
+
+
+.productCard:hover img{
+
+    transform:scale(1.1);
+
+}
+
+
+
+.productInfo{
+
+    padding:30px;
+
+}
+
+
+
+
+.productInfo span{
+
+    background:#0056B3;
+
+    color:white;
+
+    padding:8px 18px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+}
+
+
+
+.productInfo h3{
+
+    margin-top:20px;
+
+    color:#0056B3;
+
+    font-size:23px;
+
+}
+
+
+
+.productInfo p{
+
+    color:#555;
+
+    line-height:1.7;
+
+    margin:15px 0;
+
+}
+
+
+
+
+.stock{
+
+    background:#f1f1f1;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    color:#333;
+
+}
+
+
+
+.stock strong{
+
+    color:#D62828;
+
+    font-size:20px;
+
+}
+
+
+
+
+.productInfo button{
+
+    margin-top:20px;
+
+    padding:13px 30px;
+
+    background:#D62828;
+
+    border:none;
+
+    color:white;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.4s;
+
+}
+
+
+
+.productInfo button:hover{
+
+    background:#0056B3;
+
+    transform:scale(1.05);
+
+}
+
+
+
+
+
+/* =========================
+QUALITY BANNER
+========================= */
+
+
+.qualityBanner{
+
+    padding:90px 20px;
+
+    text-align:center;
+
+    color:white;
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #0056B3,
+        #D62828
+    );
+
+}
+
+
+
+.qualityBanner h2{
+
+    font-size:45px;
+
+    font-weight:600;
+
+}
+
+
+
+.qualityBanner h1{
+
+    font-size:60px;
+
+    margin:20px 0;
+
+    font-family:"Georgia", serif;
+
+    font-style:italic;
+
+}
+
+
+
+.qualityBanner p{
+
+    font-size:20px;
+
+}
+
+
+
+.qualityBanner button{
+
+    margin-top:30px;
+
+    padding:15px 40px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:white;
+
+    color:#0056B3;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+}
+
+
+
+.qualityBanner button:hover{
+
+    background:#2D2D2D;
+
+    color:white;
+
+}
+
+
+
+
+
+/* =========================
+ANIMATION
+========================= */
+
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+
+
+
+
+/* =========================
+RESPONSIVE
+========================= */
+
+
+@media(max-width:1100px){
+
+
+.productGrid{
+
+grid-template-columns:
+repeat(2,1fr);
+
+}
+
+
+
+}
+
+
+
+@media(max-width:700px){
+
+
+.productsHero h1{
+
+font-size:35px;
+
+}
+
+
+
+.productsHero p{
+
+font-size:16px;
+
+}
+
+
+
+.productSearch input{
+
+width:90%;
+
+}
+
+
+
+.productGrid{
+
+grid-template-columns:1fr;
+
+padding:40px 20px;
+
+}
+
+
+
+.productIntro{
+
+padding:50px 20px;
+
+}
+
+
+
+.qualityBanner h1{
+
+font-size:38px;
+
+}
+
+
+
+.qualityBanner h2{
+
+font-size:30px;
+
+}
+
+
+
+}
