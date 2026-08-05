@@ -12,7 +12,7 @@ import Locations from "./pages/Locations";
 import Contact from "./pages/Contact";
 
 
-import "./styles/App.css";
+import "./styles/main.css";
 
 
 function App(){

@@ -2,9 +2,8 @@ import { useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import { FaBars, FaTimes } from "react-icons/fa";
 
-import "../styles/Navbar.css";
 
-import logo from "../assets/hero.png";
+import logo from "../assets/images/logo.jpg";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);

@@ -1,7 +1,6 @@
-import "../styles/Home.css";
 
-import hero from "../assets/hero.png";
-import factory from "../assets/hero.png";
+import hero from "../assets/images/logo.jpg";
+import factory from "../assets/images/factory.jpg";
 
 function Home() {
   return (

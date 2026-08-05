@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { FaArrowUp } from "react-icons/fa";
 
-import "../styles/ScrollTop.css";
 
 
 function ScrollTop(){

@@ -8,7 +8,6 @@ import {
 
 import { NavLink } from "react-router-dom";
 
-import "../styles/Footer.css";
 
 
 function Footer(){

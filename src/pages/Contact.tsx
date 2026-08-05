@@ -8,46 +8,110 @@ import {
   FaWhatsapp
 } from "react-icons/fa";
 
-import "../styles/Contact.css";
 
+
+import Loader from "../components/Loader";
 
 function Contact(){
 
-
-const [formData,setFormData]=useState({
-
-name:"",
-email:"",
-phone:"",
-company:"",
-message:""
-
-});
-
-
-
-const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-  setFormData({
-    ...formData,
-    [e.target.name]: e.target.value
+  const [formData,setFormData]=useState({
+    name:"",
+    email:"",
+    phone:"",
+    company:"",
+    message:""
   });
-};
 
+  const offices = [
+    {
+      id: "limbe",
+      name: "Head Office - Limbe",
+      address: "Manga William Avenue, P.O Box 233 Limbe",
+      phone: "+237 33 33 24 70 / +237 33 33 25 00 / +237 33 33 28 07",
+      email: "info@samcopaper.net",
+      description: "Our head office is the primary point for corporate enquiries."
+    },
+    {
+      id: "douala-bonaberi",
+      name: "Douala - Bonaberi",
+      address: "4 Etage Sodiko, Bonaberi, P.O Box 3668",
+      phone: "+237 33 39 12 55",
+      email: "contact@samcopaper.net",
+      description: "Sales depot serving Douala Bonaberi area."
+    },
+    {
+      id: "douala-akwa",
+      name: "Douala - Akwa",
+      address: "Rue Alfred Saker (Rue Kontchupe), Akwa",
+      phone: "+237 33 42 71 37",
+      email: "contact@samcopaper.net",
+      description: "Central commercial district depot in Douala."
+    },
+    {
+      id: "yaounde",
+      name: "Yaounde",
+      address: "Poste Nlongkak, P.O Box 1467",
+      phone: "+237 22 20 94 99",
+      email: "info@samcopaper.net",
+      description: "Our branch serving the Yaounde region."
+    },
+    {
+      id: "bamenda",
+      name: "Bamenda",
+      address: "Adjacent Express Union, Commercial Avenue, P.O Box 89",
+      phone: "+237 33 36 23 54",
+      email: "info@samcopaper.net",
+      description: "Bamenda depot for North West Region customers."
+    }
+  ];
 
+  const [selectedOffice,setSelectedOffice] = useState(offices[0].id);
+  const [isSubmitting,setIsSubmitting] = useState(false);
+  const [successMessage,setSuccessMessage] = useState("");
+  const [errorMessage,setErrorMessage] = useState("");
 
-const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-  e.preventDefault();
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
 
-  alert("Thank you for contacting Samco Paper. We will respond shortly.");
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSuccessMessage("");
+    setErrorMessage("");
 
-  setFormData({
-    name: "",
-    email: "",
-    phone: "",
-    company: "",
-    message: ""
-  });
-};
+    try{
+      const payload = {
+        office: selectedOffice,
+        ...formData
+      };
+
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if(!res.ok){
+        const err = await res.text();
+        throw new Error(err || 'Failed to send message');
+      }
+
+      setSuccessMessage('Your message was sent. A confirmation email has been dispatched to the selected office.');
+      setFormData({ name:'', email:'', phone:'', company:'', message:'' });
+    }catch(err: unknown){
+      console.error(err);
+      const errMsg = err instanceof Error ? err.message : String(err);
+      setErrorMessage(errMsg || 'An unexpected error occurred');
+    }finally{
+      setIsSubmitting(false);
+    }
+  };
+
+  const office = offices.find(o=>o.id===selectedOffice) || offices[0];
 
 
 
@@ -129,108 +193,25 @@ Send Us A Message
 
 <form onSubmit={handleSubmit}>
 
+  <label htmlFor="office">Which office should receive this message?</label>
+  <select name="officeSelect" id="office" value={selectedOffice} onChange={(e)=>setSelectedOffice(e.target.value as string)} style={{width:'100%',padding:12,borderRadius:10,margin:'10px 0'}}>
+    {offices.map(o=> <option key={o.id} value={o.id}>{o.name}</option>)}
+  </select>
 
-<input
+  <input type="text" name="name" placeholder="Your Name" value={formData.name} onChange={handleChange} required />
 
-type="text"
+  <input type="email" name="email" placeholder="Email Address" value={formData.email} onChange={handleChange} required />
 
-name="name"
+  <input type="text" name="phone" placeholder="Phone Number" value={formData.phone} onChange={handleChange} />
 
-placeholder="Your Name"
+  <input type="text" name="company" placeholder="Company Name" value={formData.company} onChange={handleChange} />
 
-value={formData.name}
+  <textarea name="message" placeholder="Your Message" rows={6} value={formData.message} onChange={handleChange} required />
 
-onChange={handleChange}
+  {isSubmitting ? <Loader/> : <button type="submit">Send Message</button>}
 
-required
-
-/>
-
-
-
-
-<input
-
-type="email"
-
-name="email"
-
-placeholder="Email Address"
-
-value={formData.email}
-
-onChange={handleChange}
-
-required
-
-/>
-
-
-
-
-
-<input
-
-type="text"
-
-name="phone"
-
-placeholder="Phone Number"
-
-value={formData.phone}
-
-onChange={handleChange}
-
-/>
-
-
-
-
-
-<input
-
-type="text"
-
-name="company"
-
-placeholder="Company Name"
-
-value={formData.company}
-
-onChange={handleChange}
-
-/>
-
-
-
-
-
-<textarea
-
-name="message"
-
-placeholder="Your Message"
-
-rows={6}
-
-value={formData.message}
-
-onChange={handleChange}
-
-required
-
-/>
-
-
-
-
-
-<button type="submit">
-
-Send Message
-
-</button>
-
+  {successMessage && <p style={{color:'green',marginTop:12}}>{successMessage}</p>}
+  {errorMessage && <p style={{color:'red',marginTop:12}}>{errorMessage}</p>}
 
 </form>
 
@@ -249,180 +230,16 @@ Send Message
 
 
 <div className="officeDetails">
-
-
-<h2>
-Our Offices
-</h2>
-
-
-
-
-<div className="officeCard">
-
-
-<h3>
-Head Office - Limbe
-</h3>
-
-
-<p>
-Manga William Avenue
-<br/>
-P.O Box 233 Limbe
-</p>
-
-
-<p>
-Tel:
-<br/>
-+237 33 33 24 70
-<br/>
-+237 33 33 25 00
-<br/>
-+237 33 33 28 07
-</p>
-
-
-<p>
-Fax:
-<br/>
-+237 33 33 28 07
-</p>
-
-
-<p>
-Email:
-<br/>
-info@samcopaper.net
-<br/>
-contact@samcopaper.net
-</p>
-
-
-</div>
-
-
-
-
-
-
-
-<div className="officeCard">
-
-
-<h3>
-Douala
-</h3>
-
-
-<p>
-4 Etage Sodiko, Bonaberi
-<br/>
-P.O Box 3668
-</p>
-
-
-<p>
-Tel/Fax:
-<br/>
-+237 33 39 12 55
-</p>
-
-
-<p>
-Rue Alfred Saker (Rue Kontchupe)
-<br/>
-Akwa
-</p>
-
-
-<p>
-Tel:
-<br/>
-+237 33 42 71 37
-</p>
-
-
-</div>
-
-
-
-
-
-
-
-
-<div className="officeCard">
-
-
-<h3>
-Yaounde
-</h3>
-
-
-<p>
-Poste Nlongkak
-<br/>
-P.O Box 1467
-</p>
-
-
-<p>
-
-Tel:
-<br/>
-+237 22 20 94 99
-
-</p>
-
-
-</div>
-
-
-
-
-
-
-
-
-<div className="officeCard">
-
-
-<h3>
-Bamenda
-</h3>
-
-
-<p>
-
-Adjacent Express Union
-Commercial Avenue
-
-</p>
-
-
-<p>
-
-P.O Box 89
-
-</p>
-
-
-<p>
-
-Tel:
-<br/>
-+237 33 36 23 54
-
-</p>
-
-
-</div>
-
-
-
-
+  <h2>Office Information</h2>
+  <div className="officePanel">
+    <h3>{office.name}</h3>
+    <p>{office.description}</p>
+    <h4>Address</h4>
+    <p>{office.address}</p>
+    <h4>Contact</h4>
+    <p>{office.phone}</p>
+    <p>Email: {office.email}</p>
+  </div>
 </div>
 
 

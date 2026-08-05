@@ -73,3 +73,16 @@ export default defineConfig([
 ])
 
 ```
+
+## Backend (Email sender)
+
+A minimal Express backend has been scaffolded in the `server/` folder to send contact emails via SMTP. Steps to run:
+
+1. Copy `server/.env.example` to `server/.env` and fill in your SMTP credentials (SMTP_HOST, SMTP_USER, SMTP_PASS, FROM_EMAIL).
+2. From the repository root run:
+   - cd server
+   - npm install
+   - npm start
+
+The server listens on port 4000 by default and exposes POST /api/contact which the frontend calls. If SMTP credentials are not configured the server will log simulated sends for development.
+

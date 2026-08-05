@@ -1,10 +1,9 @@
-import "../styles/Locations.css";
 
-import limbe from "../assets/hero.png";
-import doualaAkwa from "../assets/hero.png";
-import doualaBonaberi from "../assets/hero.png";
-import yaounde from "../assets/hero.png";
-import bamenda from "../assets/hero.png";
+import limbe from "../assets/images/limbe.jpg";
+import doualaAkwa from "../assets/images/douala-akwa.jpg";
+import doualaBonaberi from "../assets/images/douala-bonaberi.jpg";
+import yaounde from "../assets/images/yaounde.jpg";
+import bamenda from "../assets/images/bamenda.jpg";
 
 
 function Locations(){
