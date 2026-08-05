@@ -39,54 +39,55 @@ function Navbar() {
         <div className="logoSection">
           <img src={logo} alt="Samco Paper Logo" />
           <div>
-            <h1>SAMCO PAPER</h1>
-            <span>COMPANY LTD</span>
+            <h1>SAMCO PAPER COMPANY LTD</h1>
+            <span>QUALITY PAPER PRODUCTS SINCE 1992</span>
           </div>
         </div>
 
-        <div className="rightGroup">
-          <nav className={menuOpen ? "nav active" : "nav"}>
-            <NavLink to="/" onClick={() => setMenuOpen(false)}>
-              Home
-            </NavLink>
+        <div className="headerRight">
+          <button
+            className="themeToggle"
+            onClick={toggleTheme}
+            title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+          >
+            {theme === "light" ? <FaMoon /> : <FaSun />}
+            <span>{theme === "light" ? "Dark" : "Light"}</span>
+          </button>
 
-            <NavLink to="/about" onClick={() => setMenuOpen(false)}>
-              About
-            </NavLink>
-
-            <NavLink to="/locations" onClick={() => setMenuOpen(false)}>
-              Locations
-            </NavLink>
-
-            <NavLink to="/products" onClick={() => setMenuOpen(false)}>
-              Products
-            </NavLink>
-
-            <NavLink to="/contact" onClick={() => setMenuOpen(false)}>
-              Contact
-            </NavLink>
-          </nav>
-
-          <div className="headerRight">
-            <button
-              className="themeToggle"
-              onClick={toggleTheme}
-              title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-            >
-              {theme === "light" ? <FaMoon /> : <FaSun />}
-              <span>{theme === "light" ? "Dark" : "Light"}</span>
-            </button>
-
-            <button
-              className="menuBtn"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Toggle menu"
-            >
-              {menuOpen ? <FaTimes /> : <FaBars />}
-            </button>
-          </div>
+          <button
+            className="menuBtn"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle menu"
+          >
+            {menuOpen ? <FaTimes /> : <FaBars />}
+          </button>
         </div>
 
+      </div>
+
+      {/* Main navigation row below header */}
+      <div className="navRow">
+        <nav className={menuOpen ? "nav active" : "nav"}>
+          <NavLink to="/" onClick={() => setMenuOpen(false)}>
+            Home
+          </NavLink>
+
+          <NavLink to="/about" onClick={() => setMenuOpen(false)}>
+            About
+          </NavLink>
+
+          <NavLink to="/locations" onClick={() => setMenuOpen(false)}>
+            Locations
+          </NavLink>
+
+          <NavLink to="/products" onClick={() => setMenuOpen(false)}>
+            Products
+          </NavLink>
+
+          <NavLink to="/contact" onClick={() => setMenuOpen(false)}>
+            Contact
+          </NavLink>
+        </nav>
       </div>
     </header>
   );

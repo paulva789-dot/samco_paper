@@ -171,14 +171,14 @@ p {
 
 .logoSection {
   display: flex;
-  gap: 12px;
+  gap: 16px;
   align-items: center;
-  flex: 1; /* allow logo + text to fill available space */
+  width: 100%; /* ensure it spans the full width */
 }
 
 .logoSection img {
-  width: 56px;
-  height: 56px;
+  width: 72px;
+  height: 72px;
   object-fit: contain;
   border-radius: 6px;
 }
@@ -187,24 +187,21 @@ p {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  margin-left: 8px;
+  margin-left: 12px;
   min-width: 0;
 }
 
 .logoSection h1 {
   margin: 0;
-  font-size: 20px;
+  font-size: 32px; /* increased font size as requested */
   letter-spacing: 1px;
-  color: var(--blue);
-  font-weight: 800;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: var(--text-on-accent);
+  font-weight: 900;
 }
 
 .logoSection span {
-  font-size: 13px;
-  color: var(--darkgrey);
+  font-size: 14px;
+  color: var(--text-on-accent);
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -215,12 +212,26 @@ p {
   align-items: center;
 }
 
-.rightGroup {
-  display: flex;
-  align-items: center;
-  gap: 20px;
+/* Row that holds the nav (separate line below header) */
+.navRow {
+  background: var(--blue);
+  padding: 8px 20px;
 }
 
+.navRow .nav {
+  display: flex;
+  justify-content: flex-end; /* push nav to the right */
+}
+
+.navRow .nav a {
+  color: var(--text-on-accent);
+}
+
+@media (max-width: 900px) {
+  .logoSection h1 { font-size: 22px; }
+  .logoSection img { width: 56px; height: 56px; }
+  .navRow .nav { justify-content: center; }
+}
 .themeToggle {
   background: transparent;
   border: 2px solid var(--blue);
