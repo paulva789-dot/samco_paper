@@ -1,46 +1,33 @@
 
-import hero from "../assets/images/logo.jpg";
-import factory from "../assets/images/factory.jpg";
+import factory from "../assets/images/About.jpg";
 
 function Home() {
   return (
     <main className="home">
 
-      {/* HERO SECTION */}
+      {/* HERO SECTION - removed background image per request */}
 
       <section className="hero">
+        <div className="heroContent">
+          <h3>WELCOME TO</h3>
 
-        <img src={hero} alt="Samco Paper" className="heroImage" />
+          <h1>SAMCO PAPER COMPANY LTD</h1>
 
-        <div className="heroOverlay">
+          <p>
+            One of Cameroon's leading paper merchants supplying quality
+            paper products since 1992.
+          </p>
 
-          <div className="heroContent">
+          <div className="heroButtons">
+            <a href="/products" className="primaryBtn">
+              Explore Products
+            </a>
 
-            <h3>WELCOME TO</h3>
-
-            <h1>SAMCO PAPER COMPANY LTD</h1>
-
-            <p>
-              One of Cameroon's leading paper merchants supplying quality
-              paper products since 1992.
-            </p>
-
-            <div className="heroButtons">
-
-              <a href="/products" className="primaryBtn">
-                Explore Products
-              </a>
-
-              <a href="/contact" className="secondaryBtn">
-                Contact Us
-              </a>
-
-            </div>
-
+            <a href="/contact" className="secondaryBtn">
+              Contact Us
+            </a>
           </div>
-
         </div>
-
       </section>
 
       {/* WELCOME */}
