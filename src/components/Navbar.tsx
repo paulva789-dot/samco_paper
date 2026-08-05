@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
-import { FaBars, FaTimes } from "react-icons/fa";
-
+import { FaBars, FaTimes, FaSun, FaMoon } from "react-icons/fa";
 
 import logo from "../assets/images/logo.jpg";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [sticky, setSticky] = useState(false);
+  const [theme, setTheme] = useState("light");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -19,27 +19,48 @@ function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("theme") || "light";
+    setTheme(savedTheme);
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }, []);
+
+  const toggleTheme = () => {
+    const newTheme = theme === "light" ? "dark" : "light";
+    setTheme(newTheme);
+    document.documentElement.setAttribute("data-theme", newTheme);
+    localStorage.setItem("theme", newTheme);
+  };
+
   return (
     <header className={sticky ? "header sticky" : "header"}>
       <div className="topHeader">
 
         <div className="logoSection">
-
           <img src={logo} alt="Samco Paper Logo" />
-
           <div>
             <h1>SAMCO PAPER</h1>
             <span>COMPANY LTD</span>
           </div>
-
         </div>
 
-        <button
-          className="menuBtn"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          {menuOpen ? <FaTimes /> : <FaBars />}
-        </button>
+        <div className="headerRight">
+          <button
+            className="themeToggle"
+            onClick={toggleTheme}
+            title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+          >
+            {theme === "light" ? <FaMoon /> : <FaSun />}
+            <span>{theme === "light" ? "Dark" : "Light"}</span>
+          </button>
+
+          <button
+            className="menuBtn"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <FaTimes /> : <FaBars />}
+          </button>
+        </div>
 
       </div>
 

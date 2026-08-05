@@ -1,15 +1,15 @@
 import { useState } from "react";
 
 
-import bondPaper from "../assets/images/factory.jpg";
-import newsprint from "../assets/images/factory.jpg";
-import cardboard from "../assets/images/factory.jpg";
-import artPaper from "../assets/images/factory.jpg";
-import coatedBoard from "../assets/images/factory.jpg";
-import foldingBoard from "../assets/images/factory.jpg";
-import greyBoard from "../assets/images/factory.jpg";
-import copyPaper from "../assets/images/factory.jpg";
-import exerciseBook from "../assets/images/factory.jpg";
+import bondPaper from "../assets/products/bond-paper.jpg";
+import newsprint from "../assets/products/newsprint.jpg";
+import cardboard from "../assets/products/cardboard.jpg";
+import artPaper from "../assets/products/art-paper.jpg";
+import coatedBoard from "../assets/products/folding-board.jpg"; /* fallback */
+import foldingBoard from "../assets/products/folding-board.jpg";
+import greyBoard from "../assets/products/grey-board.jpg";
+import copyPaper from "../assets/products/bond-paper.jpg"; /* fallback */
+import exerciseBook from "../assets/products/exercise-book.jpg";
 
 
 function Products(){

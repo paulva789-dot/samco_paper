@@ -1,85 +1,615 @@
 /* Main consolidated stylesheet for Samco Paper
-   - Preserves original color palette
+   - Colors: Red (#D62828), Blue (#0056B3), Dark Grey (#333333)
+   - Dark/Light mode support with toggle
    - Modernized layout, animations, and responsiveness
-   - Includes loader, navbar (hamburger), forms, hero, cards, and utilities
 */
+
 :root{
-  --primary:#0056B3; /* original blue */
-  --accent:#D62828;  /* original red */
-  --bg:#ffffff;
-  --muted:#666666;
-  --max-width:1200px;
-  --radius:14px;
-  --gap:24px;
+  --red: #D62828;
+  --blue: #0056B3;
+  --darkgrey: #333333;
+  --lightgrey: #f5f7fa;
+  
+  /* Light mode theme */
+  --bg: #ffffff;
+  --bg-secondary: #f5f7fa;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-light: #999999;
+  --border-color: rgba(0, 0, 0, 0.08);
+  --shadow: rgba(0, 0, 0, 0.06);
+  
+  --max-width: 1200px;
+  --radius: 14px;
+  --gap: 24px;
 }
-*{box-sizing:border-box}
-html,body,#root{height:100%;margin:0;padding:0;background:var(--bg);font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:#111}
-a{color:inherit;text-decoration:none}
-.container{max-width:var(--max-width);margin:0 auto;padding:0 20px}
+
+html[data-theme="dark"] {
+  --bg: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --text-primary: #f0f0f0;
+  --text-secondary: #b0b0b0;
+  --text-light: #808080;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --shadow: rgba(0, 0, 0, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--blue);
+}
+
+p {
+  color: var(--text-primary);
+}
+
 /* ---------- Utilities ---------- */
-.flex{display:flex;gap:var(--gap);align-items:center}
-.grid{display:grid;gap:var(--gap)}
-.hidden{display:none}
-.primaryBtn{background:var(--primary);color:#fff;padding:10px 18px;border-radius:10px;border:none;cursor:pointer}
-.secondaryBtn{background:transparent;border:2px solid rgba(0,0,0,.06);padding:8px 16px;border-radius:10px}
-.card{background:#fff;border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,.07);padding:20px}
-/* ---------- Navbar ---------- */
-.header{position:sticky;top:0;z-index:60;background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));backdrop-filter:blur(6px);box-shadow:0 4px 18px rgba(0,0,0,.06)}
-.topHeader{display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
-.logoSection{display:flex;gap:12px;align-items:center}
-.logoSection img{width:52px;height:52px;object-fit:contain}
-.logoSection h1{margin:0;font-size:16px;letter-spacing:1px}
-.logoSection span{font-size:12px;color:var(--muted)}
-.menuBtn{display:none;background:transparent;border:0;font-size:20px;cursor:pointer}
-.nav{display:flex;gap:20px;align-items:center;padding:10px 20px}
-.nav a{padding:8px 12px;border-radius:8px;color:var(--muted)}
-.nav a.active, .nav a:hover{background:rgba(0,0,0,.04);color:var(--primary)}
-/* mobile nav */
-@media(max-width:900px){
-  .menuBtn{display:block}
-  .nav{position:absolute;right:20px;top:70px;flex-direction:column;background:#fff;border-radius:12px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);transform-origin:top right;display:none}
-  .nav.active{display:flex}
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
 }
+
+.flex {
+  display: flex;
+  gap: var(--gap);
+  align-items: center;
+}
+
+.grid {
+  display: grid;
+  gap: var(--gap);
+}
+
+.hidden {
+  display: none;
+}
+
+/* Text color utilities */
+.text-red {
+  color: var(--red);
+}
+
+.text-blue {
+  color: var(--blue);
+}
+
+.text-dark {
+  color: var(--darkgrey);
+}
+
+.bg-light {
+  background: var(--bg-secondary);
+}
+
+/* ---------- Buttons ---------- */
+.primaryBtn {
+  background: var(--red);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.primaryBtn:hover {
+  background: #b91f1f;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(214, 40, 40, 0.2);
+}
+
+.secondaryBtn {
+  background: transparent;
+  border: 2px solid var(--blue);
+  color: var(--blue);
+  padding: 10px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.secondaryBtn:hover {
+  background: var(--blue);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.card {
+  background: var(--bg);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px var(--shadow);
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px var(--shadow);
+}
+
+/* ---------- Navbar / Header ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--bg);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 18px var(--shadow);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.topHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+}
+
+.logoSection {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.logoSection img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.logoSection h1 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.logoSection span {
+  font-size: 12px;
+  color: var(--red);
+  font-weight: 600;
+}
+
+.headerRight {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.themeToggle {
+  background: transparent;
+  border: 2px solid var(--blue);
+  color: var(--blue);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s ease;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.themeToggle:hover {
+  background: var(--blue);
+  color: #fff;
+}
+
+.menuBtn {
+  display: none;
+  background: transparent;
+  border: 0;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+.nav a {
+  position: relative;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-weight: 600;
+  transition: color 0.18s ease;
+}
+
+.nav a::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: 2px;
+  background: transparent;
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s ease, background 0.22s ease;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: var(--red);
+}
+
+.nav a:hover::after,
+.nav a.active::after {
+  transform: scaleX(1);
+  background: var(--red);
+}
+
+/* Mobile navigation */
+@media(max-width: 900px) {
+  .menuBtn {
+    display: block;
+  }
+  
+  .nav {
+    position: fixed;
+    right: 16px;
+    top: 70px;
+    flex-direction: column;
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 20px 40px var(--shadow);
+    transform-origin: top right;
+    display: none;
+    min-width: 180px;
+    border: 1px solid var(--border-color);
+  }
+  
+  .nav.active {
+    display: flex;
+    animation: slideIn 0.18s ease both;
+  }
+  
+  @keyframes slideIn {
+    from {
+      transform: translateY(-8px);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
+
 /* ---------- Hero ---------- */
-.hero{position:relative;min-height:60vh;display:flex;align-items:center}
-.heroImage{width:100%;height:60vh;object-fit:cover;border-radius:10px}
-.heroOverlay{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center}
-.heroContent{padding:40px;color:#fff;margin-left:30px}
-.heroContent h1{font-size:34px;margin:0}
-.heroContent p{max-width:720px}
-/* ---------- Sections ---------- */
-section{padding:60px 0}
-.home .welcomeSection, .aboutCompany{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-@media(max-width:1000px){.home .welcomeSection, .aboutCompany{grid-template-columns:1fr}}
-/* ---------- Contact ---------- */
-.contactContainer{display:grid;grid-template-columns:1fr 420px;gap:30px}
-.contactForm input, .contactForm textarea, .newsletter input{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,.08);margin-bottom:12px}
-.contactForm button{border-radius:10px;padding:12px 18px;border:0;background:var(--primary);color:#fff;cursor:pointer}
-.officeDetails .officeCard{margin-bottom:18px}
-/* Office selector and panel */
-.officePanel{background:#fff;border-radius:12px;padding:16px;box-shadow:0 8px 20px rgba(0,0,0,.06)}
-.officePanel h3{margin-top:0;color:var(--primary)}
-/* ---------- Products / Cards ---------- */
-.productGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-@media(max-width:1000px){.productGrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){.productGrid{grid-template-columns:1fr}}
-.productCard img{width:100%;height:180px;object-fit:cover;border-radius:10px}
-.productInfo h3{margin:8px 0}
-/* ---------- Loader ---------- */
-.loader{display:flex;align-items:center;justify-content:center;padding:40px}
-.loader > div{width:48px;height:48px;border-radius:50%;border:6px solid rgba(0,0,0,.08);border-top-color:var(--primary);animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-/* ---------- ScrollTop ---------- */
-.scrollTop{position:fixed;right:16px;bottom:16px;background:var(--primary);color:#fff;padding:10px;border-radius:50%;box-shadow:0 10px 20px rgba(0,0,0,.12);cursor:pointer}
-/* ---------- Animations ---------- */
-.fadeIn{animation:fadeIn .8s ease both}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-/* ---------- Footer ---------- */
-.footer{background:#fafafa;padding:40px 20px;text-align:center;color:var(--muted)}
-/* ---------- Responsive tweaks ---------- */
-@media(max-width:900px){
-  .contactContainer{grid-template-columns:1fr}
-  .heroContent h1{font-size:24px}
+.hero {
+  position: relative;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
 }
-/* small visual polish */
-input:focus, textarea:focus, button:focus{outline:none;box-shadow:0 6px 20px rgba(0,86,179,.08)}
+
+.heroImage {
+  width: 100%;
+  height: 60vh;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.heroOverlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+}
+
+.heroContent {
+  padding: 40px;
+  color: #fff;
+  margin-left: 30px;
+}
+
+.heroContent h1 {
+  font-size: 34px;
+  margin: 0;
+  color: var(--red);
+}
+
+.heroContent p {
+  max-width: 720px;
+  color: #fff;
+}
+
+/* ---------- Sections ---------- */
+section {
+  padding: 60px 0;
+}
+
+.home .welcomeSection,
+.aboutCompany {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+@media(max-width: 1000px) {
+  .home .welcomeSection,
+  .aboutCompany {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Contact / Forms ---------- */
+.contactContainer {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 30px;
+}
+
+.contactForm input,
+.contactForm textarea,
+.newsletter input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 12px;
+  background: var(--bg);
+  color: var(--text-primary);
+  transition: border 0.2s ease;
+}
+
+.contactForm input:focus,
+.contactForm textarea:focus,
+.newsletter input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 8px rgba(0, 86, 179, 0.2);
+}
+
+.contactForm button {
+  border-radius: 10px;
+  padding: 12px 18px;
+  border: 0;
+  background: var(--red);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.contactForm button:hover {
+  background: #b91f1f;
+  transform: translateY(-2px);
+}
+
+.officeDetails .officeCard {
+  margin-bottom: 18px;
+}
+
+/* Office selector and panel */
+.officePanel {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 8px 20px var(--shadow);
+  border: 1px solid var(--border-color);
+}
+
+.officePanel h3 {
+  margin-top: 0;
+  color: var(--blue);
+}
+
+.officePanel p {
+  color: var(--text-secondary);
+}
+
+/* ---------- Products / Cards ---------- */
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media(max-width: 1000px) {
+  .productGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 700px) {
+  .productGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.productCard img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.productInfo h3 {
+  margin: 8px 0;
+  color: var(--blue);
+}
+
+.productInfo p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* ---------- Loader ---------- */
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.loader > div {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 6px solid var(--border-color);
+  border-top-color: var(--red);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- ScrollTop ---------- */
+.scrollTop {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  background: var(--red);
+  color: #fff;
+  padding: 10px;
+  border-radius: 50%;
+  box-shadow: 0 10px 20px var(--shadow);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scrollTop:hover {
+  background: #b91f1f;
+  transform: translateY(-2px);
+}
+
+/* ---------- Animations ---------- */
+.fadeIn {
+  animation: fadeIn 0.8s ease both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--bg-secondary);
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-color);
+}
+
+.footer a {
+  color: var(--blue);
+}
+
+.footer a:hover {
+  color: var(--red);
+}
+
+/* ---------- Responsive tweaks ---------- */
+@media(max-width: 900px) {
+  .contactContainer {
+    grid-template-columns: 1fr;
+  }
+  
+  .heroContent h1 {
+    font-size: 24px;
+  }
+}
+
+/* Focus states for accessibility */
+button:focus,
+a:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* Newsletter section styling */
+.newsletter {
+  background: var(--bg-secondary);
+  padding: 40px 20px;
+  border-radius: var(--radius);
+  margin: 40px 0;
+}
+
+.newsletter h2 {
+  color: var(--blue);
+  margin-top: 0;
+}
+
+.newsletter form {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.newsletter input {
+  flex: 1;
+  min-width: 250px;
+}
+
+.newsletter button {
+  background: var(--red);
+  color: #fff;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.newsletter button:hover {
+  background: #b91f1f;
+  transform: translateY(-2px);
+}
