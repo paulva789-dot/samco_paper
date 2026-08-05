@@ -7,6 +7,7 @@ import {
 } from "react-icons/fa";
 
 import { NavLink } from "react-router-dom";
+import "../styles/Footer.css";
 
 
 

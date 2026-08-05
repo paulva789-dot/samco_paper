@@ -4,6 +4,7 @@ import doualaAkwa from "../assets/images/douala-akwa.jpg";
 import doualaBonaberi from "../assets/images/douala-bonaberi.jpg";
 import yaounde from "../assets/images/yaounde.jpg";
 import bamenda from "../assets/images/bamenda.jpg";
+import "../styles/Locations.css";
 
 
 function Locations(){

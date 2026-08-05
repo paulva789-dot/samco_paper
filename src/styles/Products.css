@@ -1,6 +1,7 @@
 .productsPage{
     width:100%;
     overflow:hidden;
+    background:#fafcff;
 }
 
 
@@ -11,53 +12,28 @@ PRODUCT HERO
 
 
 .productsHero{
-
     height:45vh;
-
-    background:
-    linear-gradient(
-        rgba(0,86,179,.8),
-        rgba(214,40,40,.65)
-    ),
-    url("../assets/products/bond-paper.jpg");
-
-    background-size:cover;
-
-    background-position:center;
-
+    background:linear-gradient(135deg, #f0f6ff 0%, #e0ecfa 50%, #fafcff 100%);
     display:flex;
-
     flex-direction:column;
-
     justify-content:center;
-
     align-items:center;
-
     text-align:center;
-
-    color:white;
-
+    padding:20px;
 }
-
 
 .productsHero h1{
-
-    font-size:55px;
-
+    font-size:52px;
     font-weight:800;
-
+    color:#2d2d3a;
     animation:fadeUp 1s ease;
-
 }
 
-
-
 .productsHero p{
-
     margin-top:15px;
-
     font-size:22px;
-
+    color:#0056B3;
+    font-weight:600;
 }
 
 
@@ -69,41 +45,39 @@ INTRO
 
 
 .productIntro{
-
     padding:70px 10%;
-
     text-align:center;
-
+    background:#ffffff;
 }
-
-
 
 .productIntro h2{
-
     color:#0056B3;
-
-    font-size:42px;
-
+    font-size:40px;
     margin-bottom:20px;
-
+    position:relative;
+    padding-bottom:15px;
+    display:inline-block;
 }
 
-
+.productIntro h2::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:60px;
+    height:4px;
+    background:#D62828;
+    border-radius:2px;
+}
 
 .productIntro p{
-
     max-width:900px;
-
     margin:auto;
-
     font-size:18px;
-
     line-height:1.8;
-
-    color:#555;
-
+    color:#4a4a6a;
 }
-
 
 
 
@@ -114,44 +88,27 @@ SEARCH
 
 
 .productSearch{
-
     padding:30px 8%;
-
     display:flex;
-
     justify-content:center;
-
+    background:#ffffff;
 }
-
-
 
 .productSearch input{
-
     width:60%;
-
     padding:18px 25px;
-
     border-radius:40px;
-
     border:2px solid #0056B3;
-
     outline:none;
-
     font-size:17px;
-
+    background:#fafcff;
     transition:.3s;
-
 }
 
-
-
 .productSearch input:focus{
-
     border-color:#D62828;
-
-    box-shadow:
-    0 0 15px rgba(214,40,40,.3);
-
+    box-shadow:0 0 15px rgba(214,40,40,.2);
+    background:#ffffff;
 }
 
 
@@ -163,179 +120,94 @@ PRODUCT GRID
 
 
 .productGrid{
-
     padding:60px 8%;
-
-    background:#f5f7fa;
-
+    background:#f0f6ff;
     display:grid;
-
-    grid-template-columns:
-    repeat(3,1fr);
-
+    grid-template-columns:repeat(3,1fr);
     gap:35px;
-
 }
-
-
-
-
 
 .productCard{
-
-    background:white;
-
+    background:#ffffff;
     border-radius:25px;
-
     overflow:hidden;
-
-    box-shadow:
-    0 10px 30px rgba(0,0,0,.12);
-
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
     transition:.5s;
-
 }
-
-
 
 .productCard:hover{
-
-    transform:
-    translateY(-15px);
-
+    transform:translateY(-15px);
+    box-shadow:0 15px 40px rgba(0,86,179,.15);
 }
-
-
 
 .productCard img{
-
     width:100%;
-
-    height:260px;
-
+    height:280px;
     object-fit:cover;
-
     transition:.5s;
-
+    display:block;
 }
-
-
 
 .productCard:hover img{
-
     transform:scale(1.1);
-
 }
-
-
 
 .productInfo{
-
     padding:30px;
-
 }
-
-
-
 
 .productInfo span{
-
-    background:#0056B3;
-
-    color:white;
-
+    background:#f0f6ff;
+    color:#0056B3;
     padding:8px 18px;
-
     border-radius:20px;
-
     font-size:13px;
-
+    font-weight:600;
+    border:1px solid #dce8f5;
 }
-
-
 
 .productInfo h3{
-
     margin-top:20px;
-
     color:#0056B3;
-
     font-size:23px;
-
 }
-
-
 
 .productInfo p{
-
-    color:#555;
-
+    color:#4a4a6a;
     line-height:1.7;
-
     margin:15px 0;
-
 }
-
-
-
 
 .stock{
-
-    background:#f1f1f1;
-
+    background:#fafcff;
     padding:15px;
-
     border-radius:10px;
-
-    color:#333;
-
+    color:#4a4a6a;
 }
-
-
 
 .stock strong{
-
-    color:#D62828;
-
+    color:#0056B3;
     font-size:20px;
-
 }
-
-
-
 
 .productInfo button{
-
     margin-top:20px;
-
     padding:13px 30px;
-
-    background:#D62828;
-
+    background:#0056B3;
     border:none;
-
     color:white;
-
     border-radius:30px;
-
     cursor:pointer;
-
     font-size:16px;
-
+    font-weight:600;
     transition:.4s;
-
 }
-
-
 
 .productInfo button:hover{
-
-    background:#0056B3;
-
+    background:#D62828;
     transform:scale(1.05);
-
+    box-shadow:0 8px 20px rgba(214,40,40,.3);
 }
-
 
 
 
@@ -346,91 +218,51 @@ QUALITY BANNER
 
 
 .qualityBanner{
-
     padding:90px 20px;
-
     text-align:center;
-
-    color:white;
-
-    background:
-
-    linear-gradient(
-        135deg,
-        #0056B3,
-        #D62828
-    );
-
+    background:#f0f6ff;
+    border-top:1px solid #dce8f5;
+    border-bottom:1px solid #dce8f5;
 }
-
-
 
 .qualityBanner h2{
-
-    font-size:45px;
-
+    font-size:42px;
     font-weight:600;
-
+    color:#0056B3;
 }
-
-
 
 .qualityBanner h1{
-
-    font-size:60px;
-
+    font-size:58px;
     margin:20px 0;
-
     font-family:"Georgia", serif;
-
     font-style:italic;
-
+    color:#2d2d3a;
 }
-
-
 
 .qualityBanner p{
-
     font-size:20px;
-
+    color:#4a4a6a;
 }
-
-
 
 .qualityBanner button{
-
     margin-top:30px;
-
     padding:15px 40px;
-
     border:none;
-
     border-radius:40px;
-
-    background:white;
-
-    color:#0056B3;
-
+    background:#0056B3;
+    color:white;
     font-size:18px;
-
     font-weight:bold;
-
     cursor:pointer;
-
     transition:.4s;
-
+    box-shadow:0 8px 20px rgba(0,86,179,.25);
 }
-
-
 
 .qualityBanner button:hover{
-
-    background:#2D2D2D;
-
-    color:white;
-
+    background:#D62828;
+    transform:translateY(-5px);
+    box-shadow:0 12px 25px rgba(214,40,40,.3);
 }
-
 
 
 
@@ -441,25 +273,15 @@ ANIMATION
 
 
 @keyframes fadeUp{
-
-from{
-
-opacity:0;
-
-transform:translateY(40px);
-
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
 }
-
-to{
-
-opacity:1;
-
-transform:translateY(0);
-
-}
-
-}
-
 
 
 
@@ -470,80 +292,153 @@ RESPONSIVE
 
 
 @media(max-width:1100px){
-
-
-.productGrid{
-
-grid-template-columns:
-repeat(2,1fr);
-
+    .productGrid{
+        grid-template-columns:repeat(2,1fr);
+    }
 }
-
-
-
-}
-
-
 
 @media(max-width:700px){
-
-
-.productsHero h1{
-
-font-size:35px;
-
+    .productsHero h1{
+        font-size:35px;
+    }
+    .productsHero p{
+        font-size:16px;
+    }
+    .productSearch input{
+        width:90%;
+    }
+    .productGrid{
+        grid-template-columns:1fr;
+        padding:40px 20px;
+    }
+    .productIntro{
+        padding:50px 20px;
+    }
+    .qualityBanner h1{
+        font-size:38px;
+    }
+    .qualityBanner h2{
+        font-size:30px;
+    }
 }
 
+/* =========================
+DARK MODE
+========================= */
 
-
-.productsHero p{
-
-font-size:16px;
-
+[data-theme="dark"] .productsPage{
+    background:#1a1d24;
 }
 
-
-
-.productSearch input{
-
-width:90%;
-
+[data-theme="dark"] .productsHero{
+    background:linear-gradient(135deg, #1a1d24 0%, #232833 50%, #1a1d24 100%);
 }
 
-
-
-.productGrid{
-
-grid-template-columns:1fr;
-
-padding:40px 20px;
-
+[data-theme="dark"] .productsHero h1{
+    color:#e8ecf4;
 }
 
-
-
-.productIntro{
-
-padding:50px 20px;
-
+[data-theme="dark"] .productsHero p{
+    color:#4a90d9;
 }
 
-
-
-.qualityBanner h1{
-
-font-size:38px;
-
+[data-theme="dark"] .productIntro{
+    background:#1a1d24;
 }
 
-
-
-.qualityBanner h2{
-
-font-size:30px;
-
+[data-theme="dark"] .productIntro h2{
+    color:#4a90d9;
 }
 
+[data-theme="dark"] .productIntro p{
+    color:#a0a8b8;
+}
 
+[data-theme="dark"] .productSearch{
+    background:#1a1d24;
+}
 
+[data-theme="dark"] .productSearch input{
+    background:#232833;
+    border-color:#4a90d9;
+    color:#e8ecf4;
+}
+
+[data-theme="dark"] .productSearch input:focus{
+    border-color:#ff6b6b;
+    box-shadow:0 0 15px rgba(255,107,107,.2);
+    background:#232833;
+}
+
+[data-theme="dark"] .productGrid{
+    background:#232833;
+}
+
+[data-theme="dark"] .productCard{
+    background:#1a1d24;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+[data-theme="dark"] .productCard:hover{
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
+}
+
+[data-theme="dark"] .productInfo span{
+    background:#232833;
+    color:#4a90d9;
+    border:1px solid #2e3440;
+}
+
+[data-theme="dark"] .productInfo h3{
+    color:#4a90d9;
+}
+
+[data-theme="dark"] .productInfo p{
+    color:#a0a8b8;
+}
+
+[data-theme="dark"] .stock{
+    background:#232833;
+    color:#a0a8b8;
+}
+
+[data-theme="dark"] .stock strong{
+    color:#4a90d9;
+}
+
+[data-theme="dark"] .productInfo button{
+    background:#4a90d9;
+}
+
+[data-theme="dark"] .productInfo button:hover{
+    background:#ff6b6b;
+    box-shadow:0 8px 20px rgba(255,107,107,.3);
+}
+
+[data-theme="dark"] .qualityBanner{
+    background:#232833;
+    border-top:1px solid #2e3440;
+    border-bottom:1px solid #2e3440;
+}
+
+[data-theme="dark"] .qualityBanner h2{
+    color:#4a90d9;
+}
+
+[data-theme="dark"] .qualityBanner h1{
+    color:#e8ecf4;
+}
+
+[data-theme="dark"] .qualityBanner p{
+    color:#a0a8b8;
+}
+
+[data-theme="dark"] .qualityBanner button{
+    background:#4a90d9;
+    box-shadow:0 8px 20px rgba(74,144,217,.25);
+}
+
+[data-theme="dark"] .qualityBanner button:hover{
+    background:#ff6b6b;
+    box-shadow:0 12px 25px rgba(255,107,107,.3);
 }

@@ -11,7 +11,6 @@ import Products from "./pages/Products";
 import Locations from "./pages/Locations";
 import Contact from "./pages/Contact";
 
-import "./styles/main.css";
 
 function App(){
   useEffect(() => {

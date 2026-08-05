@@ -10,6 +10,7 @@ import foldingBoard from "../assets/products/folding-board.jpg";
 import greyBoard from "../assets/products/grey-board.jpg";
 import copyPaper from "../assets/products/bond-paper.jpg"; /* fallback */
 import exerciseBook from "../assets/products/exercise-book.jpg";
+import "../styles/Products.css";
 
 
 function Products(){

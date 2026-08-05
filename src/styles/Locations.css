@@ -1,6 +1,7 @@
 .locationsPage{
     width:100%;
     overflow:hidden;
+    background:#fafcff;
 }
 
 
@@ -10,55 +11,29 @@ LOCATION HERO
 
 
 .locationHero{
-
     height:45vh;
-
-    background:
-    linear-gradient(
-        rgba(0,86,179,.8),
-        rgba(214,40,40,.65)
-    ),
-    url("../assets/images/limbe.jpg");
-
-    background-size:cover;
-
-    background-position:center;
-
+    background:linear-gradient(135deg, #f0f6ff 0%, #e0ecfa 50%, #fafcff 100%);
     display:flex;
-
     flex-direction:column;
-
     justify-content:center;
-
     align-items:center;
-
-    color:white;
-
     text-align:center;
-
+    padding:20px;
 }
-
 
 .locationHero h1{
-
-    font-size:55px;
-
+    font-size:52px;
     font-weight:800;
-
+    color:#2d2d3a;
     animation:fadeDown 1s ease;
-
 }
-
-
 
 .locationHero p{
-
     font-size:22px;
-
     margin-top:15px;
-
+    color:#0056B3;
+    font-weight:600;
 }
-
 
 
 
@@ -69,39 +44,39 @@ INTRODUCTION
 
 
 .locationIntro{
-
     padding:80px 10%;
-
     text-align:center;
-
+    background:#ffffff;
 }
-
 
 .locationIntro h2{
-
     color:#0056B3;
-
-    font-size:40px;
-
+    font-size:38px;
     margin-bottom:25px;
-
+    position:relative;
+    padding-bottom:15px;
+    display:inline-block;
 }
 
+.locationIntro h2::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:60px;
+    height:4px;
+    background:#D62828;
+    border-radius:2px;
+}
 
 .locationIntro p{
-
     max-width:900px;
-
     margin:auto;
-
     margin-bottom:20px;
-
-    color:#555;
-
+    color:#4a4a6a;
     font-size:18px;
-
     line-height:1.8;
-
 }
 
 
@@ -113,147 +88,80 @@ BRANCH SECTION
 
 
 .branchContainer{
-
     padding:70px 8%;
-
-    background:#f5f7fa;
-
+    background:#f0f6ff;
 }
-
-
 
 .branchGrid{
-
     display:grid;
-
-    grid-template-columns:
-    repeat(3,1fr);
-
+    grid-template-columns:repeat(3,1fr);
     gap:35px;
-
 }
-
-
-
 
 .branchCard{
-
-    background:white;
-
+    background:#ffffff;
     border-radius:25px;
-
     overflow:hidden;
-
-    box-shadow:
-    0 10px 30px rgba(0,0,0,.12);
-
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
     transition:.5s;
-
 }
-
-
 
 .branchCard:hover{
-
     transform:translateY(-15px);
-
+    box-shadow:0 15px 40px rgba(0,86,179,.15);
 }
-
-
 
 .branchCard img{
-
     width:100%;
-
-    height:250px;
-
+    height:280px;
     object-fit:cover;
-
     transition:.5s;
-
+    display:block;
 }
-
-
 
 .branchCard:hover img{
-
     transform:scale(1.1);
-
 }
-
-
 
 .branchContent{
-
     padding:30px;
-
 }
-
-
 
 .branchContent h3{
-
     color:#0056B3;
-
     font-size:26px;
-
     margin-bottom:15px;
-
 }
-
-
 
 .branchContent h4{
-
-    color:#D62828;
-
+    color:#0056B3;
     margin-top:20px;
-
+    margin-bottom:8px;
 }
-
-
 
 .branchContent p{
-
-    color:#555;
-
+    color:#4a4a6a;
     line-height:1.7;
-
 }
-
-
-
 
 .branchContent button{
-
     margin-top:25px;
-
     padding:12px 25px;
-
     border:none;
-
     background:#0056B3;
-
     color:white;
-
     border-radius:30px;
-
     cursor:pointer;
-
     font-size:16px;
-
+    font-weight:600;
     transition:.4s;
-
 }
-
-
 
 .branchContent button:hover{
-
     background:#D62828;
-
+    transform:translateY(-5px);
+    box-shadow:0 12px 25px rgba(214,40,40,.3);
 }
-
 
 
 
@@ -264,33 +172,17 @@ MAP PLACEHOLDER
 
 
 .mapPlaceholder{
-
     margin-top:25px;
-
     height:160px;
-
     border-radius:15px;
-
-    background:
-
-    linear-gradient(
-    135deg,
-    #eeeeee,
-    #cccccc
-    );
-
+    background:linear-gradient(135deg, #f0f6ff, #e0ecfa);
+    border:2px dashed #0056B3;
     display:flex;
-
     align-items:center;
-
     justify-content:center;
-
-    color:#555;
-
+    color:#0056B3;
     font-weight:bold;
-
 }
-
 
 
 
@@ -301,70 +193,56 @@ DEPOTS
 
 
 .depotSection{
-
     padding:90px 8%;
-
+    background:#ffffff;
 }
-
-
 
 .depotSection h2{
-
     text-align:center;
-
     color:#0056B3;
-
-    font-size:40px;
-
+    font-size:38px;
     margin-bottom:50px;
-
+    position:relative;
+    padding-bottom:15px;
 }
 
-
+.depotSection h2::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:60px;
+    height:4px;
+    background:#D62828;
+    border-radius:2px;
+}
 
 .depotGrid{
-
     display:grid;
-
-    grid-template-columns:
-    repeat(5,1fr);
-
+    grid-template-columns:repeat(5,1fr);
     gap:25px;
-
 }
-
-
 
 .depotGrid div{
-
-    background:#0056B3;
-
-    color:white;
-
+    background:#f0f6ff;
+    color:#0056B3;
     padding:30px 20px;
-
     text-align:center;
-
     border-radius:20px;
-
     font-size:18px;
-
     font-weight:bold;
-
+    border:2px solid #dce8f5;
     transition:.4s;
-
 }
-
-
 
 .depotGrid div:hover{
-
     background:#D62828;
-
+    color:white;
+    border-color:#D62828;
     transform:scale(1.05);
-
+    box-shadow:0 12px 25px rgba(214,40,40,.25);
 }
-
 
 
 
@@ -375,25 +253,15 @@ ANIMATION
 
 
 @keyframes fadeDown{
-
-from{
-
-opacity:0;
-
-transform:translateY(-40px);
-
+    from{
+        opacity:0;
+        transform:translateY(-40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
 }
-
-to{
-
-opacity:1;
-
-transform:translateY(0);
-
-}
-
-}
-
 
 
 
@@ -404,92 +272,129 @@ RESPONSIVE
 
 
 @media(max-width:1100px){
-
-
-.branchGrid{
-
-grid-template-columns:
-repeat(2,1fr);
-
+    .branchGrid{
+        grid-template-columns:repeat(2,1fr);
+    }
+    .depotGrid{
+        grid-template-columns:repeat(3,1fr);
+    }
 }
-
-
-
-.depotGrid{
-
-grid-template-columns:
-repeat(3,1fr);
-
-}
-
-
-}
-
-
 
 @media(max-width:700px){
-
-
-.locationHero h1{
-
-font-size:35px;
-
+    .locationHero h1{
+        font-size:35px;
+    }
+    .locationHero p{
+        font-size:16px;
+    }
+    .locationIntro{
+        padding:50px 20px;
+    }
+    .branchContainer{
+        padding:50px 20px;
+    }
+    .branchGrid{
+        grid-template-columns:1fr;
+    }
+    .depotGrid{
+        grid-template-columns:repeat(2,1fr);
+    }
 }
-
-
-
-.locationHero p{
-
-font-size:16px;
-
-}
-
-
-
-.locationIntro{
-
-padding:50px 20px;
-
-}
-
-
-
-.branchContainer{
-
-padding:50px 20px;
-
-}
-
-
-
-.branchGrid{
-
-grid-template-columns:1fr;
-
-}
-
-
-
-.depotGrid{
-
-grid-template-columns:
-repeat(2,1fr);
-
-}
-
-
-}
-
-
 
 @media(max-width:450px){
-
-
-.depotGrid{
-
-grid-template-columns:1fr;
-
+    .depotGrid{
+        grid-template-columns:1fr;
+    }
 }
 
+/* =========================
+DARK MODE
+========================= */
 
+[data-theme="dark"] .locationsPage{
+    background:#1a1d24;
+}
+
+[data-theme="dark"] .locationHero{
+    background:linear-gradient(135deg, #1a1d24 0%, #232833 50%, #1a1d24 100%);
+}
+
+[data-theme="dark"] .locationHero h1{
+    color:#e8ecf4;
+}
+
+[data-theme="dark"] .locationHero p{
+    color:#4a90d9;
+}
+
+[data-theme="dark"] .locationIntro{
+    background:#1a1d24;
+}
+
+[data-theme="dark"] .locationIntro h2{
+    color:#4a90d9;
+}
+
+[data-theme="dark"] .locationIntro p{
+    color:#a0a8b8;
+}
+
+[data-theme="dark"] .branchContainer{
+    background:#232833;
+}
+
+[data-theme="dark"] .branchCard{
+    background:#1a1d24;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+[data-theme="dark"] .branchCard:hover{
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
+}
+
+[data-theme="dark"] .branchContent h3{
+    color:#4a90d9;
+}
+
+[data-theme="dark"] .branchContent h4{
+    color:#4a90d9;
+}
+
+[data-theme="dark"] .branchContent p{
+    color:#a0a8b8;
+}
+
+[data-theme="dark"] .branchContent button{
+    background:#4a90d9;
+}
+
+[data-theme="dark"] .branchContent button:hover{
+    background:#ff6b6b;
+    box-shadow:0 12px 25px rgba(255,107,107,.3);
+}
+
+[data-theme="dark"] .mapPlaceholder{
+    background:linear-gradient(135deg, #232833, #1a1d24);
+    border:2px dashed #4a90d9;
+    color:#4a90d9;
+}
+
+[data-theme="dark"] .depotSection{
+    background:#1a1d24;
+}
+
+[data-theme="dark"] .depotSection h2{
+    color:#4a90d9;
+}
+
+[data-theme="dark"] .depotGrid div{
+    background:#232833;
+    color:#4a90d9;
+    border:2px solid #2e3440;
+}
+
+[data-theme="dark"] .depotGrid div:hover{
+    background:#ff6b6b;
+    border-color:#ff6b6b;
+    box-shadow:0 12px 25px rgba(255,107,107,.25);
 }

@@ -1,6 +1,7 @@
 
 import aboutImage from "../assets/images/About.jpg";
 import factory from "../assets/images/factory.jpg";
+import "../styles/About.css";
 
 
 function About() {

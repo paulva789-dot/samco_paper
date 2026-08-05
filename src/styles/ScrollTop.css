@@ -1,102 +1,61 @@
 .scrollTop{
-
-position:fixed;
-
-right:30px;
-
-bottom:30px;
-
-width:55px;
-
-height:55px;
-
-border-radius:50%;
-
-border:none;
-
-background:#D62828;
-
-color:white;
-
-font-size:22px;
-
-display:flex;
-
-align-items:center;
-
-justify-content:center;
-
-cursor:pointer;
-
-z-index:999;
-
-box-shadow:
-0 10px 25px rgba(0,0,0,.25);
-
-transition:.4s;
-
-animation:
-floatButton 1s ease;
-
+    position:fixed;
+    right:30px;
+    bottom:30px;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    border:none;
+    background:#0056B3;
+    color:white;
+    font-size:22px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    z-index:999;
+    box-shadow:0 10px 25px rgba(0,86,179,.3);
+    transition:.4s;
+    animation:floatButton 1s ease;
 }
-
-
 
 .scrollTop:hover{
-
-background:#0056B3;
-
-transform:
-translateY(-8px);
-
+    background:#D62828;
+    transform:translateY(-8px);
+    box-shadow:0 12px 30px rgba(214,40,40,.3);
 }
-
-
 
 @keyframes floatButton{
-
-
-from{
-
-opacity:0;
-
-transform:
-translateY(30px);
-
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
 }
-
-
-to{
-
-opacity:1;
-
-transform:
-translateY(0);
-
-}
-
-
-}
-
-
-
 
 @media(max-width:600px){
-
-
-.scrollTop{
-
-width:45px;
-
-height:45px;
-
-right:20px;
-
-bottom:20px;
-
-font-size:18px;
-
+    .scrollTop{
+        width:45px;
+        height:45px;
+        right:20px;
+        bottom:20px;
+        font-size:18px;
+    }
 }
 
+/* =========================
+DARK MODE
+========================= */
 
+[data-theme="dark"] .scrollTop{
+    background:#4a90d9;
+    box-shadow:0 10px 25px rgba(0,0,0,.4);
+}
+
+[data-theme="dark"] .scrollTop:hover{
+    background:#ff6b6b;
+    box-shadow:0 12px 30px rgba(255,107,107,.3);
 }

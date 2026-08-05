@@ -11,6 +11,7 @@ import {
 
 
 import Loader from "../components/Loader";
+import "../styles/Contact.css";
 
 function Contact(){
 

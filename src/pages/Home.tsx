@@ -1,5 +1,6 @@
 
 import factory from "../assets/images/About.jpg";
+import "../styles/Home.css";
 
 function Home() {
   return (
@@ -11,7 +12,10 @@ function Home() {
         <div className="heroContent">
           <h3>WELCOME TO</h3>
 
-          <h1>SAMCO PAPER COMPANY LTD</h1>
+          <h1>
+            <span> SAMCO PAPER </span>
+            <span>COMPANY LTD</span>
+          </h1>
 
           <p>
             One of Cameroon's leading paper merchants supplying quality
