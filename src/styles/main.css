@@ -7,31 +7,31 @@
 :root{
   --red: #D62828;
   --blue: #0056B3;
-  --darkgrey: #333333;
+  --darkgrey: #333333; /* brand dark grey */
   --lightgrey: #f5f7fa;
-  
-  /* Light mode theme */
+
+  /* Light mode theme (text: black on white) */
   --bg: #ffffff;
-  --bg-secondary: #f5f7fa;
-  --text-primary: #333333;
-  --text-secondary: #666666;
-  --text-light: #999999;
+  --bg-secondary: #f8fafc;
+  --text-primary: #000000; /* black for body text in light mode */
+  --text-secondary: #333333;
+  --text-on-accent: #ffffff; /* white text on blue/red backgrounds */
   --border-color: rgba(0, 0, 0, 0.08);
   --shadow: rgba(0, 0, 0, 0.06);
-  
+
   --max-width: 1200px;
   --radius: 14px;
   --gap: 24px;
 }
 
 html[data-theme="dark"] {
-  --bg: #1a1a1a;
-  --bg-secondary: #2d2d2d;
-  --text-primary: #f0f0f0;
-  --text-secondary: #b0b0b0;
-  --text-light: #808080;
-  --border-color: rgba(255, 255, 255, 0.08);
-  --shadow: rgba(0, 0, 0, 0.3);
+  --bg: var(--darkgrey); /* dark grey background in dark mode per your brand */
+  --bg-secondary: #2a2a2a;
+  --text-primary: #ffffff; /* white text in dark mode */
+  --text-secondary: #e6e6e6;
+  --text-on-accent: #ffffff;
+  --border-color: rgba(255, 255, 255, 0.06);
+  --shadow: rgba(0, 0, 0, 0.6);
 }
 
 * {
@@ -156,10 +156,10 @@ p {
   position: sticky;
   top: 0;
   z-index: 60;
-  background: var(--bg);
-  backdrop-filter: blur(6px);
-  box-shadow: 0 4px 18px var(--shadow);
-  border-bottom: 1px solid var(--border-color);
+  background: var(--blue); /* prominent blue navbar */
+  color: var(--text-on-accent);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  border-bottom: 4px solid var(--red); /* red accent line */
 }
 
 .topHeader {
@@ -571,19 +571,43 @@ section {
 
 /* ---------- Footer ---------- */
 .footer {
-  background: var(--bg-secondary);
+  background: var(--darkgrey); /* dark grey footer */
   padding: 40px 20px;
   text-align: center;
-  color: var(--text-secondary);
-  border-top: 1px solid var(--border-color);
+  color: var(--text-on-accent);
+  border-top: 4px solid var(--red);
 }
 
 .footer a {
-  color: var(--blue);
+  color: var(--red);
 }
 
 .footer a:hover {
-  color: var(--red);
+  color: var(--blue);
+}
+
+/* Header-specific overrides so text is readable on blue */
+.header .logoSection h1,
+.header .logoSection span,
+.header .nav a,
+.header .themeToggle,
+.header .menuBtn {
+  color: var(--text-on-accent);
+}
+
+.header .nav a:hover {
+  background: rgba(255,255,255,0.06);
+  color: var(--text-on-accent);
+}
+
+.header .themeToggle {
+  border-color: rgba(255,255,255,0.18);
+}
+
+/* Ensure buttons on header use white text */
+.header .primaryBtn,
+.header .secondaryBtn {
+  color: var(--text-on-accent);
 }
 
 /* ---------- Responsive tweaks ---------- */
