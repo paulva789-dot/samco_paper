@@ -10,14 +10,14 @@
   --darkgrey: #333333; /* brand dark grey */
   --lightgrey: #f5f7fa;
 
-  /* Light mode theme (text: black on white) */
-  --bg: #ffffff;
-  --bg-secondary: #f8fafc;
-  --text-primary: #000000; /* black for body text in light mode */
-  --text-secondary: #333333;
+  /* Base theme: ensure text is always white */
+  --bg: var(--darkgrey); /* make main background dark so white text is visible */
+  --bg-secondary: #2a2a2a;
+  --text-primary: #ffffff; /* white for body text in all themes per request */
+  --text-secondary: rgba(255,255,255,0.85);
   --text-on-accent: #ffffff; /* white text on blue/red backgrounds */
-  --border-color: rgba(0, 0, 0, 0.08);
-  --shadow: rgba(0, 0, 0, 0.06);
+  --border-color: rgba(255,255,255,0.06);
+  --shadow: rgba(0, 0, 0, 0.6);
 
   --max-width: 1200px;
   --radius: 14px;
