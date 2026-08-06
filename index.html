@@ -3,7 +3,54 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>samco_paper</title>
+
+    <title>Samco Paper Company Ltd — Quality Paper Merchants in Cameroon</title>
+    <meta
+      name="description"
+      content="Samco Paper Company Ltd is one of Cameroon's leading paper merchants, supplying bond paper, newsprint, cardboard, photocopy paper and exercise books since 1992."
+    />
+    <meta name="theme-color" content="#780000" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- Social sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Samco Paper Company Ltd" />
+    <meta
+      property="og:title"
+      content="Samco Paper Company Ltd — Quality Paper Merchants in Cameroon"
+    />
+    <meta
+      property="og:description"
+      content="Quality paper products for the printing, publishing, packaging and stationery industries. Five depots and a conversion factory across Cameroon."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Apply the saved theme before first paint to avoid a flash of the wrong theme -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var theme =
+            stored ||
+            (window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light");
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -3,6 +3,7 @@ import type { Variant } from "framer-motion";
 import type { ReactNode } from "react";
 
 type AnimationType = "fade-up" | "zoom-in" | "slide-left" | "slide-right" | "fade";
+type AsElement = "div" | "li" | "article" | "section";
 
 interface RevealProps {
   children: ReactNode;
@@ -10,36 +11,53 @@ interface RevealProps {
   delay?: number;
   duration?: number;
   className?: string;
+  /** Element the wrapper renders as — use "li" inside lists to keep markup valid. */
+  as?: AsElement;
 }
 
 const variants: Record<AnimationType, { hidden: Variant; visible: Variant }> = {
   "fade-up": {
-    hidden: { opacity: 0, y: 50 },
+    hidden: { opacity: 0, y: 32 },
     visible: { opacity: 1, y: 0 }
   },
   "zoom-in": {
-    hidden: { opacity: 0, scale: 0.8 },
+    hidden: { opacity: 0, scale: 0.94 },
     visible: { opacity: 1, scale: 1 }
   },
   "slide-left": {
-    hidden: { opacity: 0, x: 80 },
+    hidden: { opacity: 0, x: 48 },
     visible: { opacity: 1, x: 0 }
   },
   "slide-right": {
-    hidden: { opacity: 0, x: -80 },
+    hidden: { opacity: 0, x: -48 },
     visible: { opacity: 1, x: 0 }
   },
-  "fade": {
+  fade: {
     hidden: { opacity: 0 },
     visible: { opacity: 1 }
   }
 };
 
-function Reveal({ children, type = "fade-up", delay = 0, duration = 0.8, className }: RevealProps) {
+const elements = {
+  div: motion.div,
+  li: motion.li,
+  article: motion.article,
+  section: motion.section
+} as const;
+
+function Reveal({
+  children,
+  type = "fade-up",
+  delay = 0,
+  duration = 0.6,
+  className,
+  as = "div"
+}: RevealProps) {
   const variant = variants[type];
+  const Element = elements[as];
 
   return (
-    <motion.div
+    <Element
       className={className}
       initial="hidden"
       whileInView="visible"
@@ -53,7 +71,7 @@ function Reveal({ children, type = "fade-up", delay = 0, duration = 0.8, classNa
       }}
     >
       {children}
-    </motion.div>
+    </Element>
   );
 }
 

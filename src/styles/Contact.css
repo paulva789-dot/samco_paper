@@ -1,522 +1,233 @@
-.contactPage{
-    width:100%;
-    overflow:hidden;
-    background:#fafcff;
-}
-
-
-/* =========================
-CONTACT HERO
-========================= */
-
-
-.contactHero{
-    height:45vh;
-    background:linear-gradient(135deg, #f0f6ff 0%, #e0ecfa 50%, #fafcff 100%);
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    padding:20px;
-}
-
-.contactHero h1{
-    font-size:52px;
-    font-weight:800;
-    color:#2d2d3a;
-}
-
-.contactHero p{
-    font-size:22px;
-    margin-top:15px;
-    color:#0056B3;
-    font-weight:600;
-}
-
-
-
-
-/* =========================
-INTRO
-========================= */
-
-
-.contactIntro{
-    padding:70px 10%;
-    text-align:center;
-    background:#ffffff;
-}
-
-.contactIntro h2{
-    color:#0056B3;
-    font-size:40px;
-    margin-bottom:20px;
-    position:relative;
-    padding-bottom:15px;
-    display:inline-block;
-}
-
-.contactIntro h2::after{
-    content:"";
-    position:absolute;
-    bottom:0;
-    left:50%;
-    transform:translateX(-50%);
-    width:60px;
-    height:4px;
-    background:#D62828;
-    border-radius:2px;
-}
-
-.contactIntro p{
-    color:#4a4a6a;
-    max-width:900px;
-    margin:auto;
-    font-size:18px;
-    line-height:1.8;
-}
-
-
-
-
-/* =========================
-CONTACT CONTAINER
-========================= */
-
-
-.contactContainer{
-    padding:70px 8%;
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:50px;
-    background:#f0f6ff;
-}
-
-
-
-
-/* =========================
-FORM
-========================= */
-
-
-.contactForm{
-    background:#ffffff;
-    padding:40px;
-    border-radius:25px;
-    box-shadow:0 10px 30px rgba(0,0,0,.1);
-}
-
-.contactForm h2{
-    color:#0056B3;
-    margin-bottom:30px;
-    font-size:32px;
-}
-
-.contactForm form{
-    display:flex;
-    flex-direction:column;
-    gap:20px;
-}
-
-.contactForm label{
-    color:#4a4a6a;
-    font-weight:600;
-    font-size:15px;
-}
-
-.contactForm input,
-.contactForm textarea,
-.contactForm select{
-    padding:16px;
-    border-radius:12px;
-    border:1px solid #dce8f5;
-    font-size:16px;
-    outline:none;
-    background:#fafcff;
-    transition:.3s;
-}
-
-.contactForm input:focus,
-.contactForm textarea:focus,
-.contactForm select:focus{
-    border-color:#0056B3;
-    box-shadow:0 0 10px rgba(0,86,179,.2);
-    background:#ffffff;
-}
-
-.contactForm button{
-    padding:16px;
-    background:#0056B3;
-    color:white;
-    border:none;
-    border-radius:30px;
-    font-size:18px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:.4s;
-}
-
-.contactForm button:hover{
-    background:#D62828;
-    transform:translateY(-5px);
-    box-shadow:0 12px 25px rgba(214,40,40,.3);
-}
-
-
-
-
-/* =========================
-OFFICES
-========================= */
-
-
-.officeDetails h2{
-    color:#0056B3;
-    font-size:32px;
-    margin-bottom:25px;
-}
-
-.officePanel{
-    background:#ffffff;
-    padding:30px;
-    border-radius:20px;
-    border-left:5px solid #0056B3;
-    box-shadow:0 8px 20px rgba(0,0,0,.08);
-    transition:.4s;
-}
-
-.officePanel:hover{
-    transform:translateX(10px);
-    border-left-color:#D62828;
-}
-
-.officePanel h3{
-    color:#0056B3;
-    margin-bottom:15px;
-    font-size:24px;
-}
-
-.officePanel h4{
-    color:#0056B3;
-    margin-top:20px;
-    margin-bottom:8px;
-}
-
-.officePanel p{
-    color:#4a4a6a;
-    line-height:1.7;
-}
-
-
-
-
-/* =========================
-SOCIAL MEDIA
-========================= */
-
-
-.socialSection{
-    padding:70px 20px;
-    text-align:center;
-    background:#ffffff;
-}
+/* =========================================================
+   CONTACT
+   ========================================================= */
 
-.socialSection h2{
-    color:#0056B3;
-    font-size:40px;
-    position:relative;
-    padding-bottom:15px;
-    display:inline-block;
+.contactContainer {
+  background: var(--bg-alt);
+  border-block: 1px solid var(--border);
+  padding: var(--section-y) var(--gutter);
 }
 
-.socialSection h2::after{
-    content:"";
-    position:absolute;
-    bottom:0;
-    left:50%;
-    transform:translateX(-50%);
-    width:60px;
-    height:4px;
-    background:#D62828;
-    border-radius:2px;
+[data-theme="dark"] .contactContainer {
+  background: var(--surface-inverse);
 }
 
-.socialIcons{
-    margin-top:35px;
-    display:flex;
-    justify-content:center;
-    gap:25px;
+.contactInner {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
 }
 
-.socialIcons a{
-    width:60px;
-    height:60px;
-    background:#f0f6ff;
-    color:#0056B3;
-    border:2px solid #dce8f5;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:28px;
-    cursor:pointer;
-    transition:.4s;
-}
-
-.socialIcons a:hover{
-    background:#D62828;
-    color:white;
-    border-color:#D62828;
-    transform:translateY(-10px);
-    box-shadow:0 12px 25px rgba(214,40,40,.25);
-}
-
-
-
-
-/* =========================
-NEWSLETTER
-========================= */
-
-
-.newsletter{
-    padding:80px 20px;
-    text-align:center;
-    background:#f0f6ff;
-    border-top:1px solid #dce8f5;
-}
-
-.newsletter h2{
-    font-size:40px;
-    color:#0056B3;
-}
-
-.newsletter p{
-    margin:20px 0;
-    font-size:18px;
-    color:#4a4a6a;
-}
+/* ---------- FORM ---------- */
 
-.newsletter div{
-    display:flex;
-    justify-content:center;
-    gap:10px;
+.contactForm {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  box-shadow: var(--shadow-sm);
 }
 
-.newsletter input{
-    width:350px;
-    padding:15px 20px;
-    border:2px solid #0056B3;
-    border-radius:30px;
-    outline:none;
-    background:#ffffff;
-    font-size:16px;
+.contactForm h2 {
+  font-size: var(--fs-xl);
+  margin-bottom: var(--space-5);
 }
 
-.newsletter button{
-    padding:15px 30px;
-    border:none;
-    border-radius:30px;
-    background:#0056B3;
-    color:white;
-    font-weight:bold;
-    cursor:pointer;
-    font-size:16px;
-    transition:.4s;
+.contactForm form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
-.newsletter button:hover{
-    background:#D62828;
-    transform:translateY(-5px);
-    box-shadow:0 12px 25px rgba(214,40,40,.3);
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
 }
-
-
-
-
-/* =========================
-RESPONSIVE
-========================= */
-
 
-@media(max-width:1000px){
-    .contactContainer{
-        grid-template-columns:1fr;
-    }
+.formHint {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
 }
 
-@media(max-width:600px){
-    .contactHero h1{
-        font-size:35px;
-    }
-    .contactHero p{
-        font-size:16px;
-    }
-    .contactContainer{
-        padding:40px 20px;
-    }
-    .contactForm{
-        padding:25px;
-    }
-    .socialIcons{
-        gap:15px;
-    }
-    .newsletter div{
-        flex-direction:column;
-        align-items:center;
-    }
-    .newsletter input{
-        width:90%;
-    }
+.contactForm .btn {
+  margin-top: var(--space-2);
 }
 
-/* =========================
-DARK MODE
-========================= */
+/* ---------- OFFICE PANEL ---------- */
 
-[data-theme="dark"] .contactPage{
-    background:#1a1d24;
+.officeDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  position: sticky;
+  top: calc(var(--space-9) + var(--space-4));
 }
 
-[data-theme="dark"] .contactHero{
-    background:linear-gradient(135deg, #1a1d24 0%, #232833 50%, #1a1d24 100%);
+.officeDetails h2 {
+  font-size: var(--fs-xl);
 }
 
-[data-theme="dark"] .contactHero h1{
-    color:#e8ecf4;
+.officePanel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-xs);
 }
 
-[data-theme="dark"] .contactHero p{
-    color:#4a90d9;
+.officePanel h3 {
+  font-size: var(--fs-lg);
+  margin-bottom: var(--space-2);
 }
 
-[data-theme="dark"] .contactIntro{
-    background:#1a1d24;
+.officePanel > p {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
 }
 
-[data-theme="dark"] .contactIntro h2{
-    color:#4a90d9;
+.officeMeta {
+  margin-top: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
-[data-theme="dark"] .contactIntro p{
-    color:#a0a8b8;
+.officeMeta dt {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2px;
 }
 
-[data-theme="dark"] .contactContainer{
-    background:#232833;
+.officeMeta dd {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-strong);
+  line-height: var(--lh-snug);
 }
 
-[data-theme="dark"] .contactForm{
-    background:#1a1d24;
-    box-shadow:0 10px 30px rgba(0,0,0,.3);
+.officeMeta a {
+  color: var(--primary);
 }
 
-[data-theme="dark"] .contactForm h2{
-    color:#4a90d9;
+.officeMeta a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-[data-theme="dark"] .contactForm label{
-    color:#a0a8b8;
-}
-
-[data-theme="dark"] .contactForm input,
-[data-theme="dark"] .contactForm textarea,
-[data-theme="dark"] .contactForm select{
-    background:#232833;
-    border:1px solid #2e3440;
-    color:#e8ecf4;
-}
+/* ---------- SOCIAL ---------- */
 
-[data-theme="dark"] .contactForm input:focus,
-[data-theme="dark"] .contactForm textarea:focus,
-[data-theme="dark"] .contactForm select:focus{
-    border-color:#4a90d9;
-    box-shadow:0 0 10px rgba(74,144,217,.2);
-    background:#232833;
+.socialSection {
+  padding: var(--section-y) var(--gutter);
+  text-align: center;
 }
 
-[data-theme="dark"] .contactForm button{
-    background:#4a90d9;
+.socialIcons {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
 }
 
-[data-theme="dark"] .contactForm button:hover{
-    background:#ff6b6b;
-    box-shadow:0 12px 25px rgba(255,107,107,.3);
+.socialIcons a {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--primary);
+  font-size: 1.35rem;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease), transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
 }
 
-[data-theme="dark"] .officeDetails h2{
-    color:#4a90d9;
+.socialIcons a:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--text-on-primary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
 }
 
-[data-theme="dark"] .officePanel{
-    background:#1a1d24;
-    border-left:5px solid #4a90d9;
-    box-shadow:0 8px 20px rgba(0,0,0,.3);
-}
+/* ---------- NEWSLETTER ---------- */
 
-[data-theme="dark"] .officePanel:hover{
-    border-left-color:#ff6b6b;
+.newsletter {
+  padding: var(--section-y) var(--gutter);
+  text-align: center;
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
 }
 
-[data-theme="dark"] .officePanel h3{
-    color:#4a90d9;
+[data-theme="dark"] .newsletter {
+  background: var(--surface-inverse);
 }
 
-[data-theme="dark"] .officePanel h4{
-    color:#4a90d9;
+.newsletter h2 {
+  font-size: var(--fs-3xl);
 }
 
-[data-theme="dark"] .officePanel p{
-    color:#a0a8b8;
+.newsletter p {
+  margin: var(--space-4) auto 0;
+  max-width: 52ch;
+  color: var(--text-muted);
 }
 
-[data-theme="dark"] .socialSection{
-    background:#1a1d24;
+.newsletterForm {
+  margin: var(--space-6) auto 0;
+  max-width: 520px;
+  display: flex;
+  gap: var(--space-3);
 }
 
-[data-theme="dark"] .socialSection h2{
-    color:#4a90d9;
+.newsletterForm .input {
+  border-radius: var(--radius-pill);
+  background: var(--surface);
 }
 
-[data-theme="dark"] .socialIcons a{
-    background:#232833;
-    color:#4a90d9;
-    border:2px solid #2e3440;
+.newsletterForm .btn {
+  flex-shrink: 0;
 }
 
-[data-theme="dark"] .socialIcons a:hover{
-    background:#ff6b6b;
-    color:white;
-    border-color:#ff6b6b;
-    box-shadow:0 12px 25px rgba(255,107,107,.25);
+.newsletterStatus {
+  margin-top: var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--success);
 }
 
-[data-theme="dark"] .newsletter{
-    background:#232833;
-    border-top:1px solid #2e3440;
+[data-theme="dark"] .newsletterStatus {
+  color: #7fd0a6;
 }
 
-[data-theme="dark"] .newsletter h2{
-    color:#4a90d9;
-}
+/* ---------- RESPONSIVE ---------- */
 
-[data-theme="dark"] .newsletter p{
-    color:#a0a8b8;
-}
+@media (max-width: 1000px) {
+  .contactInner {
+    grid-template-columns: 1fr;
+  }
 
-[data-theme="dark"] .newsletter input{
-    background:#1a1d24;
-    border-color:#4a90d9;
-    color:#e8ecf4;
+  .officeDetails {
+    position: static;
+  }
 }
 
-[data-theme="dark"] .newsletter button{
-    background:#4a90d9;
-}
+@media (max-width: 560px) {
+  .formRow {
+    grid-template-columns: 1fr;
+  }
 
-[data-theme="dark"] .newsletter button:hover{
-    background:#ff6b6b;
-    box-shadow:0 12px 25px rgba(255,107,107,.3);
+  .newsletterForm {
+    flex-direction: column;
+  }
 }

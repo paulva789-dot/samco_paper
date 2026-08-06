@@ -11,26 +11,34 @@ import About from "./pages/About";
 import Products from "./pages/Products";
 import Locations from "./pages/Locations";
 import Contact from "./pages/Contact";
+import NotFound from "./pages/NotFound";
 
 function App() {
   const location = useLocation();
 
+  /* Land at the top of every new page, respecting reduced-motion preferences. */
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme") || "light";
-    document.documentElement.setAttribute("data-theme", savedTheme);
-  }, []);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  }, [location.pathname]);
 
   return (
     <>
+      <a className="skipLink" href="#main">
+        Skip to main content
+      </a>
+
       <Navbar />
 
       <AnimatePresence mode="wait">
         <motion.div
+          className="pageShell"
           key={location.pathname}
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
+          exit={{ opacity: 0, y: -16 }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
         >
           <Routes location={location}>
             <Route path="/" element={<Home />} />
@@ -38,6 +46,7 @@ function App() {
             <Route path="/products" element={<Products />} />
             <Route path="/locations" element={<Locations />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </motion.div>
       </AnimatePresence>
