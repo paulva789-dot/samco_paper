@@ -1,45 +1,49 @@
-
 import factory from "../assets/images/About.jpg";
+import Reveal from "../components/Reveal";
+import CountUp from "../components/CountUp";
 import "../styles/Home.css";
 
 function Home() {
   return (
     <main className="home">
-
-      {/* HERO SECTION - removed background image per request */}
-
+      {/* HERO SECTION */}
       <section className="hero">
         <div className="heroContent">
-          <h3>WELCOME TO</h3>
+          <Reveal type="fade-up">
+            <h3>WELCOME TO</h3>
+          </Reveal>
 
-          <h1>
-            <span> SAMCO PAPER </span>
-            <span>COMPANY LTD</span>
-          </h1>
+          <Reveal type="fade-up" delay={0.2}>
+            <h1>
+              <span> SAMCO PAPER </span>
+              <span>COMPANY LTD</span>
+            </h1>
+          </Reveal>
 
-          <p>
-            One of Cameroon's leading paper merchants supplying quality
-            paper products since 1992.
-          </p>
+          <Reveal type="fade-up" delay={0.4}>
+            <p>
+              One of Cameroon's leading paper merchants supplying quality
+              paper products since 1992.
+            </p>
+          </Reveal>
 
-          <div className="heroButtons">
-            <a href="/products" className="primaryBtn">
-              Explore Products
-            </a>
+          <Reveal type="fade-up" delay={0.6}>
+            <div className="heroButtons">
+              <a href="/products" className="primaryBtn btn-ripple">
+                Explore Products
+              </a>
 
-            <a href="/contact" className="secondaryBtn">
-              Contact Us
-            </a>
-          </div>
+              <a href="/contact" className="secondaryBtn btn-ripple">
+                Contact Us
+              </a>
+            </div>
+          </Reveal>
         </div>
       </section>
 
       {/* WELCOME */}
-
       <section className="welcomeSection">
-
-        <div className="welcomeText">
-
+        <Reveal type="slide-right" className="welcomeText">
           <h2>Welcome to Samco Paper!</h2>
 
           <p>
@@ -86,87 +90,84 @@ function Home() {
             levels of service backed by a massive, carefully selected product
             range.
           </p>
+        </Reveal>
 
-        </div>
-
-        <div className="welcomeImage">
-
+        <Reveal type="slide-left" className="welcomeImage img-zoom">
           <img src={factory} alt="Factory" />
-
-        </div>
-
+        </Reveal>
       </section>
 
       {/* STATISTICS */}
-
       <section className="stats">
-
-        <div className="statCard">
-          <h2>34+</h2>
+        <Reveal type="zoom-in" className="statCard card-hover">
+          <h2>
+            <CountUp end={34} suffix="+" />
+          </h2>
           <p>Years of Experience</p>
-        </div>
+        </Reveal>
 
-        <div className="statCard">
-          <h2>5</h2>
+        <Reveal type="zoom-in" delay={0.15} className="statCard card-hover">
+          <h2>
+            <CountUp end={5} />
+          </h2>
           <p>Sales Depots</p>
-        </div>
+        </Reveal>
 
-        <div className="statCard">
-          <h2>15+</h2>
+        <Reveal type="zoom-in" delay={0.3} className="statCard card-hover">
+          <h2>
+            <CountUp end={15} suffix="+" />
+          </h2>
           <p>Product Categories</p>
-        </div>
+        </Reveal>
 
-        <div className="statCard">
-          <h2>1000+</h2>
+        <Reveal type="zoom-in" delay={0.45} className="statCard card-hover">
+          <h2>
+            <CountUp end={1000} suffix="+" />
+          </h2>
           <p>Satisfied Customers</p>
-        </div>
-
+        </Reveal>
       </section>
 
       {/* WHY CHOOSE */}
-
       <section className="why">
-
-        <h2>Why Choose Samco Paper?</h2>
+        <Reveal type="fade-up">
+          <h2>Why Choose Samco Paper?</h2>
+        </Reveal>
 
         <div className="whyGrid">
-
-          <div className="whyCard">
+          <Reveal type="fade-up" delay={0.1} className="whyCard card-hover">
             <h3>Premium Quality</h3>
             <p>
               We provide internationally recognized paper products suitable
               for every printing and stationery requirement.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="whyCard">
+          <Reveal type="fade-up" delay={0.2} className="whyCard card-hover">
             <h3>Nationwide Distribution</h3>
             <p>
               Five strategically located branches ensure quick delivery across
               Cameroon.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="whyCard">
+          <Reveal type="fade-up" delay={0.3} className="whyCard card-hover">
             <h3>Trusted Since 1992</h3>
             <p>
               Over three decades of excellence serving businesses,
               organizations and individuals.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="whyCard">
+          <Reveal type="fade-up" delay={0.4} className="whyCard card-hover">
             <h3>Affordable Pricing</h3>
             <p>
               High-quality products at competitive prices for wholesale and
               retail customers.
             </p>
-          </div>
-
+          </Reveal>
         </div>
-
       </section>
-
     </main>
   );
 }

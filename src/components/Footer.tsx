@@ -42,27 +42,27 @@ paper products since 1992.
 <div className="footerSocial">
 
 
-<a>
+<a className="card-hover">
 <FaFacebook/>
 </a>
 
 
-<a>
+<a className="card-hover">
 <FaLinkedin/>
 </a>
 
 
-<a>
+<a className="card-hover">
 <FaTwitter/>
 </a>
 
 
-<a>
+<a className="card-hover">
 <FaInstagram/>
 </a>
 
 
-<a>
+<a className="card-hover">
 <FaWhatsapp/>
 </a>
 

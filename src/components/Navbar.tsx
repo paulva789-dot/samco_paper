@@ -41,7 +41,7 @@ function Navbar() {
 
         <div className="headerRight">
           <button
-            className="themeToggle"
+            className="themeToggle btn-ripple"
             onClick={toggleTheme}
             title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
           >
@@ -50,7 +50,7 @@ function Navbar() {
           </button>
 
           <button
-            className="menuBtn"
+            className="menuBtn btn-ripple"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
           >

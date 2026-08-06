@@ -8,19 +8,17 @@ import {
   FaWhatsapp
 } from "react-icons/fa";
 
-
-
 import Loader from "../components/Loader";
+import Reveal from "../components/Reveal";
 import "../styles/Contact.css";
 
-function Contact(){
-
-  const [formData,setFormData]=useState({
-    name:"",
-    email:"",
-    phone:"",
-    company:"",
-    message:""
+function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    company: "",
+    message: ""
   });
 
   const offices = [
@@ -66,10 +64,10 @@ function Contact(){
     }
   ];
 
-  const [selectedOffice,setSelectedOffice] = useState(offices[0].id);
-  const [isSubmitting,setIsSubmitting] = useState(false);
-  const [successMessage,setSuccessMessage] = useState("");
-  const [errorMessage,setErrorMessage] = useState("");
+  const [selectedOffice, setSelectedOffice] = useState(offices[0].id);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({
@@ -84,7 +82,7 @@ function Contact(){
     setSuccessMessage("");
     setErrorMessage("");
 
-    try{
+    try {
       const payload = {
         office: selectedOffice,
         ...formData
@@ -96,266 +94,132 @@ function Contact(){
         body: JSON.stringify(payload)
       });
 
-      if(!res.ok){
+      if (!res.ok) {
         const err = await res.text();
         throw new Error(err || 'Failed to send message');
       }
 
       setSuccessMessage('Your message was sent. A confirmation email has been dispatched to the selected office.');
-      setFormData({ name:'', email:'', phone:'', company:'', message:'' });
-    }catch(err: unknown){
+      setFormData({ name: '', email: '', phone: '', company: '', message: '' });
+    } catch (err: unknown) {
       console.error(err);
       const errMsg = err instanceof Error ? err.message : String(err);
       setErrorMessage(errMsg || 'An unexpected error occurred');
-    }finally{
+    } finally {
       setIsSubmitting(false);
     }
   };
 
-  const office = offices.find(o=>o.id===selectedOffice) || offices[0];
-
-
-
-return(
-
-
-<main className="contactPage">
-
-
-
-{/* HERO */}
-
-
-<section className="contactHero">
-
-
-<h1>
-Contact Samco Paper
-</h1>
-
-
-<p>
-We are always ready to assist you
-</p>
-
-
-</section>
-
-
-
-
-
-{/* INTRO */}
-
-
-<section className="contactIntro">
-
-
-<h2>
-Get In Touch
-</h2>
-
-
-<p>
-
-You are always welcome to contact Samco Paper with your questions.
-Have a look at our office locations, give us a call or send us an email.
-
-</p>
-
-
-</section>
-
-
-
-
-
-
-{/* CONTACT AREA */}
-
-
-<section className="contactContainer">
-
-
-
-
-
-{/* FORM */}
-
-
-<div className="contactForm">
-
-
-<h2>
-Send Us A Message
-</h2>
-
-
-
-<form onSubmit={handleSubmit}>
-
-  <label htmlFor="office">Which office should receive this message?</label>
-  <select name="officeSelect" id="office" value={selectedOffice} onChange={(e)=>setSelectedOffice(e.target.value as string)} style={{width:'100%',padding:12,borderRadius:10,margin:'10px 0'}}>
-    {offices.map(o=> <option key={o.id} value={o.id}>{o.name}</option>)}
-  </select>
-
-  <input type="text" name="name" placeholder="Your Name" value={formData.name} onChange={handleChange} required />
-
-  <input type="email" name="email" placeholder="Email Address" value={formData.email} onChange={handleChange} required />
-
-  <input type="text" name="phone" placeholder="Phone Number" value={formData.phone} onChange={handleChange} />
-
-  <input type="text" name="company" placeholder="Company Name" value={formData.company} onChange={handleChange} />
-
-  <textarea name="message" placeholder="Your Message" rows={6} value={formData.message} onChange={handleChange} required />
-
-  {isSubmitting ? <Loader/> : <button type="submit">Send Message</button>}
-
-  {successMessage && <p style={{color:'green',marginTop:12}}>{successMessage}</p>}
-  {errorMessage && <p style={{color:'red',marginTop:12}}>{errorMessage}</p>}
-
-</form>
-
-
-
-</div>
-
-
-
-
-
-
-
-{/* OFFICE DETAILS */}
-
-
-
-<div className="officeDetails">
-  <h2>Office Information</h2>
-  <div className="officePanel">
-    <h3>{office.name}</h3>
-    <p>{office.description}</p>
-    <h4>Address</h4>
-    <p>{office.address}</p>
-    <h4>Contact</h4>
-    <p>{office.phone}</p>
-    <p>Email: {office.email}</p>
-  </div>
-</div>
-
-
-</section>
-
-
-
-
-
-
-
-
-{/* SOCIAL MEDIA */}
-
-
-
-<section className="socialSection">
-
-
-<h2>
-Connect With Us
-</h2>
-
-
-
-<div className="socialIcons">
-
-
-<a>
-<FaFacebook/>
-</a>
-
-
-<a>
-<FaLinkedin/>
-</a>
-
-
-
-<a>
-<FaTwitter/>
-</a>
-
-
-
-<a>
-<FaInstagram/>
-</a>
-
-
-
-<a>
-<FaWhatsapp/>
-</a>
-
-
-
-</div>
-
-
-</section>
-
-
-
-
-
-
-
-{/* NEWSLETTER */}
-
-
-<section className="newsletter">
-
-
-<h2>
-Subscribe To Our Newsletter
-</h2>
-
-
-<p>
-Receive updates about new products and company information.
-</p>
-
-
-<div>
-
-
-<input 
-type="email"
-placeholder="Enter your email"
-/>
-
-
-<button>
-Subscribe
-</button>
-
-
-</div>
-
-
-</section>
-
-
-
-
-
-
-</main>
-
-
-);
-
-
+  const office = offices.find((o) => o.id === selectedOffice) || offices[0];
+
+  return (
+    <main className="contactPage">
+      {/* HERO */}
+      <section className="contactHero">
+        <Reveal type="fade-up">
+          <h1>Contact Samco Paper</h1>
+          <p>We are always ready to assist you</p>
+        </Reveal>
+      </section>
+
+      {/* INTRO */}
+      <section className="contactIntro">
+        <Reveal type="fade-up">
+          <h2>Get In Touch</h2>
+          <p>
+            You are always welcome to contact Samco Paper with your questions.
+            Have a look at our office locations, give us a call or send us an email.
+          </p>
+        </Reveal>
+      </section>
+
+      {/* CONTACT AREA */}
+      <section className="contactContainer">
+        {/* FORM */}
+        <Reveal type="slide-right" className="contactForm card-hover">
+          <h2>Send Us A Message</h2>
+
+          <form onSubmit={handleSubmit}>
+            <label htmlFor="office">Which office should receive this message?</label>
+            <select
+              name="officeSelect"
+              id="office"
+              value={selectedOffice}
+              onChange={(e) => setSelectedOffice(e.target.value as string)}
+              style={{ width: '100%', padding: 12, borderRadius: 10, margin: '10px 0' }}
+            >
+              {offices.map((o) => (
+                <option key={o.id} value={o.id}>{o.name}</option>
+              ))}
+            </select>
+
+            <input type="text" name="name" placeholder="Your Name" value={formData.name} onChange={handleChange} required />
+            <input type="email" name="email" placeholder="Email Address" value={formData.email} onChange={handleChange} required />
+            <input type="text" name="phone" placeholder="Phone Number" value={formData.phone} onChange={handleChange} />
+            <input type="text" name="company" placeholder="Company Name" value={formData.company} onChange={handleChange} />
+            <textarea name="message" placeholder="Your Message" rows={6} value={formData.message} onChange={handleChange} required />
+
+            {isSubmitting ? <Loader /> : <button type="submit" className="btn-ripple">Send Message</button>}
+
+            {successMessage && <p style={{ color: 'green', marginTop: 12 }}>{successMessage}</p>}
+            {errorMessage && <p style={{ color: 'red', marginTop: 12 }}>{errorMessage}</p>}
+          </form>
+        </Reveal>
+
+        {/* OFFICE DETAILS */}
+        <Reveal type="slide-left" className="officeDetails">
+          <h2>Office Information</h2>
+          <div className="officePanel card-hover">
+            <h3>{office.name}</h3>
+            <p>{office.description}</p>
+            <h4>Address</h4>
+            <p>{office.address}</p>
+            <h4>Contact</h4>
+            <p>{office.phone}</p>
+            <p>Email: {office.email}</p>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* SOCIAL MEDIA */}
+      <section className="socialSection">
+        <Reveal type="fade-up">
+          <h2>Connect With Us</h2>
+        </Reveal>
+
+        <div className="socialIcons">
+          <Reveal type="zoom-in" delay={0.1}>
+            <a className="card-hover"><FaFacebook /></a>
+          </Reveal>
+          <Reveal type="zoom-in" delay={0.2}>
+            <a className="card-hover"><FaLinkedin /></a>
+          </Reveal>
+          <Reveal type="zoom-in" delay={0.3}>
+            <a className="card-hover"><FaTwitter /></a>
+          </Reveal>
+          <Reveal type="zoom-in" delay={0.4}>
+            <a className="card-hover"><FaInstagram /></a>
+          </Reveal>
+          <Reveal type="zoom-in" delay={0.5}>
+            <a className="card-hover"><FaWhatsapp /></a>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* NEWSLETTER */}
+      <section className="newsletter">
+        <Reveal type="zoom-in">
+          <h2>Subscribe To Our Newsletter</h2>
+          <p>Receive updates about new products and company information.</p>
+
+          <div>
+            <input type="email" placeholder="Enter your email" />
+            <button className="btn-ripple">Subscribe</button>
+          </div>
+        </Reveal>
+      </section>
+    </main>
+  );
 }
-
 
 export default Contact;
