@@ -110,6 +110,10 @@
   max-width: var(--prose-max);
 }
 
+.welcomeActions {
+  margin-top: var(--space-2);
+}
+
 .welcomeImage {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);

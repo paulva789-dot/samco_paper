@@ -1,20 +1,26 @@
 import { Routes, Route, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollTop from "./components/ScrollTop";
-
+import Loader from "./components/Loader";
 import Home from "./pages/Home";
-import About from "./pages/About";
-import Products from "./pages/Products";
-import Locations from "./pages/Locations";
-import Contact from "./pages/Contact";
-import NotFound from "./pages/NotFound";
+import { useLanguage } from "./i18n/useLanguage";
+
+/* Home ships in the main bundle; the rest are fetched on demand. */
+const About = lazy(() => import("./pages/About"));
+const Products = lazy(() => import("./pages/Products"));
+const Locations = lazy(() => import("./pages/Locations"));
+const Gallery = lazy(() => import("./pages/Gallery"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Privacy = lazy(() => import("./pages/Privacy"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 function App() {
   const location = useLocation();
+  const { t } = useLanguage();
 
   /* Land at the top of every new page, respecting reduced-motion preferences. */
   useEffect(() => {
@@ -26,7 +32,7 @@ function App() {
   return (
     <>
       <a className="skipLink" href="#main">
-        Skip to main content
+        {t.common.skipToContent}
       </a>
 
       <Navbar />
@@ -40,14 +46,18 @@ function App() {
           exit={{ opacity: 0, y: -16 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
         >
-          <Routes location={location}>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/products" element={<Products />} />
-            <Route path="/locations" element={<Locations />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <Suspense fallback={<Loader overlay label={t.common.loading} />}>
+            <Routes location={location}>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/products" element={<Products />} />
+              <Route path="/locations" element={<Locations />} />
+              <Route path="/gallery" element={<Gallery />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
         </motion.div>
       </AnimatePresence>
 

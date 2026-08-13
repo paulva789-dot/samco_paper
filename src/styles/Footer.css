@@ -130,6 +130,16 @@
   color: rgba(253, 240, 213, 0.62);
 }
 
+.footerLegal a {
+  color: rgba(253, 240, 213, 0.82);
+}
+
+.footerLegal a:hover {
+  color: var(--cream);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 900px) {
   .footerContainer {
     grid-template-columns: repeat(2, 1fr);

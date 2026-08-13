@@ -1,189 +1,200 @@
-import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { useMemo } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { FaSearch } from "react-icons/fa";
 
-import bondPaper from "../assets/products/bond-paper.jpg";
-import newsprint from "../assets/products/newsprint.jpg";
-import cardboard from "../assets/products/cardboard.jpg";
-import artPaper from "../assets/products/art-paper.jpg";
-import foldingBoard from "../assets/products/folding-board.jpg";
-import greyBoard from "../assets/products/grey-board.jpg";
-import exerciseBook from "../assets/products/exercise-book.jpg";
+import { categories, products } from "../data/products";
+import type { CategoryId } from "../data/products";
 import Reveal from "../components/Reveal";
+import { useLanguage } from "../i18n/useLanguage";
+import { usePageMeta } from "../seo/usePageMeta";
 import "../styles/Products.css";
 
-const products = [
-  {
-    name: "Woodfree Bond Paper (Papier Offset)",
-    category: "Printing Paper",
-    image: bondPaper,
-    stock: 4500,
-    description:
-      "High quality offset paper suitable for printing, publishing and office documents."
-  },
-  {
-    name: "Newsprint Paper (Papier Journal)",
-    category: "Printing Paper",
-    image: newsprint,
-    stock: 3200,
-    description:
-      "Reliable paper solution for newspapers, magazines and large volume printing."
-  },
-  {
-    name: "Cardboards (Bristol & Dossier)",
-    category: "Cardboard",
-    image: cardboard,
-    stock: 1800,
-    description:
-      "Strong cardboard materials for files, packaging and creative applications."
-  },
-  {
-    name: "Art Paper, 2 Sides Coated",
-    category: "Premium Paper",
-    image: artPaper,
-    stock: 2500,
-    description:
-      "Premium coated paper designed for sharp images and professional printing."
-  },
-  {
-    name: "1 Side Coated Board",
-    category: "Premium Paper",
-    image: foldingBoard,
-    stock: 1500,
-    description: "One side coated board for packaging and promotional materials."
-  },
-  {
-    name: "Folding Box Board (Tam White)",
-    category: "Packaging",
-    image: foldingBoard,
-    stock: 900,
-    description: "Durable packaging board for boxes and commercial applications."
-  },
-  {
-    name: "T Grey Board",
-    category: "Packaging",
-    image: greyBoard,
-    stock: 700,
-    description: "Heavy duty grey board for industrial and creative uses."
-  },
-  {
-    name: "Photocopy Paper",
-    category: "Office Paper",
-    image: bondPaper,
-    stock: 6000,
-    description: "Premium photocopy paper designed for everyday office printing."
-  },
-  {
-    name: "Exercise Books (Cahiers)",
-    category: "Stationery",
-    image: exerciseBook,
-    stock: 8500,
-    description:
-      "Quality exercise books available in different sizes with attractive covers."
-  }
-];
-
 function Products() {
-  const [search, setSearch] = useState("");
+  const { t, lang, format } = useLanguage();
+  const [params, setParams] = useSearchParams();
 
-  const filteredProducts = useMemo(() => {
+  usePageMeta({
+    title: `${t.products.heroTitle} — Samco Paper`,
+    description: t.products.introBody,
+    path: "/products"
+  });
+
+  const search = params.get("q") ?? "";
+  const activeCategory = (params.get("category") as CategoryId | null) ?? null;
+
+  const updateParam = (key: string, value: string | null) => {
+    const next = new URLSearchParams(params);
+
+    if (value) {
+      next.set(key, value);
+    } else {
+      next.delete(key);
+    }
+
+    setParams(next, { replace: true });
+  };
+
+  const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
 
-    if (!query) return products;
-
-    return products.filter(
-      (product) =>
+    return products.filter((product) => {
+      const matchesCategory = !activeCategory || product.category === activeCategory;
+      const matchesQuery =
+        !query ||
         product.name.toLowerCase().includes(query) ||
-        product.category.toLowerCase().includes(query)
-    );
-  }, [search]);
+        product.nameFr.toLowerCase().includes(query) ||
+        product.description[lang].toLowerCase().includes(query);
+
+      return matchesCategory && matchesQuery;
+    });
+  }, [search, activeCategory, lang]);
 
   return (
     <main className="productsPage" id="main">
       {/* HERO */}
       <section className="pageHero">
         <Reveal type="fade-up">
-          <h1>Our Products</h1>
-          <p>Quality paper solutions for every industry</p>
+          <h1>{t.products.heroTitle}</h1>
+          <p>{t.products.heroSub}</p>
         </Reveal>
       </section>
 
       {/* INTRO */}
       <section className="pageIntro">
         <Reveal type="fade-up">
-          <h2 className="sectionTitle centered">Complete Paper Solutions</h2>
-          <p>
-            Samco Paper offers a full range of paper products designed for printing,
-            publishing, packaging, stationery and everyday business needs. Stock levels
-            below are indicative &mdash; contact us for current availability and pricing.
-          </p>
+          <h2 className="sectionTitle centered">{t.products.introTitle}</h2>
+          <p>{t.products.introBody}</p>
         </Reveal>
       </section>
 
-      {/* SEARCH */}
+      {/* TOOLBAR */}
       <section className="productToolbar">
         <div className="productToolbarInner">
           <div className="searchField">
             <FaSearch className="searchIcon" aria-hidden="true" />
             <label className="srOnly" htmlFor="product-search">
-              Search products
+              {t.products.searchLabel}
             </label>
             <input
               id="product-search"
               className="input"
               type="search"
-              placeholder="Search by product or category..."
+              placeholder={t.products.searchPlaceholder}
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => updateParam("q", e.target.value || null)}
             />
           </div>
 
+          <div
+            className="categoryFilter"
+            role="group"
+            aria-label={t.products.filterLabel}
+          >
+            <button
+              type="button"
+              className={!activeCategory ? "filterChip isActive" : "filterChip"}
+              aria-pressed={!activeCategory}
+              onClick={() => updateParam("category", null)}
+            >
+              {t.products.allCategories}
+            </button>
+
+            {categories.map((category) => (
+              <button
+                key={category.id}
+                type="button"
+                className={
+                  activeCategory === category.id ? "filterChip isActive" : "filterChip"
+                }
+                aria-pressed={activeCategory === category.id}
+                onClick={() => updateParam("category", category.id)}
+              >
+                {lang === "fr" ? category.fr : category.en}
+              </button>
+            ))}
+          </div>
+
           <p className="resultCount" aria-live="polite">
-            Showing {filteredProducts.length} of {products.length} products
+            {format(t.products.showing, {
+              count: filtered.length,
+              total: products.length
+            })}
           </p>
         </div>
       </section>
 
-      {/* PRODUCTS */}
-      <section className="productGrid" aria-label="Product catalogue">
+      {/* CATALOGUE */}
+      <section className="productGrid" aria-label={t.products.heroTitle}>
         <div className="productGridInner">
-          {filteredProducts.length === 0 ? (
+          {filtered.length === 0 ? (
             <div className="emptyState">
-              <h3>No products matched &ldquo;{search}&rdquo;</h3>
-              <p>
-                Try a different keyword, or contact our sales team &mdash; we can source
-                stock that is not listed here.
-              </p>
+              <h3>{t.products.emptyTitle}</h3>
+              <p>{t.products.emptyBody}</p>
+              <button
+                type="button"
+                className="btn btnOutline btnSm"
+                onClick={() => setParams(new URLSearchParams(), { replace: true })}
+              >
+                {t.products.clearFilters}
+              </button>
             </div>
           ) : (
-            filteredProducts.map((product, index) => (
+            filtered.map((product, index) => (
               <Reveal
-                key={product.name}
+                key={product.id}
                 type="fade-up"
-                delay={(index % 3) * 0.1}
+                delay={(index % 3) * 0.08}
                 className="productCard card-hover"
                 as="article"
               >
                 <div className="img-zoom">
-                  <img src={product.image} alt={product.name} loading="lazy" />
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    width={600}
+                    height={400}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
 
                 <div className="productInfo">
-                  <span className="chip">{product.category}</span>
-                  <h3>{product.name}</h3>
-                  <p>{product.description}</p>
+                  <span className="chip">
+                    {lang === "fr"
+                      ? categories.find((c) => c.id === product.category)?.fr
+                      : categories.find((c) => c.id === product.category)?.en}
+                  </span>
 
-                  <div className="stock">
-                    <span>Available stock</span>
-                    <strong>{product.stock.toLocaleString()}</strong>
+                  <div>
+                    <h3>{product.name}</h3>
+                    <p className="productAltName">{product.nameFr}</p>
                   </div>
 
+                  <p>{product.description[lang]}</p>
+
+                  <dl className="specList">
+                    <div>
+                      <dt>{t.products.specGrammage}</dt>
+                      <dd>{product.grammage}</dd>
+                    </div>
+                    <div>
+                      <dt>{t.products.specSizes}</dt>
+                      <dd>{product.sizes}</dd>
+                    </div>
+                    <div>
+                      <dt>{t.products.specPackaging}</dt>
+                      <dd>{product.packaging[lang]}</dd>
+                    </div>
+                  </dl>
+
+                  <p className="specNote">{t.products.indicative}</p>
+
                   <Link
-                    to="/contact"
+                    to={`/contact?product=${encodeURIComponent(product.name)}`}
                     className="btn btnPrimary btnSm btn-ripple"
-                    aria-label={`Request a quote for ${product.name}`}
+                    aria-label={format(t.products.quoteFor, { product: product.name })}
                   >
-                    Request Quote
+                    {t.products.quote}
                   </Link>
                 </div>
               </Reveal>
@@ -192,14 +203,14 @@ function Products() {
         </div>
       </section>
 
-      {/* QUALITY CTA */}
+      {/* CTA */}
       <section className="qualityBanner">
         <Reveal type="fade-up">
-          <p className="eyebrow">Insist on quality</p>
-          <h2>Insist on Samco Paper</h2>
-          <p>Reliable paper products backed by more than three decades of experience.</p>
+          <p className="eyebrow">{t.products.bannerEyebrow}</p>
+          <h2>{t.products.bannerTitle}</h2>
+          <p>{t.products.bannerBody}</p>
           <Link to="/contact" className="btn btnGhostLight btn-ripple">
-            Contact Us
+            {t.products.bannerButton}
           </Link>
         </Reveal>
       </section>

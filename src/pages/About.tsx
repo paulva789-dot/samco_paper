@@ -1,35 +1,27 @@
 import aboutImage from "../assets/images/About.jpg";
 import factory from "../assets/images/factory.jpg";
 import Reveal from "../components/Reveal";
+import { branches, company } from "../data/company";
+import { useLanguage } from "../i18n/useLanguage";
+import { usePageMeta } from "../seo/usePageMeta";
 import "../styles/About.css";
 
-const activities = [
-  {
-    title: "Importation",
-    body: "Importation of fine paper and exercise books from carefully selected international suppliers."
-  },
-  {
-    title: "Transformation",
-    body: "Conversion of paper reels into sheets of various sizes, packaged to customer specification."
-  },
-  {
-    title: "Distribution",
-    body: "Distribution through our branch offices and sales depots across Cameroon."
-  }
-];
-
-const depots = ["Limbe", "Douala Akwa", "Douala Bonaberi", "Yaounde", "Bamenda"];
-
-const values = ["Quality", "Reliability", "Innovation", "Customer Satisfaction"];
-
 function About() {
+  const { t } = useLanguage();
+
+  usePageMeta({
+    title: `${t.about.heroTitle} — Samco Paper`,
+    description: t.about.companyBody[0],
+    path: "/about"
+  });
+
   return (
     <main className="aboutPage" id="main">
       {/* PAGE HERO */}
       <section className="pageHero">
         <Reveal type="fade-up">
-          <h1>About Samco Paper</h1>
-          <p>Quality paper solutions since 1992</p>
+          <h1>{t.about.heroTitle}</h1>
+          <p>{t.about.heroSub}</p>
         </Reveal>
       </section>
 
@@ -38,37 +30,31 @@ function About() {
         <Reveal type="slide-right" className="aboutImage img-zoom">
           <img
             src={aboutImage}
-            alt="Samco Paper Company premises"
+            alt={company.legalName}
+            width={900}
+            height={600}
             loading="lazy"
+            decoding="async"
           />
         </Reveal>
 
         <Reveal type="slide-left" className="aboutText">
-          <h2 className="sectionTitle">Our Company</h2>
+          <h2 className="sectionTitle">{t.about.companyTitle}</h2>
 
-          <p>
-            Samco Paper Company Limited was founded in 1992 and has since become an
-            industry leader in the manufacturing and distribution of high-quality paper
-            products to retail outlets nationally and regionally.
-          </p>
-
-          <p>Its shareholding is 100% Cameroonian owned.</p>
-
-          <p>
-            The company has built a strong reputation through consistent quality,
-            dependable supply and excellent customer service.
-          </p>
+          {t.about.companyBody.map((paragraph) => (
+            <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+          ))}
         </Reveal>
       </section>
 
       {/* BUSINESS ACTIVITIES */}
       <section className="activities">
         <Reveal type="fade-up">
-          <h2 className="sectionTitle centered">Our Main Business Activities</h2>
+          <h2 className="sectionTitle centered">{t.about.activitiesTitle}</h2>
         </Reveal>
 
         <div className="activityGrid">
-          {activities.map((activity, index) => (
+          {t.about.activities.map((activity, index) => (
             <Reveal
               key={activity.title}
               type="zoom-in"
@@ -82,10 +68,10 @@ function About() {
         </div>
       </section>
 
-      {/* COMPANY FACILITIES */}
+      {/* FACILITIES */}
       <section className="facilities">
         <Reveal type="fade-up">
-          <h2 className="sectionTitle centered">Our Facilities</h2>
+          <h2 className="sectionTitle centered">{t.about.facilitiesTitle}</h2>
         </Reveal>
 
         <div className="facilityGrid">
@@ -93,23 +79,44 @@ function About() {
             <div className="img-zoom">
               <img
                 src={factory}
-                alt="Samco Paper conversion factory in Ombe"
+                alt={t.about.factoryTitle}
+                width={900}
+                height={600}
                 loading="lazy"
+                decoding="async"
               />
             </div>
-            <h3>Conversion Factory</h3>
-            <p>
-              Our sheeting plant in Ombe converts imported paper reels into quality
-              finished products cut to the sizes our customers need.
-            </p>
+            <h3>{t.about.factoryTitle}</h3>
+            <p>{t.about.factoryBody}</p>
           </Reveal>
 
           <Reveal type="slide-left" className="facilityCard card-hover">
-            <h3>Five Sales Depots</h3>
-            <p>Our strategically located depots are found in:</p>
+            <h3>{t.about.depotsTitle}</h3>
+            <p>{t.about.depotsIntro}</p>
             <ul className="depotList">
-              {depots.map((depot) => (
-                <li key={depot}>{depot}</li>
+              {branches.map((branch) => (
+                <li key={branch.id}>
+                  {branch.city}
+                  {branch.isHeadOffice && <span> — {t.common.headOffice}</span>}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* MARKETS SERVED */}
+      <section className="markets">
+        <div className="marketsInner">
+          <Reveal type="fade-up" className="marketsText">
+            <h2 className="sectionTitle">{t.about.marketsTitle}</h2>
+            <p>{t.about.marketsBody}</p>
+          </Reveal>
+
+          <Reveal type="fade-up" delay={0.1}>
+            <ul className="marketsList">
+              {t.about.marketsList.map((item) => (
+                <li key={item}>{item}</li>
               ))}
             </ul>
           </Reveal>
@@ -120,31 +127,33 @@ function About() {
       <section className="missionVision">
         <div className="missionVisionInner">
           <Reveal type="zoom-in" className="mvCard card-hover">
-            <h2>Our Mission</h2>
-            <p>
-              To provide customers with high-quality paper products supported by
-              excellent service, reliable distribution and competitive prices.
-            </p>
+            <h2>{t.about.missionTitle}</h2>
+            <p>{t.about.missionBody}</p>
           </Reveal>
 
           <Reveal type="zoom-in" delay={0.15} className="mvCard card-hover">
-            <h2>Our Vision</h2>
-            <p>
-              To remain Cameroon&rsquo;s leading paper supplier while expanding our
-              presence across Africa through innovation and excellence.
-            </p>
+            <h2>{t.about.visionTitle}</h2>
+            <p>{t.about.visionBody}</p>
           </Reveal>
         </div>
+      </section>
+
+      {/* PEOPLE */}
+      <section className="people">
+        <Reveal type="fade-up" className="peopleInner">
+          <h2 className="sectionTitle">{t.about.peopleTitle}</h2>
+          <p>{t.about.peopleBody}</p>
+        </Reveal>
       </section>
 
       {/* VALUES */}
       <section className="values">
         <Reveal type="fade-up">
-          <h2 className="sectionTitle centered">Our Core Values</h2>
+          <h2 className="sectionTitle centered">{t.about.valuesTitle}</h2>
         </Reveal>
 
         <ul className="valueGrid">
-          {values.map((value, index) => (
+          {t.about.values.map((value, index) => (
             <Reveal
               key={value}
               type="zoom-in"
@@ -156,6 +165,14 @@ function About() {
             </Reveal>
           ))}
         </ul>
+      </section>
+
+      {/* CERTIFICATIONS — awaiting real material */}
+      <section className="certifications">
+        <Reveal type="fade-up" className="certInner">
+          <h2 className="sectionTitle centered">{t.about.certTitle}</h2>
+          <p className="placeholderNote">{t.about.certPlaceholder}</p>
+        </Reveal>
       </section>
     </main>
   );

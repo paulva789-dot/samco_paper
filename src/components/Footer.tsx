@@ -5,37 +5,34 @@ import {
   FaInstagram,
   FaWhatsapp
 } from "react-icons/fa6";
+import { Link, NavLink } from "react-router-dom";
 
-import { NavLink } from "react-router-dom";
+import { branches, company, whatsappLink } from "../data/company";
+import { products } from "../data/products";
+import { useLanguage } from "../i18n/useLanguage";
 import "../styles/Footer.css";
 
-/* Replace the placeholder hrefs once the official profiles are confirmed. */
 const socials = [
-  { label: "Facebook", href: "https://www.facebook.com/", icon: FaFacebookF },
-  { label: "LinkedIn", href: "https://www.linkedin.com/", icon: FaLinkedinIn },
-  { label: "X", href: "https://x.com/", icon: FaXTwitter },
-  { label: "Instagram", href: "https://www.instagram.com/", icon: FaInstagram },
-  { label: "WhatsApp", href: "https://wa.me/23733332470", icon: FaWhatsapp }
-];
-
-const quickLinks = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/locations", label: "Locations" },
-  { to: "/products", label: "Products" },
-  { to: "/contact", label: "Contact" }
-];
-
-const productLinks = [
-  "Bond Paper",
-  "Newsprint Paper",
-  "Cardboards",
-  "Photocopy Paper",
-  "Exercise Books"
+  { label: "Facebook", href: company.socials.facebook, icon: FaFacebookF },
+  { label: "LinkedIn", href: company.socials.linkedin, icon: FaLinkedinIn },
+  { label: "X", href: company.socials.x, icon: FaXTwitter },
+  { label: "Instagram", href: company.socials.instagram, icon: FaInstagram },
+  { label: "WhatsApp", href: whatsappLink(), icon: FaWhatsapp }
 ];
 
 function Footer() {
+  const { t } = useLanguage();
   const year = new Date().getFullYear();
+  const headOffice = branches.find((branch) => branch.isHeadOffice) ?? branches[0];
+
+  const quickLinks = [
+    { to: "/", label: t.nav.home },
+    { to: "/about", label: t.nav.about },
+    { to: "/locations", label: t.nav.locations },
+    { to: "/products", label: t.nav.products },
+    { to: "/gallery", label: t.nav.gallery },
+    { to: "/contact", label: t.nav.contact }
+  ];
 
   return (
     <footer className="footer">
@@ -44,18 +41,14 @@ function Footer() {
         <div className="footerColumn">
           <p className="footerBrand">Samco Paper</p>
 
-          <p>
-            Cameroon&rsquo;s trusted paper merchant, supplying quality paper products
-            to the printing, publishing, packaging and stationery industries since
-            1992.
-          </p>
+          <p>{t.footer.blurb}</p>
 
           <div className="footerSocial">
             {socials.map(({ label, href, icon: Icon }) => (
               <a
                 key={label}
                 href={href}
-                aria-label={`Samco Paper on ${label}`}
+                aria-label={`Samco Paper — ${label}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -66,8 +59,8 @@ function Footer() {
         </div>
 
         {/* QUICK LINKS */}
-        <nav className="footerColumn" aria-label="Footer">
-          <h3>Quick Links</h3>
+        <nav className="footerColumn" aria-label={t.footer.footerNav}>
+          <h3>{t.footer.quickLinks}</h3>
 
           <ul>
             {quickLinks.map((link) => (
@@ -82,40 +75,49 @@ function Footer() {
 
         {/* PRODUCTS */}
         <div className="footerColumn">
-          <h3>Products</h3>
+          <h3>{t.footer.productsTitle}</h3>
 
           <ul>
-            {productLinks.map((product) => (
-              <li key={product}>{product}</li>
+            {products.slice(0, 6).map((product) => (
+              <li key={product.id}>
+                <Link to={`/products?q=${encodeURIComponent(product.name)}`}>
+                  {product.name}
+                </Link>
+              </li>
             ))}
           </ul>
         </div>
 
         {/* CONTACT */}
         <div className="footerColumn">
-          <h3>Contact</h3>
+          <h3>{t.footer.contactTitle}</h3>
 
           <dl className="footerContact">
             <div>
-              <dt>Head Office</dt>
+              <dt>{t.common.headOffice}</dt>
+              <dd>{headOffice.address}</dd>
+            </div>
+
+            <div>
+              <dt>{t.common.telephone}</dt>
               <dd>
-                Manga William Avenue
+                <a href={company.primaryPhoneHref}>{company.primaryPhone}</a>
+              </dd>
+            </div>
+
+            <div>
+              <dt>{t.common.email}</dt>
+              <dd>
+                <a href={`mailto:${company.primaryEmail}`}>{company.primaryEmail}</a>
+              </dd>
+            </div>
+
+            <div>
+              <dt>{t.footer.hoursTitle}</dt>
+              <dd>
+                {t.common.hoursWeekdays}
                 <br />
-                Limbe, Cameroon
-              </dd>
-            </div>
-
-            <div>
-              <dt>Telephone</dt>
-              <dd>
-                <a href="tel:+23733332470">+237 33 33 24 70</a>
-              </dd>
-            </div>
-
-            <div>
-              <dt>Email</dt>
-              <dd>
-                <a href="mailto:info@samcopaper.net">info@samcopaper.net</a>
+                {t.common.hoursSaturday}
               </dd>
             </div>
           </dl>
@@ -124,8 +126,15 @@ function Footer() {
 
       <div className="footerBottom">
         <div className="footerBottomInner">
-          <p>&copy; {year} Samco Paper Company Limited. All rights reserved.</p>
-          <p>Insist on quality. Insist on Samco Paper.</p>
+          <p>
+            &copy; {year} {company.legalName}. {t.footer.rights}
+          </p>
+
+          <p className="footerLegal">
+            <Link to="/privacy">{t.footer.privacy}</Link>
+            <span aria-hidden="true"> · </span>
+            {t.footer.tagline}
+          </p>
         </div>
       </div>
     </footer>

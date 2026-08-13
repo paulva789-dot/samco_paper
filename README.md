@@ -26,10 +26,46 @@ Other scripts:
 ```
 src/
   components/    Navbar, Footer, ScrollTop, Reveal (scroll animation), CountUp, Loader
-  pages/         Home, About, Products, Locations, Contact, NotFound
+  data/          company.ts (branches, contacts, hours) · products.ts (catalogue)
+  i18n/          en.ts / fr.ts dictionaries, LanguageProvider, useLanguage
+  pages/         Home, About, Products, Locations, Gallery, Contact, Privacy, NotFound
+  seo/           usePageMeta — per-route title, description, canonical, Open Graph
   styles/        tokens.css (design system) + one stylesheet per page/component
   index.css      Reset, base typography, shared utilities (buttons, cards, forms, a11y)
 ```
+
+Only `Home` ships in the main bundle; every other route is `React.lazy`-loaded.
+
+## Content model
+
+**Never hard-code company facts in a component.** Branch addresses, phone numbers,
+emails, opening hours, WhatsApp and social links live in
+[`src/data/company.ts`](src/data/company.ts); the sixteen paper and board grades with
+their French trade names, grammages, sheet sizes and packing live in
+[`src/data/products.ts`](src/data/products.ts). The navbar mega-menu, product filters,
+locations page, contact form, footer and structured data all read from those two files.
+
+## Bilingual (EN / FR)
+
+All user-facing copy lives in [`src/i18n/en.ts`](src/i18n/en.ts) and
+[`src/i18n/fr.ts`](src/i18n/fr.ts). `fr.ts` is typed against `en.ts`, so a missing or
+renamed key is a build error. Components read copy through `useLanguage()`:
+
+```tsx
+const { t, lang, format } = useLanguage();
+<h1>{t.about.heroTitle}</h1>
+format(t.products.showing, { count: 6, total: 16 });
+```
+
+The choice persists in `localStorage` and falls back to the browser language; the
+provider keeps `<html lang>` in sync.
+
+## SEO
+
+`usePageMeta({ title, description, path })` in each page sets the document title,
+description, canonical URL and Open Graph tags on navigation. `index.html` carries
+Organization + five LocalBusiness JSON-LD entries, and `public/` holds `robots.txt` and
+`sitemap.xml`. Update the sitemap when routes change.
 
 ## Design system
 
@@ -83,7 +119,19 @@ proxy, and the SPA must fall back to `index.html` for client-side routes.
 
 ## Known content gaps
 
-- `src/assets/images/yaounde.jpg` is currently a duplicate of `bamenda.jpg`; a real
-  photograph of the Yaoundé branch is needed.
-- Social media links in the footer and on the contact page point to placeholder profile
-  URLs pending confirmation of the official accounts.
+Everything below is marked with a `TODO` in the source or a dashed placeholder panel in
+the UI. None of it is invented data — it is waiting on material from the company.
+
+- **Product specifications** in `src/data/products.ts` are indicative industry values for
+  each grade, labelled as such in the UI. Replace them with Samco's own stock
+  specification sheet.
+- **Opening hours** (`company.openingHours` and the `hoursWeekdays/Saturday/Sunday`
+  strings in both dictionaries) are assumed — confirm with the head office.
+- **WhatsApp number** is assumed to be the head-office line.
+- **Social media URLs** in `company.socials` are placeholders.
+- **Certifications and mill partnerships** — the About page has a placeholder panel.
+- **Photography**: `src/assets/images/yaounde.jpg` is a byte-identical copy of
+  `bamenda.jpg`, and several product grades reuse the closest available photo. The
+  gallery carries a note asking for more images.
+- **Company registration number** (`company.registrationNumber`) is empty; fill it in if
+  it should appear in the footer.

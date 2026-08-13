@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import type { Variant } from "framer-motion";
 import type { ReactNode } from "react";
 
@@ -53,8 +53,14 @@ function Reveal({
   className,
   as = "div"
 }: RevealProps) {
+  const shouldReduceMotion = useReducedMotion();
   const variant = variants[type];
   const Element = elements[as];
+
+  /* Readers who ask for reduced motion get the content, not the choreography. */
+  if (shouldReduceMotion) {
+    return <Element className={className}>{children}</Element>;
+  }
 
   return (
     <Element

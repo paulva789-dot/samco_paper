@@ -41,6 +41,8 @@
   text-align: center;
 }
 
+/* Category filter chips are shared with the gallery — see index.css */
+
 /* ---------- GRID ---------- */
 
 .productGrid {
@@ -100,28 +102,52 @@
   align-self: flex-start;
 }
 
-.stock {
+.productAltName {
+  margin-top: 2px;
+  font-size: var(--fs-sm);
+  font-style: italic;
+  color: var(--info);
+}
+
+/* ---------- SPEC TABLE ---------- */
+
+.specList {
   margin-top: auto;
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: 0.75rem 1rem;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
+}
+
+.specList > div {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+.specList dt {
   font-size: var(--fs-xs);
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
-.stock strong {
-  font-family: var(--font-display);
-  font-size: var(--fs-lg);
-  color: var(--primary);
-  letter-spacing: normal;
-  text-transform: none;
+.specList dd {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-strong);
+}
+
+.specNote {
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--text-muted);
 }
 
 .productInfo .btn {

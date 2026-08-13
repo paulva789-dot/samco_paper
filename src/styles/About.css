@@ -143,6 +143,98 @@
   background: var(--accent-soft);
 }
 
+/* ---------- MARKETS SERVED ---------- */
+
+.markets {
+  padding: var(--section-y) var(--gutter);
+}
+
+.marketsInner {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.marketsText p {
+  color: var(--text-muted);
+  max-width: var(--prose-max);
+}
+
+.marketsList {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.marketsList li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-strong);
+}
+
+.marketsList li::before {
+  content: "";
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: 0.45rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- PEOPLE ---------- */
+
+.people {
+  padding: var(--section-y) var(--gutter);
+  background: var(--bg-alt);
+  border-block: 1px solid var(--border);
+}
+
+[data-theme="dark"] .people {
+  background: var(--surface-inverse);
+}
+
+.peopleInner {
+  max-width: 860px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.peopleInner .sectionTitle {
+  text-align: center;
+}
+
+.peopleInner .sectionTitle::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.peopleInner p {
+  color: var(--text-muted);
+}
+
+/* ---------- CERTIFICATIONS PLACEHOLDER ---------- */
+
+.certifications {
+  padding: 0 var(--gutter) var(--section-y);
+}
+
+.certInner {
+  max-width: 860px;
+  margin-inline: auto;
+  text-align: center;
+}
+
 /* ---------- MISSION / VISION ---------- */
 
 .missionVision {
@@ -201,7 +293,8 @@
   .aboutCompany,
   .activityGrid,
   .facilityGrid,
-  .missionVisionInner {
+  .missionVisionInner,
+  .marketsInner {
     grid-template-columns: 1fr;
   }
 
@@ -215,7 +308,8 @@
 }
 
 @media (max-width: 560px) {
-  .valueGrid {
+  .valueGrid,
+  .marketsList {
     grid-template-columns: 1fr;
   }
 }
