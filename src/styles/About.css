@@ -1,517 +1,315 @@
-.aboutPage{
-    width:100%;
-    overflow:hidden;
-    background:#fafcff;
-}
-
-
-/* =========================
-ABOUT HERO
-========================= */
-
-
-.aboutHero{
-    height:45vh;
-    background:linear-gradient(135deg, #f0f6ff 0%, #e0ecfa 50%, #fafcff 100%);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    padding:20px;
-}
-
-.aboutHero h1{
-    font-size:52px;
-    font-weight:800;
-    letter-spacing:2px;
-    color:#2d2d3a;
-    animation:slideDown 1s ease;
-}
-
-.aboutHero p{
-    margin-top:15px;
-    font-size:22px;
-    color:#0056B3;
-    font-weight:600;
-    animation:fadeIn 1.5s ease;
-}
-
-
-
-
-/* =========================
-COMPANY SECTION
-========================= */
-
-
-.aboutCompany{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:50px;
-    padding:90px 8%;
-    align-items:center;
-    background:#ffffff;
-}
+/* =========================================================
+   ABOUT
+   ========================================================= */
 
-.aboutImage img{
-    width:100%;
-    height:500px;
-    object-fit:cover;
-    border-radius:25px;
-    box-shadow:0 20px 40px rgba(0,0,0,.1);
-    transition:.5s;
+.aboutCompany {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: var(--section-y) var(--gutter);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
 }
 
-.aboutImage img:hover{
-    transform:scale(1.03);
-    box-shadow:0 25px 50px rgba(0,86,179,.2);
+.aboutImage {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
 }
 
-.aboutText h2{
-    color:#0056B3;
-    font-size:40px;
-    margin-bottom:25px;
-    position:relative;
-    padding-bottom:15px;
+.aboutImage img {
+  width: 100%;
+  height: clamp(300px, 45vw, 500px);
+  object-fit: cover;
 }
 
-.aboutText h2::after{
-    content:"";
-    position:absolute;
-    bottom:0;
-    left:0;
-    width:60px;
-    height:4px;
-    background:#D62828;
-    border-radius:2px;
+.aboutText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
-.aboutText p{
-    color:#4a4a6a;
-    line-height:1.9;
-    font-size:17px;
-    margin-bottom:20px;
+.aboutText p {
+  max-width: var(--prose-max);
 }
 
+/* ---------- ACTIVITIES ---------- */
 
-
-
-/* =========================
-BUSINESS ACTIVITIES
-========================= */
-
-
-.activities{
-    padding:90px 8%;
-    background:#f0f6ff;
-}
-
-.activities h2,
-.facilities h2,
-.values h2{
-    text-align:center;
-    color:#0056B3;
-    font-size:38px;
-    margin-bottom:50px;
-    position:relative;
-    padding-bottom:15px;
-}
-
-.activities h2::after,
-.facilities h2::after,
-.values h2::after{
-    content:"";
-    position:absolute;
-    bottom:0;
-    left:50%;
-    transform:translateX(-50%);
-    width:60px;
-    height:4px;
-    background:#D62828;
-    border-radius:2px;
+.activities {
+  background: var(--bg-alt);
+  border-block: 1px solid var(--border);
+  padding: var(--section-y) var(--gutter);
 }
 
-.activityGrid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:30px;
+[data-theme="dark"] .activities {
+  background: var(--surface-inverse);
 }
-
-.activityCard{
-    background:#ffffff;
-    padding:35px;
-    border-radius:20px;
-    border-bottom:5px solid #0056B3;
-    box-shadow:0 10px 25px rgba(0,0,0,.06);
-    transition:.4s;
-}
-
-.activityCard:hover{
-    transform:translateY(-15px);
-    box-shadow:0 15px 35px rgba(0,86,179,.12);
-    border-bottom-color:#D62828;
-}
-
-.activityCard h3{
-    color:#0056B3;
-    font-size:25px;
-    margin-bottom:15px;
-}
-
-.activityCard p{
-    color:#4a4a6a;
-    line-height:1.7;
-}
-
 
-
-
-/* =========================
-FACILITIES
-========================= */
-
-
-.facilities{
-    padding:90px 8%;
-    background:#ffffff;
+.activityGrid,
+.facilityGrid,
+.valueGrid {
+  max-width: var(--content-max);
+  margin: var(--space-7) auto 0;
+  display: grid;
+  gap: var(--space-5);
 }
 
-.facilityGrid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:40px;
+.activityGrid {
+  grid-template-columns: repeat(3, 1fr);
 }
 
-.facilityCard{
-    background:#fafcff;
-    border-radius:20px;
-    padding:30px;
-    box-shadow:0 10px 30px rgba(0,0,0,.08);
+.activityCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  border-bottom: 3px solid var(--primary);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-xs);
 }
 
-.facilityCard img{
-    width:100%;
-    height:350px;
-    object-fit:cover;
-    border-radius:15px;
-    transition:.5s;
+.activityCard:hover {
+  border-bottom-color: var(--accent);
 }
 
-.facilityCard img:hover{
-    transform:scale(1.03);
-    box-shadow:0 15px 30px rgba(0,86,179,.15);
+.activityCard h3 {
+  font-size: var(--fs-lg);
+  margin-bottom: var(--space-3);
 }
 
-.facilityCard h3{
-    color:#0056B3;
-    margin:20px 0;
-    font-size:28px;
+.activityCard p {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
 }
 
-.facilityCard p{
-    line-height:1.8;
-    color:#4a4a6a;
-}
+/* ---------- FACILITIES ---------- */
 
-.facilityCard ul{
-    margin-top:20px;
-    list-style:none;
-    padding:0;
+.facilities {
+  padding: var(--section-y) var(--gutter);
 }
 
-.facilityCard li{
-    margin:12px 0;
-    color:#4a4a6a;
-    padding:10px 15px;
-    background:#f0f6ff;
-    border-radius:10px;
-    border-left:4px solid #0056B3;
+.facilityGrid {
+  grid-template-columns: repeat(2, 1fr);
 }
 
-.facilityCard li:hover{
-    border-left-color:#D62828;
-    background:#fdf0f0;
+.facilityCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
 }
-
-
-
 
-/* =========================
-MISSION VISION
-========================= */
-
-
-.missionVision{
-    padding:90px 8%;
-    background:#f0f6ff;
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:40px;
+.facilityCard .img-zoom {
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-5);
 }
 
-.mvCard{
-    background:#ffffff;
-    padding:45px;
-    border-radius:25px;
-    text-align:center;
-    border-top:5px solid #0056B3;
-    box-shadow:0 10px 30px rgba(0,0,0,.06);
-    transition:.4s;
+.facilityCard img {
+  width: 100%;
+  height: clamp(220px, 32vw, 320px);
+  object-fit: cover;
 }
 
-.mvCard:hover{
-    transform:translateY(-10px);
-    box-shadow:0 15px 35px rgba(0,86,179,.12);
-    border-top-color:#D62828;
+.facilityCard h3 {
+  font-size: var(--fs-xl);
+  margin-bottom: var(--space-3);
 }
 
-.mvCard h2{
-    color:#0056B3;
-    font-size:35px;
-    margin-bottom:20px;
+.facilityCard p {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
 }
 
-.mvCard p{
-    color:#4a4a6a;
-    line-height:1.8;
+.depotList {
+  margin-top: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
-
-
 
-
-/* =========================
-VALUES
-========================= */
-
-
-.values{
-    padding:90px 8%;
-    background:#ffffff;
+.depotList li {
+  padding: 0.75rem 1rem;
+  background: var(--surface-2);
+  border-left: 3px solid var(--info);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-strong);
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
 }
 
-.valueGrid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:25px;
+.depotList li:hover {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
 }
 
-.valueGrid div{
-    background:#f0f6ff;
-    color:#0056B3;
-    padding:30px;
-    border-radius:20px;
-    text-align:center;
-    font-size:20px;
-    font-weight:bold;
-    border:2px solid #dce8f5;
-    transition:.4s;
-}
+/* ---------- MARKETS SERVED ---------- */
 
-.valueGrid div:hover{
-    background:#D62828;
-    color:white;
-    transform:scale(1.05);
-    border-color:#D62828;
-    box-shadow:0 12px 25px rgba(214,40,40,.25);
+.markets {
+  padding: var(--section-y) var(--gutter);
 }
-
 
-
-
-/* =========================
-ANIMATIONS
-========================= */
-
-
-@keyframes fadeIn{
-    from{
-        opacity:0;
-    }
-    to{
-        opacity:1;
-    }
+.marketsInner {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
 }
 
-@keyframes slideDown{
-    from{
-        opacity:0;
-        transform:translateY(-50px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
+.marketsText p {
+  color: var(--text-muted);
+  max-width: var(--prose-max);
 }
-
-
-
-
-/* =========================
-RESPONSIVE
-========================= */
 
-
-@media(max-width:1000px){
-    .aboutCompany{
-        grid-template-columns:1fr;
-    }
-    .activityGrid{
-        grid-template-columns:1fr;
-    }
-    .facilityGrid{
-        grid-template-columns:1fr;
-    }
-    .valueGrid{
-        grid-template-columns:repeat(2,1fr);
-    }
+.marketsList {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
 }
 
-@media(max-width:600px){
-    .aboutHero h1{
-        font-size:35px;
-    }
-    .aboutHero p{
-        font-size:17px;
-    }
-    .aboutCompany,
-    .activities,
-    .facilities,
-    .values{
-        padding:50px 20px;
-    }
-    .aboutText h2{
-        font-size:30px;
-    }
-    .valueGrid{
-        grid-template-columns:1fr;
-    }
-    .missionVision{
-        grid-template-columns:1fr;
-        padding:50px 20px;
-    }
+.marketsList li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-strong);
 }
-
-/* =========================
-DARK MODE
-========================= */
 
-[data-theme="dark"] .aboutPage{
-    background:#1a1d24;
+.marketsList li::before {
+  content: "";
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: 0.45rem;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
-[data-theme="dark"] .aboutHero{
-    background:linear-gradient(135deg, #1a1d24 0%, #232833 50%, #1a1d24 100%);
-}
+/* ---------- PEOPLE ---------- */
 
-[data-theme="dark"] .aboutHero h1{
-    color:#e8ecf4;
+.people {
+  padding: var(--section-y) var(--gutter);
+  background: var(--bg-alt);
+  border-block: 1px solid var(--border);
 }
 
-[data-theme="dark"] .aboutHero p{
-    color:#4a90d9;
+[data-theme="dark"] .people {
+  background: var(--surface-inverse);
 }
 
-[data-theme="dark"] .aboutCompany{
-    background:#1a1d24;
+.peopleInner {
+  max-width: 860px;
+  margin-inline: auto;
+  text-align: center;
 }
 
-[data-theme="dark"] .aboutImage img{
-    box-shadow:0 20px 40px rgba(0,0,0,.4);
+.peopleInner .sectionTitle {
+  text-align: center;
 }
 
-[data-theme="dark"] .aboutText h2{
-    color:#4a90d9;
+.peopleInner .sectionTitle::after {
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-[data-theme="dark"] .aboutText p{
-    color:#a0a8b8;
+.peopleInner p {
+  color: var(--text-muted);
 }
 
-[data-theme="dark"] .activities{
-    background:#232833;
-}
+/* ---------- CERTIFICATIONS PLACEHOLDER ---------- */
 
-[data-theme="dark"] .activities h2,
-[data-theme="dark"] .facilities h2,
-[data-theme="dark"] .values h2{
-    color:#4a90d9;
+.certifications {
+  padding: 0 var(--gutter) var(--section-y);
 }
 
-[data-theme="dark"] .activityCard{
-    background:#1a1d24;
-    box-shadow:0 10px 25px rgba(0,0,0,.3);
+.certInner {
+  max-width: 860px;
+  margin-inline: auto;
+  text-align: center;
 }
 
-[data-theme="dark"] .activityCard h3{
-    color:#4a90d9;
-}
+/* ---------- MISSION / VISION ---------- */
 
-[data-theme="dark"] .activityCard p{
-    color:#a0a8b8;
+.missionVision {
+  background: var(--bg-alt);
+  border-block: 1px solid var(--border);
+  padding: var(--section-y) var(--gutter);
 }
 
-[data-theme="dark"] .facilities{
-    background:#1a1d24;
+[data-theme="dark"] .missionVision {
+  background: var(--surface-inverse);
 }
 
-[data-theme="dark"] .facilityCard{
-    background:#232833;
-    box-shadow:0 10px 30px rgba(0,0,0,.3);
+.missionVisionInner {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5);
 }
 
-[data-theme="dark"] .facilityCard h3{
-    color:#4a90d9;
+.mvCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-7);
+  box-shadow: var(--shadow-xs);
 }
 
-[data-theme="dark"] .facilityCard p{
-    color:#a0a8b8;
+.mvCard:hover {
+  border-top-color: var(--accent);
 }
 
-[data-theme="dark"] .facilityCard li{
-    background:#1a1d24;
-    color:#a0a8b8;
-    border-left:4px solid #4a90d9;
+.mvCard h2 {
+  font-size: var(--fs-xl);
+  margin-bottom: var(--space-3);
 }
 
-[data-theme="dark"] .facilityCard li:hover{
-    border-left-color:#ff6b6b;
-    background:#2a2030;
+.mvCard p {
+  color: var(--text-muted);
 }
 
-[data-theme="dark"] .missionVision{
-    background:#232833;
-}
+/* ---------- VALUES ---------- */
 
-[data-theme="dark"] .mvCard{
-    background:#1a1d24;
-    border-top:5px solid #4a90d9;
-    box-shadow:0 10px 30px rgba(0,0,0,.3);
+.values {
+  padding: var(--section-y) var(--gutter);
 }
 
-[data-theme="dark"] .mvCard:hover{
-    box-shadow:0 15px 35px rgba(0,0,0,.4);
-    border-top-color:#ff6b6b;
+.valueGrid {
+  grid-template-columns: repeat(4, 1fr);
 }
 
-[data-theme="dark"] .mvCard h2{
-    color:#4a90d9;
-}
+/* ---------- RESPONSIVE ---------- */
 
-[data-theme="dark"] .mvCard p{
-    color:#a0a8b8;
-}
+@media (max-width: 1000px) {
+  .aboutCompany,
+  .activityGrid,
+  .facilityGrid,
+  .missionVisionInner,
+  .marketsInner {
+    grid-template-columns: 1fr;
+  }
 
-[data-theme="dark"] .values{
-    background:#1a1d24;
-}
+  .aboutImage {
+    order: -1;
+  }
 
-[data-theme="dark"] .valueGrid div{
-    background:#232833;
-    color:#4a90d9;
-    border:2px solid #2e3440;
+  .valueGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-[data-theme="dark"] .valueGrid div:hover{
-    background:#ff6b6b;
-    border-color:#ff6b6b;
+@media (max-width: 560px) {
+  .valueGrid,
+  .marketsList {
+    grid-template-columns: 1fr;
+  }
 }

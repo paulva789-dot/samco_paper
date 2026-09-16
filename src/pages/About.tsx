@@ -1,358 +1,181 @@
-
 import aboutImage from "../assets/images/About.jpg";
 import factory from "../assets/images/factory.jpg";
+import Reveal from "../components/Reveal";
+import { branches, company } from "../data/company";
+import { useLanguage } from "../i18n/useLanguage";
+import { usePageMeta } from "../seo/usePageMeta";
 import "../styles/About.css";
 
-
 function About() {
+  const { t } = useLanguage();
+
+  usePageMeta({
+    title: `${t.about.heroTitle} — Samco Paper`,
+    description: t.about.companyBody[0],
+    path: "/about"
+  });
 
   return (
-
-    <main className="aboutPage">
-
-
+    <main className="aboutPage" id="main">
       {/* PAGE HERO */}
-
-      <section className="aboutHero">
-
-        <div>
-
-          <h1>About Samco Paper</h1>
-
-          <p>
-            Quality Paper Solutions Since 1992
-          </p>
-
-        </div>
-
+      <section className="pageHero">
+        <Reveal type="fade-up">
+          <h1>{t.about.heroTitle}</h1>
+          <p>{t.about.heroSub}</p>
+        </Reveal>
       </section>
-
-
 
       {/* ABOUT COMPANY */}
-
       <section className="aboutCompany">
-
-
-        <div className="aboutImage">
-
-          <img 
-          src={aboutImage}
-          alt="Samco Paper Company"
+        <Reveal type="slide-right" className="aboutImage img-zoom">
+          <img
+            src={aboutImage}
+            alt={company.legalName}
+            width={900}
+            height={600}
+            loading="lazy"
+            decoding="async"
           />
+        </Reveal>
 
-        </div>
+        <Reveal type="slide-left" className="aboutText">
+          <h2 className="sectionTitle">{t.about.companyTitle}</h2>
 
-
-
-        <div className="aboutText">
-
-
-          <h2>About Us</h2>
-
-
-          <p>
-
-          SAMCO PAPER COMPANY LIMITED was founded in 1992 and has been
-          an industry leader in the manufacturing and distribution of
-          high-quality paper products to retail outlets nationally and
-          regionally.
-
-          </p>
-
-
-
-          <p>
-
-          Its shareholding is 100% Cameroonian owned.
-
-          </p>
-
-
-
-          <p>
-
-          The company has built a strong reputation through quality,
-          reliability and excellent customer service.
-
-          </p>
-
-
-        </div>
-
-
+          {t.about.companyBody.map((paragraph) => (
+            <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+          ))}
+        </Reveal>
       </section>
-
-
-
-
 
       {/* BUSINESS ACTIVITIES */}
-
-
       <section className="activities">
-
-
-        <h2>
-          Our Main Business Activities
-        </h2>
-
-
+        <Reveal type="fade-up">
+          <h2 className="sectionTitle centered">{t.about.activitiesTitle}</h2>
+        </Reveal>
 
         <div className="activityGrid">
-
-
-          <div className="activityCard">
-
-            <h3>
-              Importation
-            </h3>
-
-            <p>
-
-            Importation of fine paper and exercise books from
-            carefully selected suppliers.
-
-            </p>
-
-          </div>
-
-
-
-
-          <div className="activityCard">
-
-            <h3>
-              Transformation
-            </h3>
-
-            <p>
-
-            Transformation of paper reels into sheets of various
-            sizes and packages.
-
-            </p>
-
-          </div>
-
-
-
-
-
-          <div className="activityCard">
-
-            <h3>
-              Distribution
-            </h3>
-
-            <p>
-
-            Distribution of paper products through our branches
-            and sales depots across Cameroon.
-
-            </p>
-
-          </div>
-
-
+          {t.about.activities.map((activity, index) => (
+            <Reveal
+              key={activity.title}
+              type="zoom-in"
+              delay={index * 0.1}
+              className="activityCard card-hover"
+            >
+              <h3>{activity.title}</h3>
+              <p>{activity.body}</p>
+            </Reveal>
+          ))}
         </div>
-
-
       </section>
 
-
-
-
-
-      {/* COMPANY FACILITIES */}
-
-
+      {/* FACILITIES */}
       <section className="facilities">
-
-
-        <h2>
-          Our Facilities
-        </h2>
-
-
+        <Reveal type="fade-up">
+          <h2 className="sectionTitle centered">{t.about.facilitiesTitle}</h2>
+        </Reveal>
 
         <div className="facilityGrid">
+          <Reveal type="slide-right" className="facilityCard card-hover">
+            <div className="img-zoom">
+              <img
+                src={factory}
+                alt={t.about.factoryTitle}
+                width={900}
+                height={600}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <h3>{t.about.factoryTitle}</h3>
+            <p>{t.about.factoryBody}</p>
+          </Reveal>
 
-
-          <div className="facilityCard">
-
-
-            <img
-            src={factory}
-            alt="Conversion Factory"
-            />
-
-
-            <h3>
-              Conversion Factory
-            </h3>
-
-
-            <p>
-
-            Our sheeting plant located in Ombe converts paper reels
-            into quality finished products.
-
-            </p>
-
-
-          </div>
-
-
-
-
-
-          <div className="facilityCard">
-
-
-            <h3>
-              Five Sales Depots
-            </h3>
-
-
-            <p>
-
-            Our strategically located depots are found in:
-
-            </p>
-
-
-            <ul>
-
-              <li>Limbe</li>
-
-              <li>Douala Akwa</li>
-
-              <li>Douala Bonaberi</li>
-
-              <li>Yaounde</li>
-
-              <li>Bamenda</li>
-
-
+          <Reveal type="slide-left" className="facilityCard card-hover">
+            <h3>{t.about.depotsTitle}</h3>
+            <p>{t.about.depotsIntro}</p>
+            <ul className="depotList">
+              {branches.map((branch) => (
+                <li key={branch.id}>
+                  {branch.city}
+                  {branch.isHeadOffice && <span> — {t.common.headOffice}</span>}
+                </li>
+              ))}
             </ul>
-
-
-          </div>
-
-
-
+          </Reveal>
         </div>
-
-
       </section>
 
+      {/* MARKETS SERVED */}
+      <section className="markets">
+        <div className="marketsInner">
+          <Reveal type="fade-up" className="marketsText">
+            <h2 className="sectionTitle">{t.about.marketsTitle}</h2>
+            <p>{t.about.marketsBody}</p>
+          </Reveal>
 
-
-
-
+          <Reveal type="fade-up" delay={0.1}>
+            <ul className="marketsList">
+              {t.about.marketsList.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
 
       {/* MISSION VISION */}
-
-
       <section className="missionVision">
+        <div className="missionVisionInner">
+          <Reveal type="zoom-in" className="mvCard card-hover">
+            <h2>{t.about.missionTitle}</h2>
+            <p>{t.about.missionBody}</p>
+          </Reveal>
 
-
-        <div className="mvCard">
-
-
-          <h2>
-            Our Mission
-          </h2>
-
-
-          <p>
-
-          To provide customers with high-quality paper products
-          supported by excellent service, reliable distribution
-          and competitive prices.
-
-          </p>
-
-
+          <Reveal type="zoom-in" delay={0.15} className="mvCard card-hover">
+            <h2>{t.about.visionTitle}</h2>
+            <p>{t.about.visionBody}</p>
+          </Reveal>
         </div>
-
-
-
-
-        <div className="mvCard">
-
-
-          <h2>
-            Our Vision
-          </h2>
-
-
-          <p>
-
-          To remain Cameroon's leading paper supplier while expanding
-          our presence across Africa through innovation and excellence.
-
-          </p>
-
-
-        </div>
-
-
       </section>
 
-
-
-
-
+      {/* PEOPLE */}
+      <section className="people">
+        <Reveal type="fade-up" className="peopleInner">
+          <h2 className="sectionTitle">{t.about.peopleTitle}</h2>
+          <p>{t.about.peopleBody}</p>
+        </Reveal>
+      </section>
 
       {/* VALUES */}
-
-
       <section className="values">
+        <Reveal type="fade-up">
+          <h2 className="sectionTitle centered">{t.about.valuesTitle}</h2>
+        </Reveal>
 
-
-        <h2>
-          Our Core Values
-        </h2>
-
-
-
-        <div className="valueGrid">
-
-
-          <div>
-            Quality
-          </div>
-
-
-          <div>
-            Reliability
-          </div>
-
-
-          <div>
-            Innovation
-          </div>
-
-
-          <div>
-            Customer Satisfaction
-          </div>
-
-
-        </div>
-
-
+        <ul className="valueGrid">
+          {t.about.values.map((value, index) => (
+            <Reveal
+              key={value}
+              type="zoom-in"
+              delay={index * 0.1}
+              className="tile"
+              as="li"
+            >
+              {value}
+            </Reveal>
+          ))}
+        </ul>
       </section>
 
-
-
+      {/* CERTIFICATIONS — awaiting real material */}
+      <section className="certifications">
+        <Reveal type="fade-up" className="certInner">
+          <h2 className="sectionTitle centered">{t.about.certTitle}</h2>
+          <p className="placeholderNote">{t.about.certPlaceholder}</p>
+        </Reveal>
+      </section>
     </main>
-
   );
-
 }
-
 
 export default About;

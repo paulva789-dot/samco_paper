@@ -3,7 +3,151 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>samco_paper</title>
+
+    <title>Samco Paper Company Ltd — Quality Paper Merchants in Cameroon</title>
+    <meta
+      name="description"
+      content="Samco Paper Company Ltd is one of Cameroon's leading paper merchants, supplying bond paper, newsprint, cardboard, photocopy paper and exercise books since 1992."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- Social sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Samco Paper Company Ltd" />
+    <meta
+      property="og:title"
+      content="Samco Paper Company Ltd — Quality Paper Merchants in Cameroon"
+    />
+    <meta
+      property="og:description"
+      content="Quality paper products for the printing, publishing, packaging and stationery industries. Five depots and a conversion factory across Cameroon."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured data: organisation + the five branch offices -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.samcopaper.net/#organization",
+            "name": "Samco Paper Company Limited",
+            "alternateName": "Samco Paper",
+            "url": "https://www.samcopaper.net/",
+            "logo": "https://www.samcopaper.net/favicon.svg",
+            "foundingDate": "1992",
+            "slogan": "Insist on Quality! Insist on Samco Paper",
+            "email": "info@samcopaper.net",
+            "telephone": "+237 33 33 24 70",
+            "areaServed": ["Cameroon", "Central African Republic", "Chad", "Equatorial Guinea"],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Manga William Avenue, P.O. Box 233",
+              "addressLocality": "Limbe",
+              "addressCountry": "CM"
+            }
+          },
+          {
+            "@type": "LocalBusiness",
+            "name": "Samco Paper — Head Office, Limbe",
+            "parentOrganization": { "@id": "https://www.samcopaper.net/#organization" },
+            "telephone": "+237 33 33 24 70",
+            "email": "info@samcopaper.net",
+            "openingHours": ["Mo-Fr 08:00-17:00", "Sa 08:00-13:00"],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Manga William Avenue, P.O. Box 233",
+              "addressLocality": "Limbe",
+              "addressCountry": "CM"
+            }
+          },
+          {
+            "@type": "LocalBusiness",
+            "name": "Samco Paper — Douala Bonaberi",
+            "parentOrganization": { "@id": "https://www.samcopaper.net/#organization" },
+            "telephone": "+237 33 39 12 55",
+            "email": "contact@samcopaper.net",
+            "openingHours": ["Mo-Fr 08:00-17:00", "Sa 08:00-13:00"],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "4e Étage Sodiko, Bonaberi, P.O. Box 3668",
+              "addressLocality": "Douala",
+              "addressCountry": "CM"
+            }
+          },
+          {
+            "@type": "LocalBusiness",
+            "name": "Samco Paper — Douala Akwa",
+            "parentOrganization": { "@id": "https://www.samcopaper.net/#organization" },
+            "telephone": "+237 33 42 71 37",
+            "email": "contact@samcopaper.net",
+            "openingHours": ["Mo-Fr 08:00-17:00", "Sa 08:00-13:00"],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rue Alfred Saker (Rue Kontchupe), Akwa",
+              "addressLocality": "Douala",
+              "addressCountry": "CM"
+            }
+          },
+          {
+            "@type": "LocalBusiness",
+            "name": "Samco Paper — Yaoundé",
+            "parentOrganization": { "@id": "https://www.samcopaper.net/#organization" },
+            "telephone": "+237 22 20 94 99",
+            "email": "info@samcopaper.net",
+            "openingHours": ["Mo-Fr 08:00-17:00", "Sa 08:00-13:00"],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Poste Nlongkak, P.O. Box 1467",
+              "addressLocality": "Yaoundé",
+              "addressCountry": "CM"
+            }
+          },
+          {
+            "@type": "LocalBusiness",
+            "name": "Samco Paper — Bamenda",
+            "parentOrganization": { "@id": "https://www.samcopaper.net/#organization" },
+            "telephone": "+237 33 36 23 54",
+            "email": "info@samcopaper.net",
+            "openingHours": ["Mo-Fr 08:00-17:00", "Sa 08:00-13:00"],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Adjacent Express Union, Commercial Avenue, P.O. Box 89",
+              "addressLocality": "Bamenda",
+              "addressCountry": "CM"
+            }
+          }
+        ]
+      }
+    </script>
+
+    <!-- Apply the saved theme before first paint to avoid a flash of the wrong theme -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var theme =
+            stored ||
+            (window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light");
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

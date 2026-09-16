@@ -1,18 +1,23 @@
 import "../styles/Loader.css";
 
-function Loader(){
-
-return(
-
-<div className="loader">
-
-<div></div>
-
-</div>
-
-)
-
+interface LoaderProps {
+  /** Render as a full-screen overlay instead of an inline spinner. */
+  overlay?: boolean;
+  label?: string;
 }
 
+function Loader({ overlay = false, label = "Loading" }: LoaderProps) {
+  const spinner = (
+    <span
+      className={overlay ? "spinner spinnerLg" : "spinner"}
+      role="status"
+      aria-label={label}
+    />
+  );
+
+  if (!overlay) return spinner;
+
+  return <div className="loaderOverlay">{spinner}</div>;
+}
 
 export default Loader;

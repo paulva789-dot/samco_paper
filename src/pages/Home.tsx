@@ -1,172 +1,152 @@
+import { Link } from "react-router-dom";
 
 import factory from "../assets/images/About.jpg";
+import Reveal from "../components/Reveal";
+import CountUp from "../components/CountUp";
+import { products } from "../data/products";
+import { company } from "../data/company";
+import { useLanguage } from "../i18n/useLanguage";
+import { usePageMeta } from "../seo/usePageMeta";
 import "../styles/Home.css";
 
 function Home() {
+  const { t } = useLanguage();
+
+  usePageMeta({
+    title: `${company.legalName} — ${t.products.introTitle}`,
+    description: t.home.intro,
+    path: "/"
+  });
+
+  const currentYear = new Date().getFullYear();
+
+  const statValues = [
+    { value: currentYear - company.founded, suffix: "" },
+    { value: 5, suffix: "" },
+    { value: products.length, suffix: "" },
+    { value: company.exportMarkets.length + 1, suffix: "" }
+  ];
+
   return (
-    <main className="home">
-
-      {/* HERO SECTION - removed background image per request */}
-
+    <main className="home" id="main">
+      {/* HERO */}
       <section className="hero">
         <div className="heroContent">
-          <h3>WELCOME TO</h3>
+          <Reveal type="fade-up">
+            <p className="eyebrow">{t.home.eyebrow}</p>
+          </Reveal>
 
-          <h1>
-            <span> SAMCO PAPER </span>
-            <span>COMPANY LTD</span>
-          </h1>
+          <Reveal type="fade-up" delay={0.1}>
+            <h1>
+              <span className="heroLine heroAccent">{t.home.titleLine1}</span>
+              <span className="heroLine">{t.home.titleLine2}</span>
+            </h1>
+          </Reveal>
 
-          <p>
-            One of Cameroon's leading paper merchants supplying quality
-            paper products since 1992.
-          </p>
+          <Reveal type="fade-up" delay={0.2}>
+            <p>{t.home.intro}</p>
+          </Reveal>
 
-          <div className="heroButtons">
-            <a href="/products" className="primaryBtn">
-              Explore Products
-            </a>
+          <Reveal type="fade-up" delay={0.3}>
+            <div className="heroButtons">
+              <Link to="/products" className="btn btnPrimary btn-ripple">
+                {t.home.ctaPrimary}
+              </Link>
 
-            <a href="/contact" className="secondaryBtn">
-              Contact Us
-            </a>
-          </div>
+              <Link to="/contact" className="btn btnOutline btn-ripple">
+                {t.home.ctaSecondary}
+              </Link>
+            </div>
+          </Reveal>
+
+          <Reveal type="fade-up" delay={0.4}>
+            <ul className="heroMeta">
+              {t.home.meta.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </section>
 
       {/* WELCOME */}
-
       <section className="welcomeSection">
+        <Reveal type="slide-right" className="welcomeText">
+          <h2 className="sectionTitle">{t.home.welcomeTitle}</h2>
 
-        <div className="welcomeText">
+          {t.home.welcomeBody.map((paragraph) => (
+            <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+          ))}
 
-          <h2>Welcome to Samco Paper!</h2>
+          <div className="welcomeActions">
+            <Link to="/about" className="btn btnOutline btnSm btn-ripple">
+              {t.nav.about}
+            </Link>
+          </div>
+        </Reveal>
 
-          <p>
-            Samco Paper Company Limited is one of Cameroon's most successful
-            national paper merchants.
-          </p>
-
-          <p>
-            We sell quality paper in the correct substance, grammage and sheets
-            since 1992.
-          </p>
-
-          <p>
-            We bring our brand of paper to the world with confidence,
-            competence and a touch of spice.
-          </p>
-
-          <p>
-            With five sales depots and a conversion factory strategically
-            located throughout Cameroon, we supply the printing, publishing,
-            sign and display, packaging and stationery industries and have a
-            growing presence in both the public and private sectors.
-          </p>
-
-          <p>
-            We sell exercise books of various sizes which come with brilliant
-            eye-catching covers.
-          </p>
-
-          <p>
-            We are proud to offer a full array of paper products designed to
-            meet every imaginable use. From large-format banners to everyday
-            copier paper and vibrant specialty paper, Samco Paper has the right
-            product at the right price.
-          </p>
-
-          <p>
-            Our paper products are largely used in web printing including
-            magazines, newspapers, invoice booklets, forms and printing presses.
-          </p>
-
-          <p>
-            We have a firm policy to provide our customers with the highest
-            levels of service backed by a massive, carefully selected product
-            range.
-          </p>
-
-        </div>
-
-        <div className="welcomeImage">
-
-          <img src={factory} alt="Factory" />
-
-        </div>
-
+        <Reveal type="slide-left" className="welcomeImage img-zoom">
+          <img
+            src={factory}
+            alt={t.home.welcomeImageAlt}
+            width={900}
+            height={600}
+            loading="lazy"
+            decoding="async"
+          />
+        </Reveal>
       </section>
 
       {/* STATISTICS */}
-
-      <section className="stats">
-
-        <div className="statCard">
-          <h2>34+</h2>
-          <p>Years of Experience</p>
-        </div>
-
-        <div className="statCard">
-          <h2>5</h2>
-          <p>Sales Depots</p>
-        </div>
-
-        <div className="statCard">
-          <h2>15+</h2>
-          <p>Product Categories</p>
-        </div>
-
-        <div className="statCard">
-          <h2>1000+</h2>
-          <p>Satisfied Customers</p>
-        </div>
-
+      <section className="stats" aria-label={t.home.statsLabel}>
+        {t.home.stats.map((label, index) => (
+          <Reveal
+            key={label}
+            type="zoom-in"
+            delay={index * 0.1}
+            className="statCard card-hover"
+          >
+            <span className="statValue">
+              <CountUp end={statValues[index].value} suffix={statValues[index].suffix} />
+            </span>
+            <p>{label}</p>
+          </Reveal>
+        ))}
       </section>
 
       {/* WHY CHOOSE */}
-
       <section className="why">
+        <div className="whyInner">
+          <Reveal type="fade-up">
+            <h2 className="sectionTitle centered">{t.home.whyTitle}</h2>
+          </Reveal>
 
-        <h2>Why Choose Samco Paper?</h2>
-
-        <div className="whyGrid">
-
-          <div className="whyCard">
-            <h3>Premium Quality</h3>
-            <p>
-              We provide internationally recognized paper products suitable
-              for every printing and stationery requirement.
-            </p>
+          <div className="whyGrid">
+            {t.home.reasons.map((reason, index) => (
+              <Reveal
+                key={reason.title}
+                type="fade-up"
+                delay={index * 0.1}
+                className="whyCard card-hover"
+              >
+                <h3>{reason.title}</h3>
+                <p>{reason.body}</p>
+              </Reveal>
+            ))}
           </div>
-
-          <div className="whyCard">
-            <h3>Nationwide Distribution</h3>
-            <p>
-              Five strategically located branches ensure quick delivery across
-              Cameroon.
-            </p>
-          </div>
-
-          <div className="whyCard">
-            <h3>Trusted Since 1992</h3>
-            <p>
-              Over three decades of excellence serving businesses,
-              organizations and individuals.
-            </p>
-          </div>
-
-          <div className="whyCard">
-            <h3>Affordable Pricing</h3>
-            <p>
-              High-quality products at competitive prices for wholesale and
-              retail customers.
-            </p>
-          </div>
-
         </div>
-
       </section>
 
+      {/* CTA */}
+      <section className="homeCta">
+        <Reveal type="fade-up">
+          <h2>{t.home.ctaTitle}</h2>
+          <p>{t.home.ctaBody}</p>
+          <Link to="/contact" className="btn btnGhostLight btn-ripple">
+            {t.home.ctaButton}
+          </Link>
+        </Reveal>
+      </section>
     </main>
   );
 }

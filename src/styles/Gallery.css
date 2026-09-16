@@ -1,0 +1,149 @@
+/* =========================================================
+   GALLERY
+   ========================================================= */
+
+.gallerySection {
+  padding: 0 var(--gutter) var(--section-y);
+}
+
+.galleryInner {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-4);
+}
+
+.galleryItem {
+  display: flex;
+}
+
+.galleryButton {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.galleryButton:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.galleryButton img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.galleryCaption {
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+/* ---------- LIGHTBOX ---------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: clamp(1rem, 4vw, 3rem);
+  background: rgba(0, 26, 35, 0.92);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.lightboxFigure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.lightboxFigure img {
+  max-width: 100%;
+  max-height: 74svh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.lightboxFigure figcaption {
+  color: var(--cream);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+.lightboxClose,
+.lightboxNav {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(253, 240, 213, 0.28);
+  border-radius: 50%;
+  background: rgba(253, 240, 213, 0.08);
+  color: var(--cream);
+  font-size: 1.1rem;
+  transition: background var(--dur) var(--ease);
+}
+
+.lightboxClose:hover,
+.lightboxNav:hover {
+  background: rgba(253, 240, 213, 0.22);
+}
+
+.lightboxClose {
+  position: absolute;
+  top: clamp(1rem, 3vw, 2rem);
+  right: clamp(1rem, 3vw, 2rem);
+}
+
+@media (max-width: 620px) {
+  .lightbox {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "figure"
+      "nav";
+    justify-items: center;
+  }
+
+  .lightboxFigure {
+    grid-area: figure;
+  }
+
+  .lightboxNav.prev,
+  .lightboxNav.next {
+    grid-area: nav;
+  }
+
+  .lightboxNav.prev {
+    justify-self: start;
+  }
+
+  .lightboxNav.next {
+    justify-self: end;
+  }
+}

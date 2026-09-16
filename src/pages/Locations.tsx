@@ -1,335 +1,209 @@
+import { useState } from "react";
+import { FaMapMarkerAlt, FaWhatsapp } from "react-icons/fa";
 
 import limbe from "../assets/images/limbe.jpg";
 import doualaAkwa from "../assets/images/douala-akwa.jpg";
 import doualaBonaberi from "../assets/images/douala-bonaberi.jpg";
 import yaounde from "../assets/images/yaounde.jpg";
 import bamenda from "../assets/images/bamenda.jpg";
+import Reveal from "../components/Reveal";
+import {
+  branches,
+  mapEmbedUrl,
+  mapSearchUrl,
+  telHref,
+  whatsappLink
+} from "../data/company";
+import { useLanguage } from "../i18n/useLanguage";
+import { usePageMeta } from "../seo/usePageMeta";
 import "../styles/Locations.css";
 
+/* TODO: yaounde.jpg is currently a duplicate of bamenda.jpg — a real photo is needed. */
+const branchImages: Record<string, string> = {
+  limbe,
+  "douala-bonaberi": doualaBonaberi,
+  "douala-akwa": doualaAkwa,
+  yaounde,
+  bamenda
+};
 
-function Locations(){
+function Locations() {
+  const { t, format } = useLanguage();
+  const [openMap, setOpenMap] = useState<string | null>(null);
 
-const branches = [
+  usePageMeta({
+    title: `${t.locations.heroTitle} — Samco Paper`,
+    description: t.locations.introBody[0],
+    path: "/locations"
+  });
 
-{
-name:"Head Office - Limbe",
+  return (
+    <main className="locationsPage" id="main">
+      {/* HERO */}
+      <section className="pageHero">
+        <Reveal type="fade-up">
+          <h1>{t.locations.heroTitle}</h1>
+          <p>{t.locations.heroSub}</p>
+        </Reveal>
+      </section>
 
-image:limbe,
+      {/* INTRODUCTION */}
+      <section className="pageIntro">
+        <Reveal type="fade-up">
+          <h2 className="sectionTitle centered">{t.locations.introTitle}</h2>
+          {t.locations.introBody.map((paragraph) => (
+            <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+          ))}
+        </Reveal>
+      </section>
 
-description:
-"Our head office is located in Limbe, a seaside city at the foot of Mount Cameroon.",
+      {/* BRANCH CARDS */}
+      <section className="branchContainer" aria-label={t.locations.heroTitle}>
+        <div className="branchGrid">
+          {branches.map((branch, index) => (
+            <Reveal
+              key={branch.id}
+              type="fade-up"
+              delay={(index % 3) * 0.08}
+              className="branchCard card-hover"
+              as="article"
+            >
+              <div className="img-zoom">
+                <img
+                  src={branchImages[branch.id]}
+                  alt={branch.city}
+                  width={640}
+                  height={420}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
 
-address:
-"Manga William Avenue, P.O Box 233 Limbe",
+              <div className="branchContent">
+                <div className="branchHeading">
+                  <h3>{branch.city}</h3>
+                  <span className="chip">
+                    {branch.isHeadOffice ? t.common.headOffice : t.common.salesDepot}
+                  </span>
+                </div>
 
-phone:
-"+237 33 33 24 70 / +237 33 33 25 00 / +237 33 33 28 07",
+                <dl className="branchMeta">
+                  <div>
+                    <dt>{t.common.address}</dt>
+                    <dd>{branch.address}</dd>
+                  </div>
 
-email:
-"info@samcopaper.net"
+                  <div>
+                    <dt>{t.common.telephone}</dt>
+                    <dd>
+                      {branch.phones.map((phone) => (
+                        <a key={phone} href={telHref(phone)} className="metaLine">
+                          {phone}
+                        </a>
+                      ))}
+                    </dd>
+                  </div>
 
-},
+                  {branch.fax && (
+                    <div>
+                      <dt>{t.common.fax}</dt>
+                      <dd>{branch.fax.join(" · ")}</dd>
+                    </div>
+                  )}
 
+                  <div>
+                    <dt>{t.common.email}</dt>
+                    <dd>
+                      {branch.emails.map((email) => (
+                        <a key={email} href={`mailto:${email}`} className="metaLine">
+                          {email}
+                        </a>
+                      ))}
+                    </dd>
+                  </div>
 
-{
-name:"Douala - Bonaberi",
+                  <div>
+                    <dt>{t.common.hours}</dt>
+                    <dd>
+                      <span className="metaLine">{t.common.hoursWeekdays}</span>
+                      <span className="metaLine">{t.common.hoursSaturday}</span>
+                    </dd>
+                  </div>
+                </dl>
 
-image:doualaBonaberi,
+                <div className="branchActions">
+                  <button
+                    type="button"
+                    className="btn btnOutline btnSm btn-ripple"
+                    aria-expanded={openMap === branch.id}
+                    onClick={() =>
+                      setOpenMap((current) => (current === branch.id ? null : branch.id))
+                    }
+                  >
+                    <FaMapMarkerAlt aria-hidden="true" />
+                    {openMap === branch.id ? t.locations.hideMap : t.locations.showMap}
+                  </button>
 
-description:
-"Located in Cameroon's economic capital with easy access to transportation networks.",
+                  <a
+                    className="btn btnOutline btnSm btn-ripple"
+                    href={whatsappLink()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <FaWhatsapp aria-hidden="true" />
+                    {t.common.whatsapp}
+                    <span className="srOnly">{t.common.newTab}</span>
+                  </a>
+                </div>
 
-address:
-"4 Etage Sodiko, Bonaberi, P.O Box 3668",
+                {openMap === branch.id && (
+                  <div className="mapEmbed">
+                    <iframe
+                      title={format(t.locations.mapTitle, { city: branch.city })}
+                      src={mapEmbedUrl(branch.mapQuery)}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      allowFullScreen
+                    />
+                    <a
+                      href={mapSearchUrl(branch.mapQuery)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mapLink"
+                    >
+                      {t.common.viewMap}
+                      <span className="srOnly">{t.common.newTab}</span>
+                    </a>
+                  </div>
+                )}
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
 
-phone:
-"+237 33 39 12 55",
+      {/* DEPOT SUMMARY */}
+      <section className="depotSection">
+        <Reveal type="fade-up">
+          <h2 className="sectionTitle centered">{t.locations.depotsTitle}</h2>
+        </Reveal>
 
-email:
-"contact@samcopaper.net"
-
-},
-
-
-
-{
-name:"Douala - Akwa",
-
-image:doualaAkwa,
-
-description:
-"Our Akwa depot serves customers in the heart of Douala's commercial district.",
-
-address:
-"Rue Alfred Saker (Rue Kontchupe), Akwa",
-
-phone:
-"+237 33 42 71 37",
-
-email:
-"contact@samcopaper.net"
-
-},
-
-
-
-{
-name:"Yaounde",
-
-image:yaounde,
-
-description:
-"Our Yaounde branch serves customers in the capital city of Cameroon.",
-
-address:
-"Poste Nlongkak, P.O Box 1467",
-
-phone:
-"+237 22 20 94 99",
-
-email:
-"info@samcopaper.net"
-
-},
-
-
-
-
-{
-name:"Bamenda",
-
-image:bamenda,
-
-description:
-"Our Bamenda depot supplies paper products throughout the North West Region.",
-
-address:
-"Adjacent Express Union Commercial Avenue, P.O Box 89",
-
-phone:
-"+237 33 36 23 54",
-
-email:
-"info@samcopaper.net"
-
+        <ul className="depotGrid">
+          {branches.map((branch, index) => (
+            <Reveal
+              key={branch.id}
+              type="zoom-in"
+              delay={index * 0.08}
+              className="tile"
+              as="li"
+            >
+              {branch.city}
+            </Reveal>
+          ))}
+        </ul>
+      </section>
+    </main>
+  );
 }
-
-
-];
-
-
-return(
-
-<main className="locationsPage">
-
-
-{/* HERO */}
-
-<section className="locationHero">
-
-<h1>
-Our Locations
-</h1>
-
-<p>
-Strategically located across Cameroon
-</p>
-
-</section>
-
-
-
-
-{/* INTRODUCTION */}
-
-
-<section className="locationIntro">
-
-
-<h2>
-Serving Cameroon Through Our Branch Network
-</h2>
-
-
-<p>
-
-Samco Paper has branch offices conveniently located in the main
-economic centres of Cameroon.
-
-</p>
-
-
-<p>
-
-Our branches are interconnected by paved roads allowing easy movement
-of goods. There is an airport or seaport in or around one of our branch
-offices.
-
-</p>
-
-
-
-</section>
-
-
-
-
-
-
-{/* BRANCH CARDS */}
-
-
-<section className="branchContainer">
-
-
-<div className="branchGrid">
-
-
-{
-
-branches.map((branch,index)=>(
-
-
-<div 
-className="branchCard"
-key={index}
->
-
-
-<img 
-src={branch.image}
-alt={branch.name}
-/>
-
-
-
-<div className="branchContent">
-
-
-<h3>
-{branch.name}
-</h3>
-
-
-<p>
-{branch.description}
-</p>
-
-
-<h4>
-Address
-</h4>
-
-<p>
-{branch.address}
-</p>
-
-
-<h4>
-Contact
-</h4>
-
-<p>
-{branch.phone}</p>
-
-
-<p>
-{branch.email}
-</p>
-
-
-
-
-<button>
-
-View Map
-
-</button>
-
-
-
-<div className="mapPlaceholder">
-
-Google Maps Location
-
-</div>
-
-
-
-</div>
-
-
-</div>
-
-
-))
-
-}
-
-
-</div>
-
-
-</section>
-
-
-
-
-
-{/* DEPOT INFORMATION */}
-
-
-<section className="depotSection">
-
-
-<h2>
-Our Sales Depots
-</h2>
-
-
-<div className="depotGrid">
-
-
-<div>
-Limbe
-</div>
-
-
-<div>
-Douala Akwa
-</div>
-
-
-<div>
-Douala Bonaberi
-</div>
-
-
-<div>
-Yaounde
-</div>
-
-
-<div>
-Bamenda
-</div>
-
-
-</div>
-
-
-
-</section>
-
-
-
-
-</main>
-
-);
-
-
-}
-
 
 export default Locations;
