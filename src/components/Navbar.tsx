@@ -7,7 +7,6 @@ import {
   FaMoon,
   FaPhoneAlt,
   FaEnvelope,
-  FaRegClock,
   FaChevronDown,
   FaWhatsapp
 } from "react-icons/fa";
@@ -148,45 +147,18 @@ function Navbar() {
   const themeButton = (
     <button
       type="button"
-      className="themeToggle"
+      className="iconBtn"
       onClick={toggleTheme}
       aria-label={theme === "light" ? t.nav.theme.toDark : t.nav.theme.toLight}
+      title={theme === "light" ? t.nav.theme.toDark : t.nav.theme.toLight}
     >
       {theme === "light" ? <FaMoon aria-hidden="true" /> : <FaSun aria-hidden="true" />}
-      <span>{theme === "light" ? t.nav.theme.dark : t.nav.theme.light}</span>
     </button>
   );
 
   return (
     <>
       <header className={sticky ? "header sticky" : "header"}>
-        {/* Utility strip */}
-        <div className="utilityBar">
-          <div className="utilityInner">
-            <div className="utilityContacts">
-              <a href={company.primaryPhoneHref}>
-                <FaPhoneAlt aria-hidden="true" />
-                {company.primaryPhone}
-              </a>
-
-              <a className="utilityEmail" href={`mailto:${company.primaryEmail}`}>
-                <FaEnvelope aria-hidden="true" />
-                {company.primaryEmail}
-              </a>
-
-              <span className="utilityHours">
-                <FaRegClock aria-hidden="true" />
-                {t.common.hoursWeekdays}
-              </span>
-            </div>
-
-            <div className="utilityActions">
-              {languageSwitch}
-              {themeButton}
-            </div>
-          </div>
-        </div>
-
         {/* Main bar */}
         <div className="mainBar">
           <div className="mainInner">
@@ -252,9 +224,34 @@ function Navbar() {
                 </ul>
               </nav>
 
-              <Link to="/contact" className="btn btnPrimary btnSm headerCta btn-ripple">
-                {t.nav.quote}
-              </Link>
+              <div className="headerActions">
+                <a
+                  className="iconBtn"
+                  href={company.primaryPhoneHref}
+                  aria-label={t.common.callUs}
+                  title={t.common.callUs}
+                >
+                  <FaPhoneAlt aria-hidden="true" />
+                </a>
+
+                <a
+                  className="iconBtn"
+                  href={whatsappLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t.common.whatsapp}
+                  title={t.common.whatsapp}
+                >
+                  <FaWhatsapp aria-hidden="true" />
+                </a>
+
+                {languageSwitch}
+                {themeButton}
+
+                <Link to="/contact" className="btn btnPrimary btnSm headerCta btn-ripple">
+                  {t.nav.quote}
+                </Link>
+              </div>
             </div>
 
             <button
@@ -346,11 +343,6 @@ function Navbar() {
                 <FaEnvelope aria-hidden="true" />
                 {company.primaryEmail}
               </a>
-
-              <span className="drawerContact">
-                <FaRegClock aria-hidden="true" />
-                {t.common.hoursWeekdays}
-              </span>
 
               <div className="drawerActions">
                 {languageSwitch}
