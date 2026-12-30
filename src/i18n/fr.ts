@@ -30,7 +30,6 @@ export const fr: Dictionary = {
   common: {
     address: "Adresse",
     telephone: "Téléphone",
-    fax: "Fax",
     email: "E-mail",
     hours: "Heures d'ouverture",
     hoursWeekdays: "Lundi – Vendredi : 08h00 – 17h00",
@@ -65,7 +64,8 @@ export const fr: Dictionary = {
       "Notre gamme va des banderoles grand format au papier de photocopie quotidien, en passant par les papiers spéciaux. Nous transformons également des cahiers de différents formats aux couvertures attrayantes.",
       "Au-delà du Cameroun, nous servons des clients en République centrafricaine, au Tchad et en Guinée équatoriale — avec la même exigence de service pour chaque client."
     ],
-    welcomeImageAlt: "Usine de transformation Samco Paper et stock de papier",
+    welcomeImageAlt: "Cahier à couverture rigide illustré de portraits de dirigeants africains",
+    reelAlt: "Bobines de papier empilées dans le magasin",
 
     statsLabel: "L'entreprise en bref",
     stats: [
@@ -210,7 +210,13 @@ export const fr: Dictionary = {
     depotsTitle: "Nos dépôts de vente",
     mapTitle: "Carte de {city}",
     showMap: "Afficher la carte",
-    hideMap: "Masquer la carte"
+    hideMap: "Masquer la carte",
+    mapArea:
+      "Cette carte montre le quartier, pas la porte. Appelez l'agence pour vous guider.",
+    stockPhoto: "Papier de notre stock",
+    photoAlt: "Samco Paper à {city}",
+    reamsAlt: "Rames de papier emballées sur une palette",
+    cartonsAlt: "Cartons de cahiers Samco Paper"
   },
 
   gallery: {
@@ -253,7 +259,8 @@ export const fr: Dictionary = {
     error:
       "Nous n'avons pas pu envoyer votre message. Veuillez réessayer ou appeler directement l'agence.",
 
-    infoTitle: "Informations sur l'agence",
+    infoTitle: "Nos agences",
+    writeHere: "Nous écrire ici",
     socialTitle: "Suivez-nous",
     socialLabel: "Samco Paper sur {network}",
 
@@ -311,8 +318,6 @@ export const fr: Dictionary = {
       "Le marchand de papier de confiance au Cameroun, fournissant des produits papetiers de qualité aux industries de l'impression, de l'édition, de l'emballage et de la papeterie depuis 1992.",
     quickLinks: "Liens rapides",
     productsTitle: "Produits",
-    contactTitle: "Contact",
-    hoursTitle: "Heures d'ouverture",
     legal: "Mentions légales",
     privacy: "Politique de confidentialité",
     rights: "Tous droits réservés.",

@@ -2,74 +2,124 @@
    HOME
    ========================================================= */
 
-/* ---------- HERO ---------- */
+/* ---------- HERO ----------
+   The logo's reel at full size. Its sheet leaves the top of the reel and runs off the
+   page, and the company name hangs from it, as the navigation does in the header. */
 
 .hero {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  min-height: min(78svh, 720px);
-  padding: var(--section-y) var(--gutter);
-  text-align: center;
-  background:
-    radial-gradient(circle at 15% 20%, rgba(102, 155, 189, 0.22), transparent 55%),
-    radial-gradient(circle at 85% 10%, rgba(193, 18, 31, 0.12), transparent 50%),
-    linear-gradient(160deg, var(--cream) 0%, var(--cream-100) 60%, var(--surface) 100%);
-  border-bottom: 1px solid var(--border);
+  --reel: clamp(300px, 34vw, 460px);
+  --stroke: clamp(7px, 0.85vw, 11px);
+  overflow: clip;
+  background: var(--bg-alt);
 }
 
-[data-theme="dark"] .hero {
-  background:
-    radial-gradient(circle at 15% 20%, rgba(102, 155, 189, 0.16), transparent 55%),
-    radial-gradient(circle at 85% 10%, rgba(193, 18, 31, 0.18), transparent 50%),
-    linear-gradient(160deg, var(--navy-900) 0%, var(--bg) 70%);
+.heroInner {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter);
+  display: grid;
+  grid-template-columns: var(--reel) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.heroReel {
+  position: relative;
+  width: var(--reel);
+  height: var(--reel);
+}
+
+.heroReelFace {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: var(--stroke) solid var(--sheet);
+  border-radius: 50%;
+}
+
+.heroReelFace img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.heroCore {
+  position: absolute;
+  inset: 38%;
+  border: calc(var(--stroke) * 2) solid var(--sheet);
+  border-radius: 50%;
+  background: var(--bg-alt);
+}
+
+.heroSheet {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 100vw;
+  height: var(--stroke);
+  background: var(--sheet);
+  transform-origin: left;
+}
+
+/* The one moment: the reel turns and lets its sheet out. The words never wait for it. */
+.hero.isUnrolling .heroSheet {
+  animation: sheetOut 1100ms cubic-bezier(0.3, 0.1, 0.2, 1) backwards;
+}
+
+.hero.isUnrolling .heroReelFace {
+  animation: reelTurn 1100ms cubic-bezier(0.3, 0.1, 0.2, 1) backwards;
+}
+
+@keyframes sheetOut {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes reelTurn {
+  from {
+    transform: rotate(-150deg);
+  }
 }
 
 .heroContent {
-  max-width: 880px;
+  padding-top: calc(var(--stroke) + clamp(1.25rem, 2.5vw, 2rem));
 }
 
 .heroContent h1 {
-  font-size: var(--fs-hero);
+  margin: var(--space-2) 0 var(--space-5);
+  font-size: clamp(2.5rem, 5.6vw, 4.5rem);
   font-weight: 700;
-  letter-spacing: -0.02em;
-  margin: var(--space-4) 0 var(--space-5);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
 }
 
-.heroContent h1 .heroLine {
+.heroLine {
   display: block;
 }
 
-.heroContent h1 .heroAccent {
-  color: var(--primary);
+.heroAccent {
+  color: var(--primary-ink);
 }
 
-.heroContent p {
+.heroContent > p:not(.eyebrow) {
+  max-width: 52ch;
   font-size: var(--fs-md);
-  color: var(--text-muted);
-  max-width: 62ch;
-  margin-inline: auto;
 }
 
 .heroButtons {
-  margin-top: var(--space-7);
+  margin-top: var(--space-6);
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
 .heroMeta {
-  margin-top: var(--space-7);
+  margin-top: var(--space-6);
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-3) var(--space-6);
-  font-size: var(--fs-xs);
+  gap: var(--space-2) var(--space-5);
+  font-size: var(--fs-sm);
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 
@@ -81,10 +131,10 @@
 
 .heroMeta li::before {
   content: "";
-  width: 6px;
-  height: 6px;
+  width: 10px;
+  height: 10px;
+  border: 3px solid var(--accent);
   border-radius: 50%;
-  background: var(--accent);
 }
 
 /* ---------- WELCOME ---------- */
@@ -127,52 +177,74 @@
   object-fit: cover;
 }
 
-/* ---------- STATISTICS ---------- */
+/* ---------- STATISTICS ----------
+   Four sheets hanging from one line, each cut to its own length. */
 
 .stats {
-  background: var(--bg-alt);
-  border-block: 1px solid var(--border);
-  padding: var(--section-y) var(--gutter);
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: 0 var(--gutter) var(--section-y);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-5);
-}
-
-[data-theme="dark"] .stats {
-  background: var(--surface-inverse);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-4);
 }
 
 .statCard {
+  position: relative;
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: var(--bg-alt);
+}
+
+[data-theme="dark"] .statCard {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: var(--space-6) var(--space-4);
-  text-align: center;
-  box-shadow: var(--shadow-xs);
+}
+
+.statCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100vw;
+  right: -100vw;
+  height: 4px;
+  background: var(--sheet);
+}
+
+.statCard:nth-child(2) {
+  padding-bottom: var(--space-9);
+}
+
+.statCard:nth-child(3) {
+  padding-bottom: var(--space-7);
+}
+
+.statCard:nth-child(4) {
+  padding-bottom: 5.5rem;
 }
 
 .statCard .statValue {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 4vw, 3rem);
+  font-size: clamp(2.5rem, 5vw, 4rem);
   font-weight: 700;
   line-height: 1;
-  color: var(--primary);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary-ink);
 }
 
 .statCard p {
-  margin-top: var(--space-3);
-  font-size: var(--fs-sm);
+  margin-top: var(--space-2);
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-muted);
+  line-height: var(--lh-snug);
+  color: var(--text-strong);
 }
 
 /* ---------- WHY CHOOSE ---------- */
 
 .why {
-  padding: var(--section-y) var(--gutter);
+  padding: 0 var(--gutter) var(--section-y);
 }
 
 .whyInner {
@@ -182,33 +254,49 @@
 
 .whyGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-5);
-  margin-top: var(--space-7);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-6);
 }
 
 .whyCard {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  border-top: 3px solid var(--primary);
+  grid-column: span 5;
   padding: var(--space-6);
-  box-shadow: var(--shadow-xs);
-  text-align: left;
+  border-radius: var(--radius-lg);
+  background: var(--bg-alt);
 }
 
-.whyCard:hover {
-  border-top-color: var(--accent);
+[data-theme="dark"] .whyCard {
+  background: var(--surface);
+}
+
+.whyCard:nth-child(4n + 1),
+.whyCard:nth-child(4n + 4) {
+  grid-column: span 7;
 }
 
 .whyCard h3 {
-  font-size: var(--fs-lg);
+  font-size: var(--fs-xl);
   margin-bottom: var(--space-3);
 }
 
 .whyCard p {
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
+  max-width: 48ch;
+  color: var(--text);
+}
+
+/* Quality is the company's own slogan, so it leads. */
+.whyCard:first-child,
+[data-theme="dark"] .whyCard:first-child {
+  background: var(--primary);
+}
+
+.whyCard:first-child :is(h3, p) {
+  color: var(--text-on-primary);
+}
+
+.whyCard:first-child h3 {
+  font-size: var(--fs-3xl);
 }
 
 /* ---------- CTA BAND ---------- */
@@ -246,20 +334,60 @@
     position: static;
     order: -1;
   }
+}
 
-  .stats,
-  .whyGrid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 860px) {
+  /* On a phone the reel sits half off the page, so the name comes up sooner. */
+  .hero {
+    --reel: clamp(180px, 50vw, 280px);
+  }
+
+  .heroInner {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 var(--space-5);
+  }
+
+  .heroReel {
+    margin-left: calc(var(--gutter) * -1 - var(--reel) * 0.18);
+  }
+
+  .heroContent {
+    display: contents;
+  }
+
+  .heroContent > * {
+    grid-column: 1 / -1;
+  }
+
+  /* What Samco does to the reel sits beside it, under the sheet. */
+  .heroContent .heroMeta {
+    grid-area: 1 / 2;
+    align-self: center;
+    flex-direction: column;
+    margin: 0;
+    font-size: var(--fs-base);
+  }
+
+  .heroContent .eyebrow {
+    margin-top: var(--space-5);
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .whyCard,
+  .whyCard:nth-child(n) {
+    grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 620px) {
-  .stats,
-  .whyGrid {
-    grid-template-columns: 1fr;
-  }
-
   .heroButtons .btn {
     width: 100%;
+  }
+
+  .statCard {
+    padding-inline: var(--space-4);
   }
 }

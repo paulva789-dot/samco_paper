@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
@@ -8,11 +8,19 @@ import {
   FaInstagram,
   FaWhatsapp
 } from "react-icons/fa6";
-import { FaPhoneAlt, FaEnvelope, FaRegClock } from "react-icons/fa";
+import { FaPhoneAlt, FaEnvelope, FaRegClock, FaCheck } from "react-icons/fa";
 
 import Loader from "../components/Loader";
+import OfficeContact from "../components/OfficeContact";
 import Reveal from "../components/Reveal";
-import { branches, company, telHref, whatsappLink } from "../data/company";
+import {
+  branches,
+  company,
+  primaryEmail,
+  primaryPhone,
+  telHref,
+  whatsappLink
+} from "../data/company";
 import { useLanguage } from "../i18n/useLanguage";
 import { usePageMeta } from "../seo/usePageMeta";
 import "../styles/Contact.css";
@@ -59,6 +67,7 @@ function Contact() {
   const [newsletterStatus, setNewsletterStatus] = useState("");
   /* Honeypot: real users never fill a hidden field, bots usually do. */
   const [botField, setBotField] = useState("");
+  const nameRef = useRef<HTMLInputElement>(null);
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -104,7 +113,11 @@ function Contact() {
     setNewsletterEmail("");
   };
 
-  const office = branches.find((o) => o.id === selectedOffice) || branches[0];
+  /* Address the form to an office from its own details, then take the reader there. */
+  const writeTo = (officeId: string) => {
+    setSelectedOffice(officeId);
+    nameRef.current?.focus();
+  };
 
   return (
     <main className="contactPage" id="main">
@@ -119,16 +132,16 @@ function Contact() {
       {/* QUICK CONTACT */}
       <section className="quickContact">
         <div className="quickContactInner">
-          <a className="quickCard card-hover" href={company.primaryPhoneHref}>
+          <a className="quickCard isMain" href={telHref(primaryPhone)}>
             <FaPhoneAlt aria-hidden="true" />
             <span>
               <strong>{t.common.callUs}</strong>
-              {company.primaryPhone}
+              {primaryPhone}
             </span>
           </a>
 
           <a
-            className="quickCard card-hover"
+            className="quickCard"
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
@@ -140,11 +153,11 @@ function Contact() {
             </span>
           </a>
 
-          <a className="quickCard card-hover" href={`mailto:${company.primaryEmail}`}>
+          <a className="quickCard" href={`mailto:${primaryEmail}`}>
             <FaEnvelope aria-hidden="true" />
             <span>
               <strong>{t.common.email}</strong>
-              {company.primaryEmail}
+              {primaryEmail}
             </span>
           </a>
 
@@ -152,7 +165,9 @@ function Contact() {
             <FaRegClock aria-hidden="true" />
             <span>
               <strong>{t.common.hours}</strong>
-              {t.common.hoursWeekdays}
+              <span>{t.common.hoursWeekdays}</span>
+              <span>{t.common.hoursSaturday}</span>
+              <span>{t.common.hoursSunday}</span>
             </span>
           </div>
         </div>
@@ -202,6 +217,7 @@ function Contact() {
                   <input
                     className="input"
                     id="name"
+                    ref={nameRef}
                     type="text"
                     name="name"
                     autoComplete="name"
@@ -328,54 +344,38 @@ function Contact() {
           <Reveal type="slide-left" className="officeDetails">
             <h2>{t.contact.infoTitle}</h2>
 
-            <div className="officePanel">
-              <h3>{office.city}</h3>
+            <ul className="officeList">
+              {branches.map((office) => (
+                <li
+                  key={office.id}
+                  className={
+                    office.id === selectedOffice ? "officeItem isSelected" : "officeItem"
+                  }
+                >
+                  <div className="officeHeading">
+                    <div className="officeName">
+                      <h3>{office.city}</h3>
+                      {office.isHeadOffice && (
+                        <span className="chip">{t.common.headOffice}</span>
+                      )}
+                    </div>
 
-              <dl className="officeMeta">
-                <div>
-                  <dt>{t.common.address}</dt>
-                  <dd>{office.address}</dd>
-                </div>
-
-                <div>
-                  <dt>{t.common.telephone}</dt>
-                  <dd>
-                    {office.phones.map((phone) => (
-                      <a key={phone} href={telHref(phone)} className="metaLine">
-                        {phone}
-                      </a>
-                    ))}
-                  </dd>
-                </div>
-
-                {office.fax && (
-                  <div>
-                    <dt>{t.common.fax}</dt>
-                    <dd>{office.fax.join(" · ")}</dd>
+                    <button
+                      type="button"
+                      className="btn btnTonal btnSm"
+                      aria-pressed={office.id === selectedOffice}
+                      onClick={() => writeTo(office.id)}
+                    >
+                      {office.id === selectedOffice && <FaCheck aria-hidden="true" />}
+                      {t.contact.writeHere}
+                      <span className="srOnly">: {office.city}</span>
+                    </button>
                   </div>
-                )}
 
-                <div>
-                  <dt>{t.common.email}</dt>
-                  <dd>
-                    {office.emails.map((email) => (
-                      <a key={email} href={`mailto:${email}`} className="metaLine">
-                        {email}
-                      </a>
-                    ))}
-                  </dd>
-                </div>
-
-                <div>
-                  <dt>{t.common.hours}</dt>
-                  <dd>
-                    <span className="metaLine">{t.common.hoursWeekdays}</span>
-                    <span className="metaLine">{t.common.hoursSaturday}</span>
-                    <span className="metaLine">{t.common.hoursSunday}</span>
-                  </dd>
-                </div>
-              </dl>
-            </div>
+                  <OfficeContact office={office} compact />
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </div>
       </section>

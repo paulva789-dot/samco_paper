@@ -19,7 +19,9 @@ html {
   -moz-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: var(--space-9);
+  scroll-padding-top: 6rem;
+  /* Keep the scrollbar's space when a menu locks scrolling, so nothing jumps sideways. */
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -43,6 +45,8 @@ body {
 
 .pageShell {
   flex: 1 0 auto;
+  /* Sections that slide in start off to one side: never let them widen the page. */
+  overflow-x: clip;
 }
 
 img,
@@ -72,7 +76,7 @@ ol {
 }
 
 a {
-  color: var(--primary);
+  color: var(--primary-ink);
   text-decoration: none;
 }
 
@@ -130,11 +134,12 @@ strong {
   margin-inline: auto;
 }
 
-/* Section heading with brand rule underneath */
+/* Section heading with the reel and its sheet underneath */
 .sectionTitle {
+  --reel-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='18' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='9' cy='9' r='7.5'/%3E%3Cpath d='M9 1.5H102.5'/%3E%3Ccircle cx='9' cy='9' r='1.5'/%3E%3C/svg%3E");
   font-size: var(--fs-3xl);
   margin-bottom: var(--space-5);
-  padding-bottom: var(--space-4);
+  padding-bottom: calc(var(--space-4) + 18px);
   position: relative;
 }
 
@@ -143,10 +148,11 @@ strong {
   position: absolute;
   left: 0;
   bottom: 0;
-  width: 64px;
-  height: 3px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--primary), var(--accent));
+  width: 104px;
+  height: 18px;
+  background: var(--primary);
+  -webkit-mask: var(--reel-mark) no-repeat;
+  mask: var(--reel-mark) no-repeat;
 }
 
 .sectionTitle.centered {
@@ -161,10 +167,8 @@ strong {
 .eyebrow {
   display: inline-block;
   font-family: var(--font-sans);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-md);
   font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
   color: var(--accent);
 }
 
@@ -229,27 +233,28 @@ strong {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: 0.875rem 1.75rem;
+  min-height: 56px;
+  padding: 0.75rem 1.75rem;
   border: 1px solid transparent;
-  border-radius: var(--radius-pill);
+  /* Half the height, not 999px, so the corners start tightening the moment it is pressed. */
+  border-radius: 28px;
   font-family: var(--font-sans);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-base);
   font-weight: 600;
-  letter-spacing: 0.02em;
+  line-height: 1.25;
   text-align: center;
   transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease),
     color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
-    transform var(--dur) var(--ease);
+    border-radius var(--spring-fast-ms) var(--spring-fast);
 }
 
-.btn:hover {
-  transform: translateY(-2px);
+.btn:active:not(:disabled) {
+  border-radius: 14px;
 }
 
 .btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-  transform: none;
 }
 
 .btnPrimary {
@@ -265,14 +270,14 @@ strong {
 
 .btnOutline {
   background: transparent;
-  border-color: var(--primary);
-  color: var(--primary);
+  border-color: var(--primary-ink);
+  color: var(--primary-ink);
 }
 
 .btnOutline:hover:not(:disabled) {
   background: var(--primary);
+  border-color: var(--primary);
   color: var(--text-on-primary);
-  box-shadow: var(--shadow-md);
 }
 
 .btnGhostLight {
@@ -288,9 +293,28 @@ strong {
   border-color: rgba(253, 240, 213, 0.55);
 }
 
+/* Softer fill for supporting actions; pressed state is the filled one. */
+.btnTonal {
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+}
+
+.btnTonal:hover:not(:disabled) {
+  background: var(--primary);
+  color: var(--text-on-primary);
+}
+
+.btnTonal[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--text-on-primary);
+  border-radius: 14px;
+}
+
 .btnSm {
-  padding: 0.625rem 1.25rem;
-  font-size: var(--fs-xs);
+  min-height: 48px;
+  padding: 0.5rem 1.25rem;
+  border-radius: 24px;
+  font-size: var(--fs-sm);
 }
 
 .buttonRow {
@@ -313,13 +337,12 @@ strong {
 }
 
 .card-hover {
-  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
-    border-color var(--dur) var(--ease);
+  transition: transform var(--spring-ms) var(--spring), box-shadow var(--dur) var(--ease);
 }
 
 .card-hover:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
 }
 
 .chip {
@@ -328,10 +351,9 @@ strong {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-pill);
   background: var(--surface-2);
-  color: var(--primary);
+  color: var(--primary-ink);
   font-size: var(--fs-xs);
   font-weight: 600;
-  letter-spacing: 0.04em;
 }
 
 /* Filter chips — product catalogue and gallery */
@@ -343,25 +365,28 @@ strong {
 }
 
 .filterChip {
-  padding: 0.4rem 0.9rem;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
+  border-radius: 12px;
   background: var(--surface);
   color: var(--text-muted);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
   font-weight: 600;
   transition: background var(--dur) var(--ease), color var(--dur) var(--ease),
-    border-color var(--dur) var(--ease);
+    border-color var(--dur) var(--ease),
+    border-radius var(--spring-fast-ms) var(--spring-fast);
 }
 
 .filterChip:hover {
-  color: var(--primary);
+  color: var(--primary-ink);
   border-color: var(--primary);
 }
 
 .filterChip.isActive {
   background: var(--primary);
   border-color: var(--primary);
+  border-radius: 22px;
   color: var(--text-on-primary);
 }
 
@@ -390,17 +415,6 @@ strong {
   font-family: var(--font-display);
   font-size: var(--fs-base);
   font-weight: 600;
-  transition: background var(--dur) var(--ease), color var(--dur) var(--ease),
-    border-color var(--dur) var(--ease), transform var(--dur) var(--ease),
-    box-shadow var(--dur) var(--ease);
-}
-
-.tile:hover {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: var(--text-on-primary);
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
 }
 
 /* =========================================================
@@ -431,20 +445,18 @@ strong {
   inset: auto;
   top: 50%;
   left: 50%;
-  width: 0;
-  height: 0;
+  width: 280px;
+  height: 280px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.35);
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) scale(0);
   opacity: 0;
   pointer-events: none;
-  transition: width var(--dur-slow) var(--ease), height var(--dur-slow) var(--ease),
-    opacity var(--dur-slow) var(--ease);
+  transition: transform var(--dur-slow) var(--ease), opacity var(--dur-slow) var(--ease);
 }
 
 .btn-ripple:active::after {
-  width: 280px;
-  height: 280px;
+  transform: translate(-50%, -50%) scale(1);
   opacity: 1;
   transition: 0s;
 }
@@ -473,7 +485,8 @@ strong {
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  font-size: var(--fs-sm);
+  /* 16px or iPhones zoom the page when the field is tapped. */
+  font-size: var(--fs-base);
   color: var(--text-strong);
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
     background var(--dur) var(--ease);
@@ -586,9 +599,7 @@ strong {
     scroll-behavior: auto !important;
   }
 
-  .btn:hover,
   .card-hover:hover,
-  .tile:hover,
   .img-zoom:hover img {
     transform: none;
   }

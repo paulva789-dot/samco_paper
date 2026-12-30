@@ -47,7 +47,6 @@
 
 .productGrid {
   background: var(--bg-alt);
-  border-block: 1px solid var(--border);
   padding: var(--section-y) var(--gutter);
 }
 
@@ -68,10 +67,8 @@
   display: flex;
   flex-direction: column;
   background: var(--surface);
-  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: var(--shadow-xs);
 }
 
 .productCard img {
@@ -106,7 +103,7 @@
   margin-top: 2px;
   font-size: var(--fs-sm);
   font-style: italic;
-  color: var(--info);
+  color: var(--text-muted);
 }
 
 /* ---------- SPEC TABLE ---------- */
@@ -132,8 +129,6 @@
 .specList dt {
   font-size: var(--fs-xs);
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 

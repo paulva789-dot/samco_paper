@@ -6,6 +6,7 @@
      #FDF0D5  cream     (paper surface)
      #003040  navy      (ink / deep neutral)
      #669BBD  steel     (supporting / informational)
+     #001A40  logo ink  (the elephant's line work, and the sheet it pulls)
    ========================================================= */
 
 :root {
@@ -25,6 +26,7 @@
   --steel: #669bbd;
   --steel-700: #4a7d9d;
   --steel-200: #d3e3ee;
+  --logo-ink: #001a40;
 
   /* --- Semantic surfaces --- */
   --bg: var(--cream-100);
@@ -33,6 +35,11 @@
   --surface-2: #fbf5e7;
   --surface-inverse: var(--navy);
 
+  /* --- Header and the sheet line that runs out of the logo's reel --- */
+  --header-bg: var(--cream-100);
+  --sheet: var(--logo-ink);
+  --on-sheet: var(--cream);
+
   /* --- Lines --- */
   --border: #ebdfc6;
   --border-strong: #d9c8a5;
@@ -40,7 +47,7 @@
   /* --- Text --- */
   --text: #4b5a62;
   --text-strong: var(--navy);
-  --text-muted: #6f7f88;
+  --text-muted: #586871;
   --text-on-dark: rgba(253, 240, 213, 0.86);
   --text-on-primary: #ffffff;
 
@@ -48,6 +55,7 @@
   --primary: var(--maroon);
   --primary-hover: var(--maroon-700);
   --primary-soft: rgba(120, 0, 0, 0.08);
+  --primary-ink: var(--maroon);  /* --primary as text, icon or outline */
   --accent: var(--crimson);
   --accent-hover: var(--crimson-600);
   --accent-soft: rgba(193, 18, 31, 0.1);
@@ -92,9 +100,10 @@
   --prose-max: 68ch;
 
   /* --- Radii --- */
-  --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.25rem;
+  --radius-xs: 0.5rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 1.75rem;
   --radius-pill: 999px;
 
   /* --- Elevation --- */
@@ -108,6 +117,12 @@
   --dur-fast: 150ms;
   --dur: 240ms;
   --dur-slow: 420ms;
+
+  /* Springs. Things that move may overshoot; colour and opacity (--ease) never do. */
+  --spring-fast: linear(0, 0.0072 1.2%, 0.0328 2.8%, 0.0734 4.2%, 0.126 5.8%, 0.1767 7%, 0.2435 8.5%, 0.5335 14.5%, 0.648 17%, 0.7613 19.8%, 0.85 22.2%, 0.9238 24.8%, 0.9827 27.3%, 1.0275 29.8%, 1.0619 32.5%, 1.0784 34.5%, 1.0887 36.5%, 1.0941 38.8%, 1.0943 41%, 1.0806 46.2%, 1.0188 60.8%, 0.9984 69%, 0.991 80.5%, 1);
+  --spring-fast-ms: 348ms;
+  --spring: linear(0, 0.0068 1.5%, 0.0255 3%, 0.0593 4.8%, 0.1029 6.5%, 0.2008 9.8%, 0.4277 16.5%, 0.5316 19.8%, 0.6328 23.2%, 0.7147 26.5%, 0.7795 29.5%, 0.8383 32.8%, 0.886 36%, 0.9262 39.5%, 0.9584 43.2%, 0.9836 47.5%, 1.0011 52.2%, 1.0112 57.5%, 1.0147 68.5%, 1);
+  --spring-ms: 412ms;
 }
 
 /* =========================================================
@@ -121,6 +136,10 @@
   --surface-2: #0b333f;
   --surface-inverse: #02252f;
 
+  --header-bg: #02252f;
+  --sheet: var(--cream);
+  --on-sheet: #02252f;
+
   --border: #14404e;
   --border-strong: #1d5265;
 
@@ -132,7 +151,8 @@
 
   --primary: var(--crimson);
   --primary-hover: var(--crimson-600);
-  --primary-soft: rgba(193, 18, 31, 0.16);
+  --primary-soft: rgba(232, 83, 94, 0.16);
+  --primary-ink: #f2777f;
   --accent: #e8535e;
   --accent-hover: var(--crimson-400);
   --accent-soft: rgba(232, 83, 94, 0.14);

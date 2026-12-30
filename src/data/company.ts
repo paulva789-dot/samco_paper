@@ -1,6 +1,11 @@
 /**
  * Single source of truth for company facts.
- * Verified against samcopaper.net (locations.php / about.php), August 2026.
+ * Offices, addresses and P.O. boxes: samcopaper.net (locations.php / about.php).
+ *
+ * Phone numbers are in the 9-digit form Cameroon has used since 21 November 2014: the
+ * older 8-digit numbers on samcopaper.net gained a leading 2. Checked range by range for
+ * all five towns in the regulator's notice:
+ * https://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000240001PDFF.pdf
  */
 
 export const company = {
@@ -10,12 +15,6 @@ export const company = {
   tagline: "Insist on Quality! Insist on Samco Paper",
   /* TODO: confirm registration / taxpayer number for the footer. */
   registrationNumber: "",
-  primaryPhone: "+237 33 33 24 70",
-  primaryPhoneHref: "tel:+23733332470",
-  primaryEmail: "info@samcopaper.net",
-  secondaryEmail: "contact@samcopaper.net",
-  /* TODO: confirm the WhatsApp business number — head office line assumed. */
-  whatsapp: "23733332470",
   /* Machine-readable hours for structured data; human-readable strings live in i18n.
      TODO: confirm official opening hours with the head office. */
   openingHours: ["Mo-Fr 08:00-17:00", "Sa 08:00-13:00"],
@@ -30,11 +29,6 @@ export const company = {
   }
 } as const;
 
-export const whatsappLink = (message?: string) =>
-  `https://wa.me/${company.whatsapp}${
-    message ? `?text=${encodeURIComponent(message)}` : ""
-  }`;
-
 export const mapSearchUrl = (query: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 
@@ -47,9 +41,11 @@ export interface Branch {
   isHeadOffice: boolean;
   address: string;
   phones: string[];
-  fax?: string[];
   emails: string[];
+  /* What the map searches for. Checked December 2026 by opening each one. */
   mapQuery: string;
+  /* True where Google Maps has no Samco listing, so the map can only show the area. */
+  mapShowsArea: boolean;
 }
 
 export const branches: Branch[] = [
@@ -58,48 +54,65 @@ export const branches: Branch[] = [
     city: "Limbe",
     isHeadOffice: true,
     address: "Manga William Avenue, P.O. Box 233, Limbe",
-    phones: ["+237 33 33 24 70", "+237 33 33 25 00", "+237 33 33 28 07"],
-    fax: ["+237 33 33 28 07", "+237 33 33 24 70"],
+    phones: ["+237 233 33 24 70", "+237 233 33 25 00", "+237 233 33 28 07"],
     emails: ["info@samcopaper.net", "contact@samcopaper.net"],
-    mapQuery: "Manga William Avenue, Limbe, Cameroon"
+    mapQuery: "Samco Paper Company LTD, Limbe, Cameroon",
+    mapShowsArea: false
   },
   {
     id: "douala-bonaberi",
     city: "Douala — Bonaberi",
     isHeadOffice: false,
-    address: "4e Étage Sodiko, Bonaberi, P.O. Box 3668",
-    phones: ["+237 33 39 12 55"],
-    fax: ["+237 33 39 12 55"],
+    address: "Immeuble 4 Étages, Sodiko, Bonaberi, P.O. Box 3668, Douala",
+    phones: ["+237 233 39 12 55"],
     emails: ["contact@samcopaper.net"],
-    mapQuery: "Sodiko, Bonaberi, Douala, Cameroon"
+    mapQuery: "Bonabéri, Douala, Cameroon",
+    mapShowsArea: true
   },
   {
     id: "douala-akwa",
     city: "Douala — Akwa",
     isHeadOffice: false,
     address: "Rue Alfred Saker (Rue Kontchupe), Akwa, Douala",
-    phones: ["+237 33 42 71 37"],
+    phones: ["+237 233 42 71 37"],
     emails: ["contact@samcopaper.net"],
-    mapQuery: "Rue Alfred Saker, Akwa, Douala, Cameroon"
+    mapQuery: "Samco Paper, Akwa, Douala, Cameroon",
+    mapShowsArea: false
   },
   {
     id: "yaounde",
     city: "Yaoundé",
     isHeadOffice: false,
     address: "Poste Nlongkak, P.O. Box 1467, Yaoundé",
-    phones: ["+237 22 20 94 99"],
+    phones: ["+237 222 20 94 99"],
     emails: ["info@samcopaper.net"],
-    mapQuery: "Poste Nlongkak, Yaounde, Cameroon"
+    mapQuery: "Rond point Nlongkak, Yaoundé",
+    mapShowsArea: true
   },
   {
     id: "bamenda",
     city: "Bamenda",
     isHeadOffice: false,
     address: "Adjacent Express Union, Commercial Avenue, P.O. Box 89, Bamenda",
-    phones: ["+237 33 36 23 54"],
+    phones: ["+237 233 36 23 54"],
     emails: ["info@samcopaper.net"],
-    mapQuery: "Commercial Avenue, Bamenda, Cameroon"
+    mapQuery: "Commercial Avenue, Bamenda, Cameroon",
+    mapShowsArea: true
   }
 ];
 
+/* The head office line and address are the company-wide contacts. They are read from
+   the branch above, so the header, footer and contact page can never disagree. */
+export const headOffice = branches.find((branch) => branch.isHeadOffice) ?? branches[0];
+export const primaryPhone = headOffice.phones[0];
+export const primaryEmail = headOffice.emails[0];
+
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
+
+/* TODO: confirm the WhatsApp Business number. The head office landline is assumed. */
+const whatsappNumber = primaryPhone;
+
+export const whatsappLink = (message?: string) =>
+  `https://wa.me/${whatsappNumber.replace(/\D/g, "")}${
+    message ? `?text=${encodeURIComponent(message)}` : ""
+  }`;

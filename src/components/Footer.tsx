@@ -7,9 +7,11 @@ import {
 } from "react-icons/fa6";
 import { Link, NavLink } from "react-router-dom";
 
-import { branches, company, whatsappLink } from "../data/company";
+import logoReversed from "../assets/images/logo-reversed.png";
+import { company, headOffice, whatsappLink } from "../data/company";
 import { products } from "../data/products";
 import { useLanguage } from "../i18n/useLanguage";
+import OfficeContact from "./OfficeContact";
 import "../styles/Footer.css";
 
 const socials = [
@@ -23,7 +25,6 @@ const socials = [
 function Footer() {
   const { t } = useLanguage();
   const year = new Date().getFullYear();
-  const headOffice = branches.find((branch) => branch.isHeadOffice) ?? branches[0];
 
   const quickLinks = [
     { to: "/", label: t.nav.home },
@@ -39,6 +40,15 @@ function Footer() {
       <div className="footerContainer">
         {/* COMPANY */}
         <div className="footerColumn">
+          <img
+            className="footerLogo"
+            src={logoReversed}
+            alt=""
+            width={704}
+            height={448}
+            loading="lazy"
+          />
+
           <p className="footerBrand">Samco Paper</p>
 
           <p>{t.footer.blurb}</p>
@@ -90,37 +100,9 @@ function Footer() {
 
         {/* CONTACT */}
         <div className="footerColumn">
-          <h3>{t.footer.contactTitle}</h3>
+          <h3>{t.common.headOffice}</h3>
 
-          <dl className="footerContact">
-            <div>
-              <dt>{t.common.headOffice}</dt>
-              <dd>{headOffice.address}</dd>
-            </div>
-
-            <div>
-              <dt>{t.common.telephone}</dt>
-              <dd>
-                <a href={company.primaryPhoneHref}>{company.primaryPhone}</a>
-              </dd>
-            </div>
-
-            <div>
-              <dt>{t.common.email}</dt>
-              <dd>
-                <a href={`mailto:${company.primaryEmail}`}>{company.primaryEmail}</a>
-              </dd>
-            </div>
-
-            <div>
-              <dt>{t.footer.hoursTitle}</dt>
-              <dd>
-                {t.common.hoursWeekdays}
-                <br />
-                {t.common.hoursSaturday}
-              </dd>
-            </div>
-          </dl>
+          <OfficeContact office={headOffice} hours />
         </div>
       </div>
 

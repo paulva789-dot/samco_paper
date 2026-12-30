@@ -22,7 +22,6 @@ export const en = {
   common: {
     address: "Address",
     telephone: "Telephone",
-    fax: "Fax",
     email: "Email",
     hours: "Opening hours",
     hoursWeekdays: "Monday – Friday: 08:00 – 17:00",
@@ -57,7 +56,8 @@ export const en = {
       "Our range covers everything from large-format banners to everyday copier paper and vibrant specialty stock. We also convert exercise books in various sizes with eye-catching covers.",
       "Beyond Cameroon we supply customers in the Central African Republic, Chad and Equatorial Guinea — backed by a firm policy of giving every customer the highest level of service."
     ],
-    welcomeImageAlt: "Samco Paper conversion facility and paper stock",
+    welcomeImageAlt: "Hardcover exercise book with portraits of African leaders on its cover",
+    reelAlt: "Reels of paper stacked in the store",
 
     statsLabel: "Company at a glance",
     stats: [
@@ -201,7 +201,12 @@ export const en = {
     depotsTitle: "Our Sales Depots",
     mapTitle: "Map of {city}",
     showMap: "Show map",
-    hideMap: "Hide map"
+    hideMap: "Hide map",
+    mapArea: "This map shows the area, not the door. Call the office for directions.",
+    stockPhoto: "Paper from our stock",
+    photoAlt: "Samco Paper in {city}",
+    reamsAlt: "Wrapped reams of paper on a pallet",
+    cartonsAlt: "Cartons of Samco Paper exercise books"
   },
 
   gallery: {
@@ -244,7 +249,8 @@ export const en = {
     error:
       "We could not send your message. Please try again, or call the office directly.",
 
-    infoTitle: "Office Information",
+    infoTitle: "Our Offices",
+    writeHere: "Write to us here",
     socialTitle: "Connect With Us",
     socialLabel: "Samco Paper on {network}",
 
@@ -300,8 +306,6 @@ export const en = {
       "Cameroon's trusted paper merchant, supplying quality paper products to the printing, publishing, packaging and stationery industries since 1992.",
     quickLinks: "Quick Links",
     productsTitle: "Products",
-    contactTitle: "Contact",
-    hoursTitle: "Opening Hours",
     legal: "Legal",
     privacy: "Privacy Policy",
     rights: "All rights reserved.",

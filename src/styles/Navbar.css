@@ -1,322 +1,264 @@
 /* =========================================================
-   HEADER — utility strip + condensing main bar
+   HEADER
+
+   The logo shows an elephant pulling a sheet of paper off a reel. That sheet carries on
+   out of the logo and across the bar: contacts sit above it, the navigation hangs below.
+
+   The header keeps one height for good. Its top row scrolls away because the sticky
+   offset is negative, and everything else that changes on scroll is a transform driven
+   by --p (0 at the top of the page, 1 once the row is gone; set in Navbar.tsx).
    ========================================================= */
 
 .header {
+  --p: 0;
+  --pad: 6px;
+  --logo-h: 72px;
+  /* Proportions measured from the logo artwork, 966 by 615. */
+  --logo-w: calc(var(--logo-h) * 1.5707);
+  --line-y: calc(var(--logo-h) * 0.4325);
+  --line-h: calc(var(--logo-h) * 0.0244);
+  --strip-h: 44px;
+  --scrolls-away: var(--strip-h);
+
   position: sticky;
-  top: 0;
+  top: calc(-1 * var(--scrolls-away));
   z-index: 900;
   width: 100%;
-  background: var(--surface-inverse);
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--dur) var(--ease);
+  background: var(--header-bg);
+  color: var(--text-strong);
+  /* The line is drawn wider than the page so it always reaches the edge. */
+  overflow-x: clip;
 }
 
-.header.sticky {
-  box-shadow: var(--shadow-lg);
+.header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--border);
+  box-shadow: var(--shadow-md);
+  opacity: var(--p);
+  pointer-events: none;
 }
 
-/* ---------- Header actions (phone, WhatsApp, language, theme, quote) ---------- */
+/* ---------- Contact strip (small screens) ---------- */
 
-.headerActions {
+.contactStrip {
+  height: var(--strip-h);
+  padding-inline: var(--gutter);
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  justify-content: space-between;
+  gap: var(--space-3);
+  background: var(--surface-inverse);
 }
+
+.headerContact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--text-strong);
+}
+
+.headerContact svg {
+  flex-shrink: 0;
+  color: var(--primary-ink);
+}
+
+.headerContact:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contactStrip .headerContact {
+  font-size: var(--fs-xs);
+}
+
+.contactStrip .headerContact,
+.contactStrip .headerContact svg {
+  color: var(--cream);
+}
+
+/* ---------- Bar ---------- */
+
+.bar {
+  position: relative;
+  max-width: 1340px;
+  margin-inline: auto;
+  padding: var(--pad) var(--gutter);
+  display: grid;
+  grid-template-columns: var(--logo-w) minmax(0, 1fr) auto;
+  grid-template-rows: var(--line-y) calc(var(--logo-h) - var(--line-y));
+  column-gap: var(--space-3);
+}
+
+.logoSection {
+  grid-area: 1 / 1 / 3 / 2;
+  position: relative;
+  z-index: 1;
+}
+
+.logoSection img {
+  width: var(--logo-w);
+  height: var(--logo-h);
+  transform-origin: left bottom;
+}
+
+.sheetLine {
+  position: absolute;
+  top: calc(var(--pad) + var(--line-y));
+  /* Overlaps the rounded end of the logo's own line by a hair, so there is no seam. */
+  left: calc(var(--gutter) + var(--logo-w) - var(--line-h));
+  width: 100vw;
+  height: var(--line-h);
+  background: var(--sheet);
+}
+
+.barTop {
+  grid-area: 1 / 2 / 3 / 3;
+}
+
+.brandText {
+  display: grid;
+  grid-template-rows: var(--line-y) auto;
+  color: var(--text-strong);
+}
+
+.brandName {
+  align-self: end;
+  padding-bottom: 5px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.brandTagline {
+  padding-top: calc(var(--line-h) + 5px);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text-muted);
+}
+
+.barTop .headerActions,
+.barNav {
+  display: none;
+}
+
+.menuBtn {
+  grid-area: 1 / 3 / 3 / 4;
+  align-self: center;
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--sheet);
+  color: var(--on-sheet);
+  font-size: 1.25rem;
+  transition: border-radius var(--spring-fast-ms) var(--spring-fast);
+}
+
+.menuBtn:active {
+  border-radius: 24px;
+}
+
+/* ---------- Icon buttons, language ---------- */
 
 .iconBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
-  border: 1px solid rgba(253, 240, 213, 0.24);
-  border-radius: var(--radius-pill);
+  border: 0;
+  border-radius: 22px;
   background: transparent;
-  color: rgba(253, 240, 213, 0.78);
-  font-size: 1rem;
-  transition: background var(--dur) var(--ease), color var(--dur) var(--ease),
-    border-color var(--dur) var(--ease);
+  color: var(--text-strong);
+  font-size: 1.125rem;
+  transition: background var(--dur) var(--ease),
+    border-radius var(--spring-fast-ms) var(--spring-fast);
 }
 
 .iconBtn:hover {
-  background: rgba(253, 240, 213, 0.14);
-  color: var(--cream);
-  border-color: rgba(253, 240, 213, 0.4);
+  background: var(--primary-soft);
 }
 
-/* Language switcher */
+.iconBtn:active {
+  border-radius: 12px;
+}
 
 .langSwitch {
   display: inline-flex;
   align-items: center;
-  border: 1px solid rgba(253, 240, 213, 0.24);
-  border-radius: var(--radius-pill);
-  overflow: hidden;
+  gap: 2px;
 }
 
 .langSwitch button {
-  padding: 0.2rem 0.6rem;
+  min-width: 44px;
+  height: 36px;
   border: 0;
-  background: transparent;
-  color: rgba(253, 240, 213, 0.7);
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--text-strong);
   font-size: var(--fs-xs);
   font-weight: 600;
-  letter-spacing: 0.06em;
-  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
-}
-
-.langSwitch button:hover {
-  color: var(--cream);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease),
+    border-radius var(--spring-fast-ms) var(--spring-fast);
 }
 
 .langSwitch button[aria-pressed="true"] {
-  background: var(--crimson);
-  color: #fff;
+  border-radius: 18px;
+  background: var(--sheet);
+  color: var(--on-sheet);
 }
 
-/* ---------- Main bar ---------- */
-
-.mainBar {
-  border-top: 1px solid rgba(253, 240, 213, 0.1);
-}
-
-.mainInner {
-  /* Wider than --content-max: the bar now carries nav + quick-contact icons +
-     language + theme + the quote CTA, so it needs more room than a text column. */
-  max-width: 1340px;
-  margin-inline: auto;
-  padding: var(--space-3) var(--gutter);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-5);
-  transition: padding var(--dur) var(--ease);
-}
-
-.header.sticky .mainInner {
-  padding-block: var(--space-2);
-}
-
-.logoSection {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  flex-shrink: 0;
-}
-
-.logoSection img {
-  width: 52px;
-  height: 52px;
-  object-fit: contain;
-  padding: 3px;
-  border-radius: var(--radius-sm);
-  background: var(--cream);
-  transition: width var(--dur) var(--ease), height var(--dur) var(--ease);
-}
-
-.header.sticky .logoSection img {
-  width: 42px;
-  height: 42px;
-}
-
-.brandName {
-  display: block;
-  font-family: var(--font-display);
-  font-size: var(--fs-lg);
-  font-weight: 700;
-  line-height: 1.15;
-  color: var(--cream);
-  white-space: nowrap;
-}
-
-.brandTagline {
-  display: block;
-  margin-top: 2px;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(253, 240, 213, 0.55);
-  white-space: nowrap;
-  transition: opacity var(--dur) var(--ease);
-}
-
-.header.sticky .brandTagline {
-  opacity: 0;
-}
-
-/* ---------- Desktop navigation ---------- */
-
-.navCluster {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: clamp(0.75rem, 1.4vw, 1.25rem);
-}
-
-.navItem {
-  position: relative;
-}
-
-.nav a,
-.navTrigger {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-3) 0;
-  border: 0;
-  background: transparent;
-  font-family: var(--font-sans);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(253, 240, 213, 0.78);
-  transition: color var(--dur) var(--ease);
-}
-
-.nav a::after,
-.navTrigger::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 0;
-  height: 3px;
-  border-radius: 2px 2px 0 0;
-  background: var(--crimson);
-  transition: width var(--dur) var(--ease);
-}
-
-.nav a,
-.navTrigger {
-  position: relative;
-}
-
-.nav a:hover,
-.navTrigger:hover,
-.nav a.active,
-.navItem.open .navTrigger {
-  color: var(--cream);
-}
-
-.nav a:hover::after,
-.nav a.active::after,
-.navItem.open .navTrigger::after {
-  width: 100%;
-}
-
-.navChevron {
-  font-size: 0.7em;
-  transition: transform var(--dur) var(--ease);
-}
-
-.navItem.open .navChevron {
-  transform: rotate(180deg);
-}
-
-/* Products mega-menu */
-
-.megaMenu {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 950;
-  min-width: 460px;
-  padding: var(--space-4);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
-}
-
-.megaMenu a {
-  display: block;
-  padding: var(--space-3);
-  border-radius: var(--radius-sm);
-  color: var(--text-strong);
-  font-family: var(--font-sans);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  letter-spacing: normal;
-  text-transform: none;
-  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
-}
-
-.megaMenu a::after {
-  display: none;
-}
-
-.megaMenu a:hover {
-  background: var(--primary-soft);
-  color: var(--primary);
-}
-
-.megaMenu .megaAll {
-  grid-column: 1 / -1;
-  border-top: 1px solid var(--border);
-  margin-top: var(--space-2);
-  padding-top: var(--space-3);
-  color: var(--primary);
-}
-
-.headerCta {
-  white-space: nowrap;
-}
-
-/* ---------- Mobile trigger ---------- */
-
-.menuBtn {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid rgba(253, 240, 213, 0.28);
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--cream);
-  font-size: 1.25rem;
-}
-
-/* ---------- Mobile drawer ---------- */
+/* ---------- Drawer ---------- */
 
 .drawerBackdrop {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(0, 26, 35, 0.55);
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
+  background: rgba(0, 26, 35, 0.6);
   animation: drawerFade var(--dur) var(--ease);
 }
 
 .drawer {
   position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0 0 0 auto;
   z-index: 1001;
   width: min(360px, 88vw);
   display: flex;
   flex-direction: column;
-  background: var(--surface-inverse);
-  border-left: 3px solid var(--crimson);
+  background: var(--header-bg);
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
   box-shadow: var(--shadow-lg);
-  animation: drawerIn var(--dur) var(--ease);
+  animation: drawerIn var(--spring-ms) var(--spring);
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+
+/* The spring overshoots by a few pixels; this keeps the page from showing behind it. */
+.drawer::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: 40px;
+  z-index: -1;
+  transform: translateX(100%);
+  background: inherit;
 }
 
 .drawerHeader {
@@ -324,58 +266,70 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-4);
-  border-bottom: 1px solid rgba(253, 240, 213, 0.12);
+  padding: var(--space-4) var(--space-4) var(--space-2) var(--space-5);
 }
 
 .drawerTitle {
   font-family: var(--font-display);
-  font-size: var(--fs-base);
+  font-size: var(--fs-lg);
   font-weight: 700;
-  color: var(--cream);
+  color: var(--text-strong);
 }
 
 .drawerNav {
   display: flex;
   flex-direction: column;
-  padding: var(--space-2) var(--space-4);
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
 }
 
 .drawerNav a {
-  padding: var(--space-4) 0;
-  border-bottom: 1px solid rgba(253, 240, 213, 0.1);
+  min-height: 52px;
+  padding: 0 var(--space-4);
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-sm);
   font-family: var(--font-display);
-  font-size: var(--fs-base);
+  font-size: var(--fs-md);
   font-weight: 600;
-  color: rgba(253, 240, 213, 0.85);
-  transition: color var(--dur) var(--ease), padding-left var(--dur) var(--ease);
+  color: var(--text-strong);
+  transition: background var(--dur) var(--ease);
 }
 
-.drawerNav a:hover,
+.drawerNav a:hover {
+  background: var(--primary-soft);
+}
+
 .drawerNav a.active {
-  color: var(--cream);
-  padding-left: var(--space-2);
+  border-radius: 26px;
+  background: var(--sheet);
+  color: var(--on-sheet);
 }
 
 .drawerFooter {
   margin-top: auto;
-  padding: var(--space-5) var(--space-4) var(--space-6);
+  padding: var(--space-5);
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  border-top: 1px solid rgba(253, 240, 213, 0.12);
+  gap: var(--space-2);
+}
+
+.drawerFooter .btn {
+  margin-bottom: var(--space-2);
 }
 
 .drawerContact {
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  min-height: 48px;
   font-size: var(--fs-sm);
-  color: rgba(253, 240, 213, 0.78);
+  font-weight: 600;
+  color: var(--text-strong);
 }
 
-a.drawerContact:hover {
-  color: var(--cream);
+.drawerContact svg {
+  color: var(--primary-ink);
 }
 
 .drawerActions {
@@ -383,15 +337,11 @@ a.drawerContact:hover {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  margin-top: var(--space-2);
 }
 
 @keyframes drawerIn {
   from {
     transform: translateX(100%);
-  }
-  to {
-    transform: translateX(0);
   }
 }
 
@@ -399,41 +349,224 @@ a.drawerContact:hover {
   from {
     opacity: 0;
   }
-  to {
-    opacity: 1;
-  }
 }
 
-/* ---------- Breakpoints ---------- */
+/* ---------- Laptops and up: no menu button. Keep in step with DESKTOP in Navbar.tsx ---------- */
 
-/* The bar packs nav links, quick-contact icons, language, theme and the quote
-   CTA — it needs more room than the old nav-only layout, so it collapses to
-   the mobile drawer earlier than a plain nav would. */
-@media (max-width: 1330px) {
-  .navCluster {
+@media (min-width: 960px) {
+  .header {
+    --pad: 8px;
+    --logo-h: 112px;
+    /* The row above the sheet scrolls away, which leaves the sheet as the top edge. */
+    --scrolls-away: calc(var(--pad) + var(--line-y));
+    /* How much of the logo's size goes with it. */
+    --shrink: 0.47;
+  }
+
+  .contactStrip,
+  .menuBtn {
     display: none;
   }
 
-  .menuBtn {
+  .drawer .menuBtn {
     display: inline-flex;
   }
-}
 
-@media (max-width: 1080px) {
+  .bar {
+    grid-template-columns: var(--logo-w) minmax(0, 1fr);
+    column-gap: var(--space-5);
+  }
+
+  .logoSection img {
+    transform: scale(calc(1 - var(--shrink) * var(--p)));
+  }
+
+  /* Closes the gap the shrinking logo opens on its other side, in the last stretch. */
+  .sheetLine::before {
+    content: "";
+    position: absolute;
+    inset: 0 100% 0 auto;
+    width: 100vw;
+    background: inherit;
+    transform: scaleX(clamp(0, (var(--p) - 0.75) * 4, 1));
+    transform-origin: right;
+  }
+
+  .barTop {
+    grid-area: 1 / 2 / 2 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  .brandText {
+    display: block;
+  }
+
+  .brandName {
+    display: block;
+    padding: 0;
+    font-size: 1.375rem;
+  }
+
   .brandTagline {
     display: none;
   }
-}
 
-@media (max-width: 620px) {
-  .brandName {
-    font-size: var(--fs-base);
-    white-space: normal;
+  .barTop .headerActions {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.25rem, 1.2vw, 1.25rem);
   }
 
-  .logoSection img,
-  .header.sticky .logoSection img {
-    width: 42px;
-    height: 42px;
+  .barNav {
+    grid-area: 2 / 2 / 3 / 3;
+    padding-top: var(--line-h);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .barNav nav {
+    transform: translateX(calc(-1 * var(--logo-w) * var(--shrink) * var(--p)));
+  }
+
+  .headerCta {
+    margin-top: 6px;
+    white-space: nowrap;
+  }
+}
+
+/* The smallest laptops: the number and address speak for themselves without icons. */
+@media (min-width: 960px) and (max-width: 1079px) {
+  .barTop .headerContact svg {
+    display: none;
+  }
+
+  .brandName {
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 1180px) {
+  .brandTagline {
+    display: block;
+    padding-top: 4px;
+  }
+}
+
+/* ---------- Navigation: tabs that hang from the sheet ---------- */
+
+.nav {
+  position: relative;
+  display: flex;
+  margin-left: calc(-1 * var(--space-2));
+}
+
+/* The current page's tab, cut from the same sheet. It slides between links. */
+.nav::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--tab-w, 0);
+  height: 46px;
+  border-radius: 0 0 18px 18px;
+  background: var(--sheet);
+  transform: translateX(var(--tab-x, 0));
+  transition: transform var(--spring-ms) var(--spring), width var(--spring-ms) var(--spring);
+}
+
+.navItem {
+  position: relative;
+}
+
+.nav > li > a,
+.navTrigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 46px;
+  padding: 0 clamp(0.7rem, 1.25vw, 1.125rem);
+  border: 0;
+  border-radius: 0 0 18px 18px;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--text-strong);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.navItem:not(.isCurrent) > a:hover,
+.navItem:not(.isCurrent) > .navTrigger:hover,
+.navItem.open:not(.isCurrent) > .navTrigger {
+  background: var(--primary-soft);
+}
+
+.navItem.isCurrent > a,
+.navItem.isCurrent > .navTrigger {
+  color: var(--on-sheet);
+}
+
+.navChevron {
+  font-size: 0.7em;
+  transition: transform var(--spring-fast-ms) var(--spring-fast);
+}
+
+.navItem.open .navChevron {
+  transform: rotate(180deg);
+}
+
+/* Products menu: grows from the tab that opened it */
+
+.megaMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 950;
+  width: 460px;
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+  transform-origin: 48px 0;
+  animation: menuIn var(--spring-fast-ms) var(--spring-fast);
+}
+
+.megaMenu a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  color: var(--text-strong);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.megaMenu a:hover {
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+}
+
+.megaMenu .megaAll {
+  grid-column: 1 / -1;
+  background: var(--surface-2);
+  color: var(--primary-ink);
+}
+
+@keyframes menuIn {
+  from {
+    transform: scale(0.9);
   }
 }

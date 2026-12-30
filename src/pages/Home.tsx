@@ -1,6 +1,8 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-import factory from "../assets/images/About.jpg";
+import reels from "../assets/products/cardboard.jpg";
+import exerciseBook from "../assets/products/exercise-book.jpg";
 import Reveal from "../components/Reveal";
 import CountUp from "../components/CountUp";
 import { products } from "../data/products";
@@ -9,8 +11,16 @@ import { useLanguage } from "../i18n/useLanguage";
 import { usePageMeta } from "../seo/usePageMeta";
 import "../styles/Home.css";
 
+/* The reel unrolls once per visit, not every time someone comes back to this page. */
+let hasUnrolled = false;
+
 function Home() {
   const { t } = useLanguage();
+  const [unroll] = useState(() => !hasUnrolled);
+
+  useEffect(() => {
+    hasUnrolled = true;
+  }, []);
 
   usePageMeta({
     title: `${company.legalName} — ${t.products.introTitle}`,
@@ -30,24 +40,33 @@ function Home() {
   return (
     <main className="home" id="main">
       {/* HERO */}
-      <section className="hero">
-        <div className="heroContent">
-          <Reveal type="fade-up">
-            <p className="eyebrow">{t.home.eyebrow}</p>
-          </Reveal>
+      <section className={unroll ? "hero isUnrolling" : "hero"}>
+        <div className="heroInner">
+          {/* The logo's reel, drawn large: its sheet runs off across the page */}
+          <div className="heroReel">
+            <span className="heroSheet" aria-hidden="true" />
+            <div className="heroReelFace">
+              <img
+                src={reels}
+                alt={t.home.reelAlt}
+                width={1179}
+                height={774}
+                fetchPriority="high"
+              />
+            </div>
+            <span className="heroCore" aria-hidden="true" />
+          </div>
 
-          <Reveal type="fade-up" delay={0.1}>
+          <div className="heroContent">
+            <p className="eyebrow">{t.home.eyebrow}</p>
+
             <h1>
               <span className="heroLine heroAccent">{t.home.titleLine1}</span>
               <span className="heroLine">{t.home.titleLine2}</span>
             </h1>
-          </Reveal>
 
-          <Reveal type="fade-up" delay={0.2}>
             <p>{t.home.intro}</p>
-          </Reveal>
 
-          <Reveal type="fade-up" delay={0.3}>
             <div className="heroButtons">
               <Link to="/products" className="btn btnPrimary btn-ripple">
                 {t.home.ctaPrimary}
@@ -57,15 +76,13 @@ function Home() {
                 {t.home.ctaSecondary}
               </Link>
             </div>
-          </Reveal>
 
-          <Reveal type="fade-up" delay={0.4}>
             <ul className="heroMeta">
               {t.home.meta.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -87,7 +104,7 @@ function Home() {
 
         <Reveal type="slide-left" className="welcomeImage img-zoom">
           <img
-            src={factory}
+            src={exerciseBook}
             alt={t.home.welcomeImageAlt}
             width={900}
             height={600}
@@ -102,9 +119,9 @@ function Home() {
         {t.home.stats.map((label, index) => (
           <Reveal
             key={label}
-            type="zoom-in"
-            delay={index * 0.1}
-            className="statCard card-hover"
+            type="unroll"
+            delay={index * 0.06}
+            className="statCard"
           >
             <span className="statValue">
               <CountUp end={statValues[index].value} suffix={statValues[index].suffix} />
@@ -126,8 +143,8 @@ function Home() {
               <Reveal
                 key={reason.title}
                 type="fade-up"
-                delay={index * 0.1}
-                className="whyCard card-hover"
+                delay={index * 0.04}
+                className="whyCard"
               >
                 <h3>{reason.title}</h3>
                 <p>{reason.body}</p>

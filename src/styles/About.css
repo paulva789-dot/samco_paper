@@ -37,7 +37,6 @@
 
 .activities {
   background: var(--bg-alt);
-  border-block: 1px solid var(--border);
   padding: var(--section-y) var(--gutter);
 }
 
@@ -60,15 +59,8 @@
 
 .activityCard {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  border-bottom: 3px solid var(--primary);
+  border-radius: var(--radius-lg);
   padding: var(--space-6);
-  box-shadow: var(--shadow-xs);
-}
-
-.activityCard:hover {
-  border-bottom-color: var(--accent);
 }
 
 .activityCard h3 {
@@ -92,15 +84,26 @@
 }
 
 .facilityCard {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--bg-alt);
   border-radius: var(--radius-lg);
-  padding: var(--space-5);
-  box-shadow: var(--shadow-sm);
+  padding: var(--space-3) var(--space-3) var(--space-5);
 }
 
+[data-theme="dark"] .facilityCard {
+  background: var(--surface);
+}
+
+.facilityCard > :not(.img-zoom) {
+  margin-inline: var(--space-3);
+}
+
+.facilityCard > h3:first-child {
+  margin-top: var(--space-4);
+}
+
+/* Inner corner = outer corner minus the padding between them. */
 .facilityCard .img-zoom {
-  border-radius: var(--radius-md);
+  border-radius: 1rem;
   margin-bottom: var(--space-5);
 }
 
@@ -129,18 +132,14 @@
 
 .depotList li {
   padding: 0.75rem 1rem;
-  background: var(--surface-2);
-  border-left: 3px solid var(--info);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-size: var(--fs-sm);
-  font-weight: 500;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
   color: var(--text-strong);
-  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
 }
 
-.depotList li:hover {
-  border-left-color: var(--accent);
-  background: var(--accent-soft);
+[data-theme="dark"] .depotList li {
+  background: var(--surface-2);
 }
 
 /* ---------- MARKETS SERVED ---------- */
@@ -239,7 +238,6 @@
 
 .missionVision {
   background: var(--bg-alt);
-  border-block: 1px solid var(--border);
   padding: var(--section-y) var(--gutter);
 }
 
@@ -257,15 +255,8 @@
 
 .mvCard {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--primary);
   border-radius: var(--radius-lg);
   padding: var(--space-7);
-  box-shadow: var(--shadow-xs);
-}
-
-.mvCard:hover {
-  border-top-color: var(--accent);
 }
 
 .mvCard h2 {

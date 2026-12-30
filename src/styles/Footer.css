@@ -5,7 +5,6 @@
 .footer {
   background: var(--maroon-900);
   color: var(--text-on-dark);
-  border-top: 3px solid var(--crimson);
 }
 
 [data-theme="dark"] .footer {
@@ -28,7 +27,13 @@
   color: var(--text-on-dark);
 }
 
-.footerBrand {
+.footerLogo {
+  width: 220px;
+  height: auto;
+  margin-bottom: var(--space-4);
+}
+
+.footerColumn .footerBrand {
   font-family: var(--font-display);
   font-size: var(--fs-xl);
   font-weight: 700;
@@ -38,10 +43,8 @@
 }
 
 .footerColumn h3 {
-  font-size: var(--fs-sm);
+  font-size: var(--fs-md);
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--cream);
   margin-bottom: var(--space-4);
 }
@@ -63,51 +66,38 @@
   text-underline-offset: 4px;
 }
 
-.footerContact {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+.footer .officeContact dt {
+  color: rgba(253, 240, 213, 0.7);
 }
 
-.footerContact dt {
-  font-size: var(--fs-xs);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(253, 240, 213, 0.55);
-  margin-bottom: 2px;
-}
-
-.footerContact dd {
-  margin: 0;
-  font-size: var(--fs-sm);
-  line-height: var(--lh-snug);
+.footer .officeContact :is(dd, dt svg, a) {
+  color: var(--cream);
 }
 
 .footerSocial {
   display: flex;
-  gap: var(--space-3);
+  flex-wrap: wrap;
+  gap: var(--space-2);
   margin-top: var(--space-5);
 }
 
 .footerSocial a {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  border: 1px solid rgba(253, 240, 213, 0.24);
-  background: rgba(253, 240, 213, 0.07);
+  border-radius: 24px;
+  background: rgba(253, 240, 213, 0.12);
   color: var(--cream);
   font-size: 1.05rem;
   transition: background var(--dur) var(--ease), color var(--dur) var(--ease),
-    border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+    border-radius var(--spring-fast-ms) var(--spring-fast);
 }
 
 .footerSocial a:hover {
   background: var(--cream);
-  border-color: var(--cream);
   color: var(--maroon);
-  transform: translateY(-3px);
+  border-radius: 14px;
 }
 
 .footerBottom {

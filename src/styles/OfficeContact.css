@@ -1,0 +1,85 @@
+/* =========================================================
+   OFFICE CONTACT — address, telephone, email (and hours)
+   ========================================================= */
+
+/* City on the left, what kind of office it is on the right */
+.officeHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.officeContact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+}
+
+.officeContact > div {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.officeContact dt {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+}
+
+.officeContact dt svg {
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  color: var(--primary-ink);
+  font-size: 1rem;
+}
+
+.officeContact dd {
+  margin: 0;
+  color: var(--text-strong);
+  overflow-wrap: anywhere;
+}
+
+/* The link fills a comfortable tap height without pushing the lines apart. */
+.officeContact a {
+  display: inline-block;
+  padding-block: 0.3rem;
+  color: var(--primary-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.officeContact a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Compact: icons stand in for the labels ---------- */
+
+.officeContact.isCompact {
+  gap: var(--space-2);
+}
+
+.officeContact.isCompact > div {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+}
+
+.officeContact.isCompact dt {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.officeContact.isCompact dt svg {
+  top: 0.35em;
+}
+
+.officeContact.isCompact div:has(a) dt svg {
+  top: 0.6em;
+}

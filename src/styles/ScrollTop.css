@@ -8,21 +8,23 @@
   display: grid;
   place-items: center;
   border: 1px solid var(--primary);
-  border-radius: 50%;
+  border-radius: 24px;
   background: var(--primary);
   color: var(--text-on-primary);
   font-size: 1rem;
   box-shadow: var(--shadow-md);
-  transition: background var(--dur) var(--ease), transform var(--dur) var(--ease),
-    box-shadow var(--dur) var(--ease);
+  transition: background var(--dur) var(--ease),
+    border-radius var(--spring-fast-ms) var(--spring-fast);
   animation: floatButton var(--dur-slow) var(--ease);
 }
 
 .scrollTop:hover {
   background: var(--primary-hover);
   border-color: var(--primary-hover);
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
+}
+
+.scrollTop:active {
+  border-radius: 14px;
 }
 
 @keyframes floatButton {

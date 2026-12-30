@@ -6,8 +6,7 @@ import aboutImage from "../assets/images/About.jpg";
 import limbe from "../assets/images/limbe.jpg";
 import doualaAkwa from "../assets/images/douala-akwa.jpg";
 import doualaBonaberi from "../assets/images/douala-bonaberi.jpg";
-import yaounde from "../assets/images/yaounde.jpg";
-import bamenda from "../assets/images/bamenda.jpg";
+import doualaAkwaStreet from "../assets/images/douala-akwa-street.jpg";
 import bondPaper from "../assets/products/bond-paper.jpg";
 import newsprint from "../assets/products/newsprint.jpg";
 import cardboard from "../assets/products/cardboard.jpg";
@@ -56,14 +55,10 @@ const items: GalleryItem[] = [
     caption: { en: "Douala — Akwa depot", fr: "Dépôt de Douala — Akwa" }
   },
   {
-    src: yaounde,
+    /* The sign in this photo reads "Akwa Douala". */
+    src: doualaAkwaStreet,
     group: "branches",
-    caption: { en: "Yaoundé branch", fr: "Agence de Yaoundé" }
-  },
-  {
-    src: bamenda,
-    group: "branches",
-    caption: { en: "Bamenda depot", fr: "Dépôt de Bamenda" }
+    caption: { en: "Douala — Akwa, from the street", fr: "Douala — Akwa, vu de la rue" }
   },
   {
     src: bondPaper,

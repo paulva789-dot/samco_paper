@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { NavLink, Link } from "react-router-dom";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { NavLink, Link, useLocation } from "react-router-dom";
 import {
   FaBars,
   FaTimes,
@@ -11,8 +11,15 @@ import {
   FaWhatsapp
 } from "react-icons/fa";
 
-import logo from "../assets/images/logo.jpg";
-import { company, whatsappLink } from "../data/company";
+import logo from "../assets/images/logo.png";
+import logoReversed from "../assets/images/logo-reversed.png";
+import {
+  company,
+  primaryEmail,
+  primaryPhone,
+  telHref,
+  whatsappLink
+} from "../data/company";
 import { categories } from "../data/products";
 import { useLanguage } from "../i18n/useLanguage";
 import "../styles/Navbar.css";
@@ -20,15 +27,20 @@ import "../styles/Navbar.css";
 const FOCUSABLE =
   'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
+/* Below this width the links move into the drawer. Keep in step with Navbar.css. */
+const DESKTOP = "(min-width: 960px)";
+
 function Navbar() {
   const { t, lang, setLang } = useLanguage();
+  const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
-  const [sticky, setSticky] = useState(false);
   const [theme, setTheme] = useState(
     () => document.documentElement.getAttribute("data-theme") || "light"
   );
 
+  const headerRef = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLUListElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const productsItemRef = useRef<HTMLLIElement>(null);
@@ -42,14 +54,74 @@ function Navbar() {
     { to: "/contact", label: t.nav.contact }
   ];
 
-  /* Condense the header once the page starts scrolling. */
+  /* The header's top row scrolls away (sticky with a negative top). --p says how far
+     along that is, from 0 to 1, and CSS uses it to scale the logo. Nothing here may
+     change the header's height: a header that resizes on scroll moves the page, which
+     changes the scroll position, which resizes the header again. */
   useEffect(() => {
-    const handleScroll = () => setSticky(window.scrollY > 60);
+    const header = headerRef.current;
+    if (!header) return;
 
-    handleScroll();
+    let distance = 1;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const progress = Math.min(1, Math.max(0, window.scrollY / distance));
+      header.style.setProperty("--p", progress.toFixed(3));
+    };
+
+    const measure = () => {
+      distance = -parseFloat(getComputedStyle(header).top) || 1;
+      update();
+    };
+
+    const handleScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    measure();
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", measure);
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
+  /* Slide the tab that hangs from the sheet line to the current page's link. */
+  useLayoutEffect(() => {
+    const list = navRef.current;
+    if (!list) return;
+
+    const place = () => {
+      const current = list.querySelector<HTMLElement>(".navItem.isCurrent");
+
+      list.style.setProperty("--tab-x", `${current?.offsetLeft ?? 0}px`);
+      list.style.setProperty("--tab-w", `${current?.offsetWidth ?? 0}px`);
+    };
+
+    place();
+
+    /* Widths change with the language and once the web font arrives. */
+    const observer = new ResizeObserver(place);
+    observer.observe(list);
+
+    return () => observer.disconnect();
+  }, [pathname, lang]);
+
+  /* The drawer belongs to small screens: close it if the window grows past them. */
+  useEffect(() => {
+    const desktop = window.matchMedia(DESKTOP);
+    const handleChange = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+
+    desktop.addEventListener("change", handleChange);
+
+    return () => desktop.removeEventListener("change", handleChange);
   }, []);
 
   /* Close the products menu on outside click. */
@@ -156,116 +228,140 @@ function Navbar() {
     </button>
   );
 
+  const contactLinks = (
+    <>
+      <a className="headerContact" href={telHref(primaryPhone)}>
+        <FaPhoneAlt aria-hidden="true" />
+        {primaryPhone}
+      </a>
+
+      <a className="headerContact" href={`mailto:${primaryEmail}`}>
+        <FaEnvelope aria-hidden="true" />
+        {primaryEmail}
+      </a>
+    </>
+  );
+
+  const itemClass = (to: string) =>
+    pathname === to ? "navItem isCurrent" : "navItem";
+
   return (
     <>
-      <header className={sticky ? "header sticky" : "header"}>
-        {/* Main bar */}
-        <div className="mainBar">
-          <div className="mainInner">
-            <Link to="/" className="logoSection" aria-label={company.legalName}>
-              <img src={logo} alt="" width={52} height={52} />
-              <span>
-                <span className="brandName">Samco Paper</span>
-                <span className="brandTagline">{t.common.since}</span>
-              </span>
+      <header className="header" ref={headerRef}>
+        {/* Phones and tablets: the two contacts, above the bar */}
+        <div className="contactStrip">{contactLinks}</div>
+
+        <div className="bar">
+          <Link to="/" className="logoSection" aria-label={company.legalName}>
+            <img
+              src={theme === "dark" ? logoReversed : logo}
+              alt=""
+              width={704}
+              height={448}
+            />
+          </Link>
+
+          {/* Carries on from the sheet the elephant is pulling off the reel */}
+          <span className="sheetLine" aria-hidden="true" />
+
+          <div className="barTop">
+            <Link to="/" className="brandText" tabIndex={-1} aria-hidden="true">
+              <span className="brandName">Samco Paper</span>
+              <span className="brandTagline">{t.common.since}</span>
             </Link>
 
-            <div className="navCluster">
-              <nav aria-label={t.nav.primary}>
-                <ul className="nav">
-                  {links.map((link) =>
-                    link.to === "/products" ? (
-                      <li
-                        key={link.to}
-                        ref={productsItemRef}
-                        className={productsOpen ? "navItem open" : "navItem"}
+            <div className="headerActions">
+              {contactLinks}
+
+              <a
+                className="iconBtn"
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t.common.whatsapp}
+                title={t.common.whatsapp}
+              >
+                <FaWhatsapp aria-hidden="true" />
+              </a>
+
+              {languageSwitch}
+              {themeButton}
+            </div>
+          </div>
+
+          <div className="barNav">
+            <nav aria-label={t.nav.primary}>
+              <ul className="nav" ref={navRef}>
+                {links.map((link) =>
+                  link.to === "/products" ? (
+                    <li
+                      key={link.to}
+                      ref={productsItemRef}
+                      className={
+                        productsOpen ? `${itemClass(link.to)} open` : itemClass(link.to)
+                      }
+                    >
+                      <button
+                        type="button"
+                        className="navTrigger"
+                        aria-expanded={productsOpen}
+                        aria-haspopup="true"
+                        aria-current={pathname === link.to ? "page" : undefined}
+                        onClick={() => setProductsOpen((open) => !open)}
                       >
-                        <button
-                          type="button"
-                          className="navTrigger"
-                          aria-expanded={productsOpen}
-                          aria-haspopup="true"
-                          onClick={() => setProductsOpen((open) => !open)}
-                        >
-                          {link.label}
-                          <FaChevronDown className="navChevron" aria-hidden="true" />
-                        </button>
+                        {link.label}
+                        <FaChevronDown className="navChevron" aria-hidden="true" />
+                      </button>
 
-                        {productsOpen && (
-                          <div className="megaMenu">
-                            {categories.map((category) => (
-                              <Link
-                                key={category.id}
-                                to={`/products?category=${category.id}`}
-                                onClick={() => setProductsOpen(false)}
-                              >
-                                {lang === "fr" ? category.fr : category.en}
-                              </Link>
-                            ))}
-
+                      {productsOpen && (
+                        <div className="megaMenu">
+                          {categories.map((category) => (
                             <Link
-                              className="megaAll"
-                              to="/products"
+                              key={category.id}
+                              to={`/products?category=${category.id}`}
                               onClick={() => setProductsOpen(false)}
                             >
-                              {t.nav.allProducts} →
+                              {lang === "fr" ? category.fr : category.en}
                             </Link>
-                          </div>
-                        )}
-                      </li>
-                    ) : (
-                      <li key={link.to} className="navItem">
-                        <NavLink to={link.to} end={link.to === "/"}>
-                          {link.label}
-                        </NavLink>
-                      </li>
-                    )
-                  )}
-                </ul>
-              </nav>
+                          ))}
 
-              <div className="headerActions">
-                <a
-                  className="iconBtn"
-                  href={company.primaryPhoneHref}
-                  aria-label={t.common.callUs}
-                  title={t.common.callUs}
-                >
-                  <FaPhoneAlt aria-hidden="true" />
-                </a>
+                          <Link
+                            className="megaAll"
+                            to="/products"
+                            onClick={() => setProductsOpen(false)}
+                          >
+                            {t.nav.allProducts} →
+                          </Link>
+                        </div>
+                      )}
+                    </li>
+                  ) : (
+                    <li key={link.to} className={itemClass(link.to)}>
+                      <NavLink to={link.to} end={link.to === "/"}>
+                        {link.label}
+                      </NavLink>
+                    </li>
+                  )
+                )}
+              </ul>
+            </nav>
 
-                <a
-                  className="iconBtn"
-                  href={whatsappLink()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t.common.whatsapp}
-                  title={t.common.whatsapp}
-                >
-                  <FaWhatsapp aria-hidden="true" />
-                </a>
-
-                {languageSwitch}
-                {themeButton}
-
-                <Link to="/contact" className="btn btnPrimary btnSm headerCta btn-ripple">
-                  {t.nav.quote}
-                </Link>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              className="menuBtn"
-              ref={menuBtnRef}
-              onClick={() => setMenuOpen(true)}
-              aria-label={t.nav.openMenu}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-drawer"
-            >
-              <FaBars aria-hidden="true" />
-            </button>
+            <Link to="/contact" className="btn btnPrimary btnSm headerCta btn-ripple">
+              {t.nav.quote}
+            </Link>
           </div>
+
+          <button
+            type="button"
+            className="menuBtn"
+            ref={menuBtnRef}
+            onClick={() => setMenuOpen(true)}
+            aria-label={t.nav.openMenu}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-drawer"
+          >
+            <FaBars aria-hidden="true" />
+          </button>
         </div>
       </header>
 
@@ -334,14 +430,14 @@ function Navbar() {
                 {t.common.whatsapp}
               </a>
 
-              <a className="drawerContact" href={company.primaryPhoneHref}>
+              <a className="drawerContact" href={telHref(primaryPhone)}>
                 <FaPhoneAlt aria-hidden="true" />
-                {company.primaryPhone}
+                {primaryPhone}
               </a>
 
-              <a className="drawerContact" href={`mailto:${company.primaryEmail}`}>
+              <a className="drawerContact" href={`mailto:${primaryEmail}`}>
                 <FaEnvelope aria-hidden="true" />
-                {company.primaryEmail}
+                {primaryEmail}
               </a>
 
               <div className="drawerActions">
